@@ -9,4 +9,6 @@
  * Webpack is compiling as the input file.
  */
 
-import './block/fs.faq.js';
+import icons from './utils/block-category.jsx';
+import './blocks/faq/index.jsx';
+import './blocks/job/index.jsx';

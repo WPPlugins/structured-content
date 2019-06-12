@@ -1,0 +1,68 @@
+// Common
+@import "../common";
+// Style icons
+@import "editor/icons";
+
+
+.w-100 {
+  width: 100%;
+}
+
+/**
+ * All of the CSS for your admin-specific functionality should be
+ * included in this file.
+ */
+i.mce-ico.mce-i-structured-content {
+	background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAABmJLR0QAYACoADSWrjRfAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH4goGDxAmaxCHxQAAABl0RVh0Q29tbWVudABDcmVhdGVkIHdpdGggR0lNUFeBDhcAAAJgSURBVGje7drPi01xGMfx12HGGDKNsGCksTELvy3GxKCMlFKkbKVZsLKwYkXIH0Cxoew0FFsKJdkhg+zVICZNlF9pODbfqet07twf517de+d869bt3Hu+z/N+nu/zfD/f04kQa4ExS4uMtoLvUZMyxC2bkX8Im2BELV8j0xI3Wk20bNeaEUurUZpAlGekyYo/r5G8RvIayTOS10heI3mNzKilFecZaZCMRHmN5CD130d2YBgDWIYOfMYE3uEFRnEX4xl9GcJ+bEUPFuIXPuAV7uEmPk3XneKUTF0p+K3U53AGgPV4Wqadn+gu5n8ayKkKILKA7MP3Cm0tLhekHV8SN49gHeajC/04F9JeLchGfEvY+YNrYSkvCPbW4CTeVwqyKTH5BGYXcaYjGDlYBcijlGgPT/P/TlzGonJBhhKTj9WhyfSnQIxUOVeMOK39JrvPclzAkhqC7Em5djHrpMmMzMKblIhN4knoZkfQl8HmrZRu1J7V/7SutTc4XqqDjOJADerjbS0SERdRujvxusyWeCYjyFg9QaYE5Dacx0N8LQLyG6syLq22eoKkSZrtuJMCc6wC46dT7t/yP0GmxpygeQodOZux/V6vNciKIM76SjyIGE84crwGG+KhEhvipUo2xN4CufAAR7E6SIZOrA3RSzoxUCOJchWbgzyZFyTKiWokSm+FIi7G4wyi8Ue9RGNPOAeUO/FzLM0o459llfFRAUThWb0LuzGIDVgZIjE3RPBjALgd6mmyBrJlVzhYDYZgdhccrF7iPm6kHKziKefjZn7ooNVe4WgZkEj+vlZjjb/KCk6xfnq/uQAAAABJRU5ErkJggg==') !important;
+	background-size: 85%;
+	background-repeat: no-repeat;
+	background-position: center;
+	margin-right: 4px;
+}
+
+.mce-window.mce-container.mce-sc-panel .mce-container-body.mce-abs-layout {
+	overflow: hidden;
+}
+
+.sc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-column-gap: 15px;
+
+	@media (max-width: 640px) {
+		grid-template-columns: 1fr;
+		margin-top: 0;
+	}
+}
+
+.sc-grey-box {
+  background: #F2F2F2;
+  border-radius: 4px;
+  padding: 15px;
+
+
+	@media (max-width: 640px) {
+		margin-top: 15px;
+	}
+
+  .sc-box-label {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 150%;
+    text-transform: uppercase;
+    color: #000000;
+    margin-bottom: 10px;
+  }
+}
+
+.sc-input-group {
+  .sc-input-label {
+    font-style: normal;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 150%;
+    color: #000000;
+  }
+}
+

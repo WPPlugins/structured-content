@@ -1,0 +1,287 @@
+# Copyright (C) 2019 Gordon Böhme, Antonio Leutsch, Marcel Deutschel, Rene Reimann
+# This file is distributed under the same license as the Structured Content plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Structured Content 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/structured-"
+"content\n"
+"POT-Creation-Date: 2019-06-11T14:31:49+00:00\n"
+"PO-Revision-Date: 2019-06-11 16:34+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2.1\n"
+"X-Domain: structured-content\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: includes/class-structuredcontent-register-tinymce.php:98
+msgid "Structured Content"
+msgstr "Strukturierte Inhalte"
+
+#. Plugin URI of the plugin
+msgid "https://gitlab.com/webwirtschaft/structured-content"
+msgstr "https://gitlab.com/webwirtschaft/structured-content"
+
+#. Description of the plugin
+msgid ""
+"Pimp your content with some feature boxes, which labels the output with "
+"micro formats http://schema.org/"
+msgstr "Werten Sie den Inhalt Ihrer Seite mit micro-format Elementen auf."
+
+#. Author of the plugin
+msgid "Gordon Böhme, Antonio Leutsch"
+msgstr "Gordon Böhme, Antonio Leutsch"
+
+#. Author URI of the plugin
+msgid "https://gorbo.de/structured-content/"
+msgstr "https://gorbo.de/structured-content/"
+
+#: includes/class-structuredcontent-block-settings.php:88
+msgid "Enable or disable blocks"
+msgstr "Böcke aktivieren oder deaktivieren"
+
+#: class-structuredcontent.php:70 class-structuredcontent.php:82
+msgid "Cheating huh?"
+msgstr "Schummeln gilt nicht!"
+
+#: src/shortcodes/job.php:29 dist/blocks.build.js:1
+msgid "Company"
+msgstr "Unternehmen"
+
+#: src/shortcodes/job.php:35 dist/blocks.build.js:1
+msgid "Name"
+msgstr "Name"
+
+#: src/shortcodes/job.php:43 dist/blocks.build.js:1
+msgid "Same as (Website / Social Media)"
+msgstr "Same as (URL d. Website/Social Media)"
+
+#: src/shortcodes/job.php:54 dist/blocks.build.js:1
+msgid "Logo"
+msgstr "Logo"
+
+#: src/shortcodes/job.php:73 dist/blocks.build.js:1
+msgid "Job Location"
+msgstr "Arbeitsort"
+
+#: src/shortcodes/job.php:77 dist/blocks.build.js:1
+msgid "Street"
+msgstr "Straße"
+
+#: src/shortcodes/job.php:86 dist/blocks.build.js:1
+msgid "Postal Code"
+msgstr "Postleitzahl"
+
+#: src/shortcodes/job.php:94 dist/blocks.build.js:1
+msgid "Locality"
+msgstr "Ort"
+
+#: src/shortcodes/job.php:104 dist/blocks.build.js:1
+msgid "Country ISO Code"
+msgstr "ISO Code des Landes"
+
+#: src/shortcodes/job.php:112 dist/blocks.build.js:1
+msgid "Region ISO Code"
+msgstr "ISO Code der Region"
+
+#: src/shortcodes/job.php:125 dist/blocks.build.js:1
+msgid "Salary"
+msgstr "Gehalt"
+
+#: src/shortcodes/job.php:129 dist/blocks.build.js:1
+msgid "Unit"
+msgstr "Einheit"
+
+#: src/shortcodes/job.php:135 dist/blocks.build.js:1
+msgid "Hourly"
+msgstr "stündlich"
+
+#: src/shortcodes/job.php:138 dist/blocks.build.js:1
+msgid "Daily"
+msgstr "täglich"
+
+#: src/shortcodes/job.php:141 dist/blocks.build.js:1
+msgid "Weekly"
+msgstr "wöchentlich"
+
+#: src/shortcodes/job.php:144 dist/blocks.build.js:1
+msgid "Monthly"
+msgstr "monatlich"
+
+#: src/shortcodes/job.php:147 dist/blocks.build.js:1
+msgid "Yearly"
+msgstr "jährlich"
+
+#: src/shortcodes/job.php:156 dist/blocks.build.js:1
+msgid "Currency ISO Code"
+msgstr "ISO Code der Währung"
+
+#: src/shortcodes/job.php:164 dist/blocks.build.js:1
+msgid "Value"
+msgstr "Wert"
+
+#: src/shortcodes/job.php:175 dist/blocks.build.js:1
+msgid "Job Meta"
+msgstr "Job-Details"
+
+#: src/shortcodes/job.php:179 dist/blocks.build.js:1
+msgid "Employment Type"
+msgstr "Beschäftigungsart"
+
+#: src/shortcodes/job.php:185 dist/blocks.build.js:1
+msgid "Full Time"
+msgstr "Vollzeit"
+
+#: src/shortcodes/job.php:188 dist/blocks.build.js:1
+msgid "Part Time"
+msgstr "Teilzeit"
+
+#: src/shortcodes/job.php:191 dist/blocks.build.js:1
+msgid "Contractor"
+msgstr "Auftragnehmer"
+
+#: src/shortcodes/job.php:194 dist/blocks.build.js:1
+msgid "Temporary"
+msgstr "Befristet"
+
+#: src/shortcodes/job.php:197 dist/blocks.build.js:1
+msgid "Intern"
+msgstr "Praktikant"
+
+#: src/shortcodes/job.php:200 dist/blocks.build.js:1
+msgid "Volunteer"
+msgstr "Volontär"
+
+#: src/shortcodes/job.php:203 dist/blocks.build.js:1
+msgid "Per Diem"
+msgstr "Tageweise"
+
+#: src/shortcodes/job.php:206 dist/blocks.build.js:1
+msgid "Other"
+msgstr "Andere"
+
+#: src/shortcodes/job.php:214 dist/blocks.build.js:1
+msgid "Valid Through"
+msgstr "Gültig bis"
+
+#: dist/blocks.build.js:1
+msgid "FAQ"
+msgstr "FAQ"
+
+#: dist/blocks.build.js:1
+msgid "faq question"
+msgstr "FAQ Frage"
+
+#: dist/blocks.build.js:1
+msgid "faq answer"
+msgstr "FAQ Antwort"
+
+#: dist/blocks.build.js:1
+msgid "structured-content"
+msgstr "structured content"
+
+#: dist/blocks.build.js:1
+msgid "Image Settings"
+msgstr "Bildeinstellungen"
+
+#: dist/blocks.build.js:1
+msgid "Add Image"
+msgstr "Bild hinzufügen"
+
+#: dist/blocks.build.js:1
+msgid "Remove Image"
+msgstr "Bild entfernen"
+
+#: dist/blocks.build.js:1
+msgid "Question tag"
+msgstr "Fragen-Tag"
+
+#: dist/blocks.build.js:1
+msgid "Image description"
+msgstr "Bildbeschreibung"
+
+#: dist/blocks.build.js:1
+msgid "Enter an image description here ..."
+msgstr "Geben Sie hier eine Bildbeschreibung ein...."
+
+#: dist/blocks.build.js:1
+msgid "CSS class"
+msgstr "CSS Klasse"
+
+#: dist/blocks.build.js:1
+msgid "additional css classes ..."
+msgstr "Zusätzliche CSS-Klasse"
+
+#: dist/blocks.build.js:1
+msgid "Render HTML"
+msgstr "HTML ausgeben"
+
+#: dist/blocks.build.js:1
+msgid "Enter Your Question here..."
+msgstr "Frage hier eingeben ..."
+
+#: dist/blocks.build.js:1
+msgid "Enter your answer here..."
+msgstr "Antwort hier eingeben"
+
+#: dist/blocks.build.js:1
+msgid "Job"
+msgstr "Job"
+
+#: dist/blocks.build.js:1
+msgid "job search"
+msgstr "Jobsuche"
+
+#: dist/blocks.build.js:1
+msgid "job offer"
+msgstr "Stellenangebot"
+
+#: dist/blocks.build.js:1
+msgid "Title tag"
+msgstr "Titel tag"
+
+#: dist/blocks.build.js:1
+msgid "Enter Your job title here..."
+msgstr "Geben Sie hier die Stellenbezeichnung ein ..."
+
+#: dist/blocks.build.js:1
+msgid "Enter your job description here..."
+msgstr "Geben Sie hier Ihre Stellenbeschreibung ein ..."
+
+#: dist/blocks.build.js:1
+msgid "https://your-website.com"
+msgstr "https://website.de"
+
+#: dist/blocks.build.js:1
+msgid "Any Street 3A"
+msgstr "Beispielstrasse 3A"
+
+#: dist/blocks.build.js:1
+msgid "Any Postal Code"
+msgstr "12345"
+
+#: dist/blocks.build.js:1
+msgid "Any City"
+msgstr "Musterstadt"
+
+#: dist/blocks.build.js:1
+msgid "US"
+msgstr "DE"
+
+#: dist/blocks.build.js:1
+msgid "CA"
+msgstr "ST"
+
+#: dist/blocks.build.js:1
+msgid "USD"
+msgstr "EUR"
+
+#~ msgid "Adds a FAQ block to the page."
+#~ msgstr "Fügt einen FAQ-Block auf der Seite ein."
+
+#~ msgid "Adds a JobPosting block to the page."
+#~ msgstr "Fügt ein JobPosting-Block auf der Seite ein."

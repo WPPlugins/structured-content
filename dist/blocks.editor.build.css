@@ -1,1 +1,107 @@
-.sc_fs_faq_dialog{-webkit-box-shadow:10px 10px 62px -1px rgba(0,0,0,0.75);box-shadow:10px 10px 62px -1px rgba(0,0,0,0.75);background-color:white;z-index:1000}.sc_fs_faq_dialog .inner .option{display:-ms-flexbox;display:flex;-ms-flex-pack:start;justify-content:flex-start;-ms-flex-align:start;align-items:flex-start;padding:1em}.sc_fs_faq_dialog .inner .option label{width:20%}.sc_fs_faq_dialog .inner .option textarea,.sc_fs_faq_dialog .inner .option input[type=text]{-ms-flex:1;flex:1}.sc_fs_faq_dialog #answer{height:8em}.mce-menu-has-icons i.mce-i-sc_fs_faq:before{content:"\f123";display:inline-block;-webkit-font-smoothing:antialiased;font:normal 16px/1 'dashicons' !important;vertical-align:top}#sc_fs_faq_inspector_controls label{font-weight:bold}#sc_fs_faq_inspector_controls label textarea,#sc_fs_faq_inspector_controls label form{font-weight:normal}#sc_fs_faq_inspector_controls label .help{font-weight:normal;font-size:0.8;font-style:italic}.wp-block-structured-content-featured-snippet-faq textarea.question:focus{border:none;-webkit-box-shadow:none;box-shadow:none}
+/**
+ * #.# Common SCSS
+ *
+ * Can include things like variables and mixins
+ * that are used across the project.
+*/
+/**
+ * Long content fade mixin
+ *
+ * Creates a fading overlay to signify that the content is longer
+ * than the space allows.
+ */
+/**
+ * Button states and focus styles
+ */
+/**
+ * Applies editor left position to the selector passed as argument
+ */
+/**
+ * Applies editor right position to the selector passed as argument
+ */
+/**
+ * Styles that are reused verbatim in a few places
+ */
+/**
+ * #.# Editor Styles
+ *
+ * CSS for just Backend enqueued after style.scss
+ * which makes it higher in priority.
+ */
+.sc_fs_faq_dialog {
+  -webkit-box-shadow: 10px 10px 62px -1px rgba(0, 0, 0, 0.75);
+  box-shadow: 10px 10px 62px -1px rgba(0, 0, 0, 0.75);
+  background-color: white;
+  z-index: 1000; }
+  .sc_fs_faq_dialog .inner .option {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-pack: start;
+        justify-content: flex-start;
+    -ms-flex-align: start;
+        align-items: flex-start;
+    padding: 1em; }
+    .sc_fs_faq_dialog .inner .option label {
+      width: 20%; }
+    .sc_fs_faq_dialog .inner .option textarea, .sc_fs_faq_dialog .inner .option input[type=text] {
+      -ms-flex: 1;
+          flex: 1; }
+  .sc_fs_faq_dialog #answer {
+    height: 8em; }
+
+.mce-menu-has-icons i.mce-i-sc_fs_faq:before {
+  content: "\f123";
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+  font: normal 16px/1 'dashicons' !important;
+  vertical-align: top; }
+
+#sc_fs_faq_inspector_controls label {
+  font-weight: bold; }
+  #sc_fs_faq_inspector_controls label textarea, #sc_fs_faq_inspector_controls label form {
+    font-weight: normal; }
+  #sc_fs_faq_inspector_controls label .help {
+    font-weight: normal;
+    font-size: 0.8;
+    font-style: italic; }
+
+.wp-block-structured-content-featured-snippet-faq textarea.question:focus {
+  border: none;
+  -webkit-box-shadow: none;
+          box-shadow: none; }
+/**
+ * #.# Common SCSS
+ *
+ * Can include things like variables and mixins
+ * that are used across the project.
+*/
+/**
+ * Long content fade mixin
+ *
+ * Creates a fading overlay to signify that the content is longer
+ * than the space allows.
+ */
+/**
+ * Button states and focus styles
+ */
+/**
+ * Applies editor left position to the selector passed as argument
+ */
+/**
+ * Applies editor right position to the selector passed as argument
+ */
+/**
+ * Styles that are reused verbatim in a few places
+ */
+/**
+ * #.# Editor Styles
+ *
+ * CSS for just Backend enqueued after style.scss
+ * which makes it higher in priority.
+ */
+/**
+ * #.# Editor Styles
+ *
+ * CSS for just Backend enqueued after style.scss
+ * which makes it higher in priority.
+ */

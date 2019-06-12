@@ -5,6 +5,18 @@
  * that are used across the project.
 */
 
+
+// Core Gutenberg modules
+@import "styles/editor/core/colors";
+@import "styles/editor/core/variables";
+@import "styles/editor/core/breakpoints";
+@import "styles/editor/core/mixins";
+
+// StructuredContent branding color.
+$structuredcontent: #0FBE7C;
+
+// This SCSS file loads per every instance of each block.
+
 // Colors.
 $black: rgb(41, 41, 41);
 $white: #f4f4f4;

@@ -1,12 +1,12 @@
 == Structured Content ==
 
-Contributors: gorbo,codemacher,derpixler
-Tags: seo, featured snippet, serps, serp, google, search engine, structured data, schema.org, json, structured content, micro format
+Contributors: gorbo,antonioleutsch
+Tags: structured data, structured content, seo, FAQ, JobPosting, featured snippet, serps, serp, google, schema.org, json, micro format
 Donate link: https://gorbo.de/structured-content/
-Requires at least: 4.8
-Tested up to: 4.9.8
+Requires at least: 5.0
+Tested up to: 5.2.1
 Requires PHP: 7.0
-Stable tag: 0.11.1
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,25 +23,33 @@ Alternatively
 2. then activate
 
 == What does it do ==
-With this plugin you can insert structured content elements multiple times in any post or page. In simple dialogs, for example, question and answer dialogs can be inserted. Because the information is marked according to schema.org, the bots of the search engines, like google, recognize this schema.
+With this plugin you can insert structured data elements multiple times in any post or page. In simple dialogs, for example, question and answer dialogs can be inserted. Because the information is marked according to schema.org, the bots of the search engines, like google, recognize this schema. The plugin outputs the structured data as JSON-LD.
+
 You can test whether the information has been labeled correctly with the "Structured Data Testing Tool" from Google (https://search.google.com/structured-data/testing-tool), for example.
 The basic goal is that your content can be better understood by the algorithms of different search engines.
-A special goal is, among other things, that your answers to questions from Google are displayed as featured snippets in the SERPs (position 0). 
+A special goal is, among other things, that your answers to questions from Google are displayed as featured snippets in the SERPs (position 0).
+
+The plugin works fine with the TinyMCE and Gutenberg! Currently the plugin offers two structured data elements:
+- FAQ
+- JobPosting
+
+Structure your content now and MAKE CONTENT GREAT AGAIN!
 
 == How to use it ==
 Once the the plugin is installed and activated, you'll find a new icon in the titlebar of the WYSIWYG editor. Just click it, select your preferred structured content element you want to insert and a modal will open. Fill out the form, click the save button and your done.
-If you use "Gutenberg" you'll find a new content block. Choose your preferred structured content element and fill out the form. 
+If you use "Gutenberg" you'll find a new content block. Choose your preferred structured content element and fill out the form.
 
 Alternatively
 1. use this shortcode in your WYSIWYG editor: [sc_fs_faq headline="p or h2-h6" img="img-id-231" question="your question" img_alt="img-alt text" css_class="your-class"]your answer – you can format it as you want[/sc_fs_faq]
 
 == Updates ==
-We will continuously offer new structured content elements and deliver them as updates. Besides the HTML markup we will offer the output as JSON-LD.
+We will continuously offer new structured data elements and deliver them as updates. Please visit https://gitlab.com/webwirtschaft/structured-content to get the latest information.
 
-Please visit https://gitlab.com/webwirtschaft/structured-content to get the latest information.
+== Sponsoring ==
+If you want a special structured data element, we can implement it especially for your needs. As a sponsor you will be mentioned on the website, the plugin description and the changelog. If you are interested, write us an e-mail. 
 
 == Credits ==
-superguppi, pixeldreher
+Thanks for your support: codemacher, web/dev/media, pixeldreher, superguppi
 
 == Changelog ==
 
