@@ -1,0 +1,11 @@
+{
+  "name": "structured-content",
+  "description": "Pimp your content with some feature boxes, which labels the output with micro formats http://schema.org/FAQPage",
+  "version": "0.11.1",
+  "license": "GPL-2.0",
+  "type": "wordpress-plugin",
+  "require": {
+    "php": ">=7.0",
+    "dnaber/requisite":"1.0"
+  }
+}

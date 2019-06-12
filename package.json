@@ -1,0 +1,21 @@
+{
+  "name": "structured-content-wordpress-plugin",
+  "version": "0.11.1",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others \"cgb-scripts start\" \"npm run watch-css\" \"npm run watch-js\"",
+    "build": "cgb-scripts build & npm run build-css & npm run build-js",
+    "eject": "cgb-scripts eject",
+    "build-css": "node-sass -r ./src/scss -o ./dist --output-style compressed",
+    "watch-css": "node-sass -rw ./src/scss -o ./dist --source-map-embed --source-map-contents",
+    "build-js": "node ./bin/build-js.js",
+    "watch-js": "node ./bin/watch.js"
+  },
+  "dependencies": {
+    "cgb-scripts": "1.9.8",
+    "node-sass": "4.9.3",
+    "concurrently": "4.0.1",
+    "node-minify": "3.5.0",
+    "chokidar": "2.0.4"
+  }
+}

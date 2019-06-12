@@ -1,0 +1,5 @@
+/nbproject/
+/node_modules/
+package-lock.json
+src/block/fs.faq.min.js
+.idea
