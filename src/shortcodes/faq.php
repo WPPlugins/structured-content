@@ -52,6 +52,13 @@
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "<?php echo $content; ?>"
+                    <?php if ( ! empty( $atts['img'] ) ) : ?>
+                    ,
+                    "image" : {
+                        "@type" : "ImageObject",
+                        "contentUrl" : "<?php echo $atts['img_url']; ?>"
+                    }
+                    <?php endif; ?>
                 }
             }
         ]

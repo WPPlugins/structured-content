@@ -2,15 +2,15 @@
 
 Contributors: gorbo,antonioleutsch
 Tags: structured data, structured content, seo, FAQ, JobPosting, featured snippet, serps, serp, google, schema.org, json, micro format
-Donate link: https://gorbo.de/structured-content/
+Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
 Tested up to: 5.2.1
 Requires PHP: 7.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-This structured content plugin for WordPress integrates small and flexible content boxes in your content area. The information is marked according to schema.org and output in the source code. It's your chance to beat the competition and for higher rank results – SEO for winners. Gutenberg ready!
+Add flexible content boxes with JSON-LD microdata output according to schema.org e.g. FAQ or JobPosting. It's your chance to beat the competition and for higher rank results – SEO for winners. Gutenberg ready!
 
 == Installation ==
 
