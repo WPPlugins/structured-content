@@ -6,6 +6,7 @@ import './styles/editor.scss';
 
 import InfoLabel from '../../components/infolabel'
 import icons from '../../utils/icons.jsx';
+import { escapeQuotes } from '../../utils/helper.jsx';
 
 /**
  * WordPress dependencies
@@ -301,7 +302,7 @@ registerBlockType( `structured-content/${ name }`, {
 
         console.log( attributes, className, thumbnailImageUrl, props );
         return (
-            `[sc_fs_faq html="${ attributes.giveHTML }" headline="${ attributes.questionTag }" question="${ attributes.question }" img="${ attributes.imageID }" img_alt="${ attributes.imageAlt }" css_class="${ attributes.cssClass }"]${ attributes.answer }[/sc_fs_faq]`
+            `[sc_fs_faq html="${ attributes.giveHTML }" headline="${ attributes.questionTag }" question="${ attributes.question }" img="${ attributes.imageID }" img_alt="${ attributes.imageAlt }" css_class="${ attributes.cssClass }"]${ escapeQuotes(attributes.answer) }[/sc_fs_faq]`
         );
     },
 } );

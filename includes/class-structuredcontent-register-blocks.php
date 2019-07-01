@@ -85,6 +85,7 @@ class StructuredContent_Register_Blocks
                 'style'         => $slug.'-frontend',
             )
         );
+
         register_block_type(
             $slug.'/job',
             array(
@@ -94,7 +95,14 @@ class StructuredContent_Register_Blocks
             )
         );
 
-
+        register_block_type(
+            $slug.'/event',
+            array(
+                'editor_script' => $slug.'-editor',
+                'editor_style'  => $slug.'-editor',
+                'style'         => $slug.'-frontend',
+            )
+        );
 
     }
 }

@@ -18,5 +18,9 @@ export const pickRelevantMediaFiles = ( image ) => {
 	return imageProps;
 };
 
+export const escapeQuotes = (string) => {
+    return string.replace(/"/g, '&quot;');
+};
+
 // Define accepted media for gallery blocks.
 export const ALLOWED_GALLERY_MEDIA_TYPES = [ 'image' ];

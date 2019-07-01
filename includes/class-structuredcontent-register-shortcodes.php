@@ -75,6 +75,7 @@ class StructuredContent_Shortcodes {
 
 		add_shortcode( 'sc_fs_faq', array( $this, 'faq' ) );
 		add_shortcode( 'sc_fs_job', array( $this, 'job' ) );
+		add_shortcode( 'sc_fs_event', array( $this, 'event' ) );
 
 	}
 
@@ -151,9 +152,9 @@ class StructuredContent_Shortcodes {
 			$image_meta     = wp_get_attachment_metadata( $image_id );
 			//var_dump($image_meta);
 			if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
-				$merged_atts['logo_url']       = $image_url;
+				$merged_atts['logo_url']      = $image_url;
 				$merged_atts['thumbnail_url'] = $image_thumburl;
-				$merged_atts['logo_size']      = array( $image_meta['width'], $image_meta['height'] );
+				$merged_atts['logo_size']     = array( $image_meta['width'], $image_meta['height'] );
 				if ( empty( $merged_atts['logo_alt'] ) ) {
 					$merged_atts['logo_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 				}
@@ -167,6 +168,38 @@ class StructuredContent_Shortcodes {
 		$atts = $merged_atts;
 		ob_start();
 		include STRUCTURED_CONTENT_PLUGIN_DIR . 'src/shortcodes/job.php';
+		$output = ob_get_contents();
+		ob_end_clean();
+
+		return $output;
+	}
+
+	public function event( $atts, $content = null ) {
+
+		$merged_atts = shortcode_atts(
+			array(
+				'css_class'        => '',
+				'title_tag'        => 'h2',
+				'html'             => 'true',
+				'title'            => '',
+				'description'      => '',
+				'start_date'       => '',
+				'end_date'         => '',
+				'event_location'   => '',
+				'street_address'   => '',
+				'address_locality' => '',
+				'address_region'   => '',
+				'postal_code'      => '',
+				'address_country'  => '',
+				'currency_code'    => '',
+			), $atts );
+
+		$merged_atts['headline_open_tag']  = '<' . $merged_atts["title_tag"] . '>';
+		$merged_atts['headline_close_tag'] = '</' . $merged_atts["title_tag"] . '>';
+
+		$atts = $merged_atts;
+		ob_start();
+		include STRUCTURED_CONTENT_PLUGIN_DIR . 'src/shortcodes/event.php';
 		$output = ob_get_contents();
 		ob_end_clean();
 

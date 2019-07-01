@@ -1,0 +1,63 @@
+/**
+ * #.# Editor Styles
+ *
+ * CSS for just Backend enqueued after style.scss
+ * which makes it higher in priority.
+ */
+.sc_fs_faq_dialog {
+  -webkit-box-shadow: 10px 10px 62px -1px rgba(0,0,0,0.75);
+  -moz-box-shadow: 10px 10px 62px -1px rgba(0,0,0,0.75);
+  box-shadow: 10px 10px 62px -1px rgba(0,0,0,0.75);
+  background-color: white;
+  z-index: 1000;
+
+  .inner {
+	.option {
+	  display:flex;
+	  justify-content:flex-start;
+	  align-items: flex-start;
+	  padding:1em;
+
+	  label {
+		width:20%;
+	  }
+	  textarea, input[type=text]{
+		flex:1;
+	  }
+	}
+  }
+  #answer {
+	height:8em;
+  }
+}
+
+.mce-menu-has-icons i.mce-i-sc_fs_faq:before {
+  content: "\f123";
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+  font: normal 16px/1 'dashicons' !important;
+  vertical-align: top;
+}
+
+#sc_fs_faq_inspector_controls {
+  label {
+	font-weight:bold;
+
+	textarea, form {
+	  font-weight: normal;
+	}
+	.help {
+	  font-weight:normal;
+	  font-size:0.8;
+	  font-style: italic;
+	}
+  }
+}
+.wp-block-structured-content-featured-snippet-faq {
+  textarea.question {
+	&:focus {
+	  border:none;
+	  box-shadow: none;
+	}
+  }
+}

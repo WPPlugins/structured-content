@@ -221,7 +221,8 @@
 			</div>
 	</section>
 <?php endif; ?>
-<script type="application/ld+json"> {
+<script type="application/ld+json">
+  {
 		"@context" : "http://schema.org/",
 		"@type" : "JobPosting",
 		"title" : "<?php echo $atts['title'] ?>",
@@ -259,19 +260,4 @@
 		}
         <?php endif; ?>
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </script>

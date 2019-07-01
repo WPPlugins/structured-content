@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Structured Content plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Structured Content 1.0.0\n"
+"Project-Id-Version: Structured Content 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/structured-content\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2019-06-11T14:31:49+00:00\n"
+"POT-Creation-Date: 2019-06-28T10:01:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.2.0\n"
 "X-Domain: structured-content\n"
@@ -44,14 +44,64 @@ msgstr ""
 msgid "Cheating huh?"
 msgstr ""
 
-#: src/shortcodes/job.php:29
+#: src/shortcodes/event.php:29
 #: dist/blocks.build.js:1
-msgid "Company"
+msgid "Event Meta"
 msgstr ""
 
+#: src/shortcodes/event.php:35
 #: src/shortcodes/job.php:35
 #: dist/blocks.build.js:1
 msgid "Name"
+msgstr ""
+
+#: src/shortcodes/event.php:43
+#: dist/blocks.build.js:1
+msgid "Start Date"
+msgstr ""
+
+#: src/shortcodes/event.php:51
+#: dist/blocks.build.js:1
+msgid "End Date"
+msgstr ""
+
+#: src/shortcodes/event.php:62
+msgid "EVENT Location"
+msgstr ""
+
+#: src/shortcodes/event.php:66
+#: src/shortcodes/job.php:77
+#: dist/blocks.build.js:1
+msgid "Street"
+msgstr ""
+
+#: src/shortcodes/event.php:75
+#: src/shortcodes/job.php:86
+#: dist/blocks.build.js:1
+msgid "Postal Code"
+msgstr ""
+
+#: src/shortcodes/event.php:83
+#: src/shortcodes/job.php:94
+#: dist/blocks.build.js:1
+msgid "Locality"
+msgstr ""
+
+#: src/shortcodes/event.php:93
+#: src/shortcodes/job.php:104
+#: dist/blocks.build.js:1
+msgid "Country ISO Code"
+msgstr ""
+
+#: src/shortcodes/event.php:101
+#: src/shortcodes/job.php:112
+#: dist/blocks.build.js:1
+msgid "Region ISO Code"
+msgstr ""
+
+#: src/shortcodes/job.php:29
+#: dist/blocks.build.js:1
+msgid "Company"
 msgstr ""
 
 #: src/shortcodes/job.php:43
@@ -67,31 +117,6 @@ msgstr ""
 #: src/shortcodes/job.php:73
 #: dist/blocks.build.js:1
 msgid "Job Location"
-msgstr ""
-
-#: src/shortcodes/job.php:77
-#: dist/blocks.build.js:1
-msgid "Street"
-msgstr ""
-
-#: src/shortcodes/job.php:86
-#: dist/blocks.build.js:1
-msgid "Postal Code"
-msgstr ""
-
-#: src/shortcodes/job.php:94
-#: dist/blocks.build.js:1
-msgid "Locality"
-msgstr ""
-
-#: src/shortcodes/job.php:104
-#: dist/blocks.build.js:1
-msgid "Country ISO Code"
-msgstr ""
-
-#: src/shortcodes/job.php:112
-#: dist/blocks.build.js:1
-msgid "Region ISO Code"
 msgstr ""
 
 #: src/shortcodes/job.php:125
@@ -304,4 +329,28 @@ msgstr ""
 
 #: dist/blocks.build.js:1
 msgid "USD"
+msgstr ""
+
+#: dist/blocks.build.js:1
+msgid "Event"
+msgstr ""
+
+#: dist/blocks.build.js:1
+msgid "event"
+msgstr ""
+
+#: dist/blocks.build.js:1
+msgid "Enter Your Event Title..."
+msgstr ""
+
+#: dist/blocks.build.js:1
+msgid "Enter your Event Description here..."
+msgstr ""
+
+#: dist/blocks.build.js:1
+msgid "Event Location Name"
+msgstr ""
+
+#: dist/blocks.build.js:1
+msgid "Event Location"
 msgstr ""
