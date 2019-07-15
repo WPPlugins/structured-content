@@ -1,6 +1,7 @@
 import faq from './tinymce/faq';
 import job from './tinymce/job';
 import event from './tinymce/event';
+import person from './tinymce/person';
 
 (function () {
     if (typeof tinymce !== 'undefined') {
@@ -14,7 +15,8 @@ import event from './tinymce/event';
                 menu: [
                     faq(editor),
                     job(editor),
-                    event(editor)
+                    event(editor),
+                    person(editor)
                 ],
             });
         });

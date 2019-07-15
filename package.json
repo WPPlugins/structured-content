@@ -9,5 +9,8 @@
   },
   "dependencies": {
     "cgb-scripts": "1.18.1"
+  },
+  "devDependencies": {
+    "lodash": "^4.17.14"
   }
 }

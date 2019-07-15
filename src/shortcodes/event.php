@@ -21,7 +21,7 @@
 		echo $atts['headline_close_tag'];
 		?>
         <p>
-			<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
+	        <?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
         </p>
         <div class="sc-row">
             <div class="sc-grey-box">
@@ -129,6 +129,6 @@
 				"addressCountry": "<?php echo $atts['address_country'] ?>"
             }
         },
-        "description": "<?php echo $content ?>"
+        "description": "<?php echo str_replace('"','\"', $content); ?>"
     }
 </script>

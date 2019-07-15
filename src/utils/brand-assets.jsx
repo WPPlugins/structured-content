@@ -9,7 +9,7 @@ const { SVG, Path, G } = wp.components;
 const icons = {};
 
 icons.categoryIcon =
-<SVG className="components-structuredcontent-logo-icon components-structuredcontent-logo-icon--blue components-panel__icon" height="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'>
+<SVG fill="#0fbe7c" className="components-structuredcontent-logo-icon components-structuredcontent-logo-icon--blue components-panel__icon" height="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'>
 	<g data-name='Ebene 2'>
 		<g data-name='Ebene 1'>
 			<rect width='29.13' height='3.93' x='10.44' y='9.02' rx='1.68' />

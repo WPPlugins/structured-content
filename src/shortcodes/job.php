@@ -12,6 +12,8 @@
  * @version  GIT: 1.0
  * @link     https://structured-content.com/
  */
+
+print_r($atts["description"]);
 ?>
 <?php if ( $atts['html'] === 'true' ) : ?>
 	<section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_job sc_card' : $atts['css_class']; ?>">
@@ -20,9 +22,9 @@
 			echo esc_attr( $atts['title'] );
 			echo $atts['headline_close_tag'];
 			?>
-			<div>
-				<?php echo $atts['description'] ?>
-			</div>
+			<p>
+				<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
+			</p>
 			<div class="sc-row">
 				<div class="sc-grey-box">
 					<div class="sc-box-label">
@@ -226,7 +228,7 @@
 		"@context" : "http://schema.org/",
 		"@type" : "JobPosting",
 		"title" : "<?php echo $atts['title'] ?>",
-		"description" : "<?php echo $atts['description'] ?>",
+		"description" : "<?php echo str_replace('"','\"', $content); ?>",
 		"datePosted" : "<?php echo get_the_date( 'Y-m-d', get_the_ID() ); ?>",
 		"validThrough" : "<?php echo $atts['valid_through'] ?>",
 		"employmentType" : "<?php echo $atts['employment_type'] ?>",

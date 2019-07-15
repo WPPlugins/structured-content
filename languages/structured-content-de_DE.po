@@ -5,8 +5,8 @@ msgstr ""
 "Project-Id-Version: Structured Content 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/structured-"
 "content\n"
-"POT-Creation-Date: 2019-06-28T10:01:30+00:00\n"
-"PO-Revision-Date: 2019-06-28 12:15+0200\n"
+"POT-Creation-Date: 2019-07-15T08:20:20+00:00\n"
+"PO-Revision-Date: 2019-07-15 10:30+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de_DE\n"
@@ -31,12 +31,9 @@ msgid ""
 "Pimp your content with some feature boxes, which labels the output with "
 "micro formats http://schema.org/"
 msgstr ""
-"Füge flexible Inhaltsboxen mit JSON-LD-Mikrodatenausgabe gemäß schema.org "
-"hinzu."
+"Füge Inhaltsboxen mit JSON-LD-Mikrodatenausgabe gemäß schema.org hinzu."
 
 #. Author of the plugin
-#, fuzzy
-#| msgid "Gordon Böhme, Antonio Leutsch, Marcel Deutschel, Rene Reimann"
 msgid "Gordon Böhme, Antonio Leutsch"
 msgstr "Gordon Böhme, Antonio Leutsch"
 
@@ -50,13 +47,14 @@ msgstr "Blöcke aktivieren oder deaktivieren"
 
 #: class-structuredcontent.php:70 class-structuredcontent.php:82
 msgid "Cheating huh?"
-msgstr "Schummeln gilt nicht!"
+msgstr "Schummeln gilt nicht!?"
 
 #: src/shortcodes/event.php:29 dist/blocks.build.js:1
 msgid "Event Meta"
 msgstr "Zusatzinfo"
 
-#: src/shortcodes/event.php:35 src/shortcodes/job.php:35 dist/blocks.build.js:1
+#: src/shortcodes/event.php:35 src/shortcodes/person.php:27
+#: src/shortcodes/job.php:37 dist/blocks.build.js:1
 msgid "Name"
 msgstr "Name"
 
@@ -68,125 +66,165 @@ msgstr "Veranstaltungsbeginn"
 msgid "End Date"
 msgstr "Veranstaltungsende"
 
-#: src/shortcodes/event.php:62
+#: src/shortcodes/event.php:63
 msgid "EVENT Location"
 msgstr "Veranstaltungsort"
 
-#: src/shortcodes/event.php:66 src/shortcodes/job.php:77 dist/blocks.build.js:1
+#: src/shortcodes/event.php:67 src/shortcodes/person.php:100
+#: src/shortcodes/job.php:79 dist/blocks.build.js:1
 msgid "Street"
 msgstr "Straße"
 
-#: src/shortcodes/event.php:75 src/shortcodes/job.php:86 dist/blocks.build.js:1
+#: src/shortcodes/event.php:76 src/shortcodes/person.php:109
+#: src/shortcodes/job.php:88 dist/blocks.build.js:1
 msgid "Postal Code"
 msgstr "Postleitzahl"
 
-#: src/shortcodes/event.php:83 src/shortcodes/job.php:94 dist/blocks.build.js:1
+#: src/shortcodes/event.php:84 src/shortcodes/person.php:117
+#: src/shortcodes/job.php:96 dist/blocks.build.js:1
 msgid "Locality"
 msgstr "Ort"
 
-#: src/shortcodes/event.php:93 src/shortcodes/job.php:104
-#: dist/blocks.build.js:1
+#: src/shortcodes/event.php:94 src/shortcodes/person.php:127
+#: src/shortcodes/job.php:106 dist/blocks.build.js:1
 msgid "Country ISO Code"
 msgstr "Land (ISO Code)"
 
-#: src/shortcodes/event.php:101 src/shortcodes/job.php:112
-#: dist/blocks.build.js:1
+#: src/shortcodes/event.php:102 src/shortcodes/person.php:135
+#: src/shortcodes/job.php:114 dist/blocks.build.js:1
 msgid "Region ISO Code"
 msgstr "Region (ISO Code)"
 
-#: src/shortcodes/job.php:29 dist/blocks.build.js:1
+#: src/shortcodes/person.php:21 dist/blocks.build.js:1
+msgid "Personal"
+msgstr "Personenangaben"
+
+#: src/shortcodes/person.php:35 dist/blocks.build.js:1
+msgid "Job Title"
+msgstr "Berufsangaben"
+
+#: src/shortcodes/person.php:46 dist/blocks.build.js:1
+msgid "Image"
+msgstr "Bild hinzufügen"
+
+#: src/shortcodes/person.php:65 dist/blocks.build.js:1
+msgid "Contact"
+msgstr "Kontakt"
+
+#: src/shortcodes/person.php:69 dist/blocks.build.js:1
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#: src/shortcodes/person.php:77 src/shortcodes/person.php:149
+#: dist/blocks.build.js:1
+msgid "URL"
+msgstr "URL"
+
+#: src/shortcodes/person.php:85 dist/blocks.build.js:1
+msgid "Telephone"
+msgstr "Telefon"
+
+#: src/shortcodes/person.php:96 dist/blocks.build.js:1
+msgid "Address"
+msgstr "Adresse"
+
+#: src/shortcodes/person.php:145 dist/blocks.build.js:1
+msgid "Colleague"
+msgstr "Mitarbeiter"
+
+#: src/shortcodes/job.php:31 dist/blocks.build.js:1
 msgid "Company"
 msgstr "Firma"
 
-#: src/shortcodes/job.php:43 dist/blocks.build.js:1
+#: src/shortcodes/job.php:45 dist/blocks.build.js:1
 msgid "Same as (Website / Social Media)"
 msgstr "Same as (URL d. Website/Social Media)"
 
-#: src/shortcodes/job.php:54 dist/blocks.build.js:1
+#: src/shortcodes/job.php:56 dist/blocks.build.js:1
 msgid "Logo"
 msgstr "Logo"
 
-#: src/shortcodes/job.php:73 dist/blocks.build.js:1
+#: src/shortcodes/job.php:75 dist/blocks.build.js:1
 msgid "Job Location"
 msgstr "Arbeitsort"
 
-#: src/shortcodes/job.php:125 dist/blocks.build.js:1
+#: src/shortcodes/job.php:127 dist/blocks.build.js:1
 msgid "Salary"
 msgstr "Gehalt"
 
-#: src/shortcodes/job.php:129 dist/blocks.build.js:1
+#: src/shortcodes/job.php:131 dist/blocks.build.js:1
 msgid "Unit"
 msgstr "Einheit"
 
-#: src/shortcodes/job.php:135 dist/blocks.build.js:1
+#: src/shortcodes/job.php:137 dist/blocks.build.js:1
 msgid "Hourly"
-msgstr "stündlich"
+msgstr "Stündlich"
 
-#: src/shortcodes/job.php:138 dist/blocks.build.js:1
+#: src/shortcodes/job.php:140 dist/blocks.build.js:1
 msgid "Daily"
-msgstr "täglich"
+msgstr "Täglich"
 
-#: src/shortcodes/job.php:141 dist/blocks.build.js:1
+#: src/shortcodes/job.php:143 dist/blocks.build.js:1
 msgid "Weekly"
-msgstr "wöchentlich"
+msgstr "Wöchentlich"
 
-#: src/shortcodes/job.php:144 dist/blocks.build.js:1
+#: src/shortcodes/job.php:146 dist/blocks.build.js:1
 msgid "Monthly"
-msgstr "monatlich"
+msgstr "Monatlich"
 
-#: src/shortcodes/job.php:147 dist/blocks.build.js:1
+#: src/shortcodes/job.php:149 dist/blocks.build.js:1
 msgid "Yearly"
-msgstr "jährlich"
+msgstr "Jährlich"
 
-#: src/shortcodes/job.php:156 dist/blocks.build.js:1
+#: src/shortcodes/job.php:158 dist/blocks.build.js:1
 msgid "Currency ISO Code"
 msgstr "Währung (ISO Code)"
 
-#: src/shortcodes/job.php:164 dist/blocks.build.js:1
+#: src/shortcodes/job.php:166 dist/blocks.build.js:1
 msgid "Value"
 msgstr "Wert"
 
-#: src/shortcodes/job.php:175 dist/blocks.build.js:1
+#: src/shortcodes/job.php:177 dist/blocks.build.js:1
 msgid "Job Meta"
 msgstr "Job-Details"
 
-#: src/shortcodes/job.php:179 dist/blocks.build.js:1
+#: src/shortcodes/job.php:181 dist/blocks.build.js:1
 msgid "Employment Type"
 msgstr "Beschäftigungsart"
 
-#: src/shortcodes/job.php:185 dist/blocks.build.js:1
+#: src/shortcodes/job.php:187 dist/blocks.build.js:1
 msgid "Full Time"
 msgstr "Vollzeit"
 
-#: src/shortcodes/job.php:188 dist/blocks.build.js:1
+#: src/shortcodes/job.php:190 dist/blocks.build.js:1
 msgid "Part Time"
 msgstr "Teilzeit"
 
-#: src/shortcodes/job.php:191 dist/blocks.build.js:1
+#: src/shortcodes/job.php:193 dist/blocks.build.js:1
 msgid "Contractor"
 msgstr "Auftragnehmer"
 
-#: src/shortcodes/job.php:194 dist/blocks.build.js:1
+#: src/shortcodes/job.php:196 dist/blocks.build.js:1
 msgid "Temporary"
 msgstr "Befristet"
 
-#: src/shortcodes/job.php:197 dist/blocks.build.js:1
+#: src/shortcodes/job.php:199 dist/blocks.build.js:1
 msgid "Intern"
 msgstr "Praktikant"
 
-#: src/shortcodes/job.php:200 dist/blocks.build.js:1
+#: src/shortcodes/job.php:202 dist/blocks.build.js:1
 msgid "Volunteer"
 msgstr "Volontär"
 
-#: src/shortcodes/job.php:203 dist/blocks.build.js:1
+#: src/shortcodes/job.php:205 dist/blocks.build.js:1
 msgid "Per Diem"
 msgstr "Tageweise"
 
-#: src/shortcodes/job.php:206 dist/blocks.build.js:1
+#: src/shortcodes/job.php:208 dist/blocks.build.js:1
 msgid "Other"
 msgstr "Andere"
 
-#: src/shortcodes/job.php:214 dist/blocks.build.js:1
+#: src/shortcodes/job.php:216 dist/blocks.build.js:1
 msgid "Valid Through"
 msgstr "Gültig bis"
 
@@ -236,7 +274,7 @@ msgstr "CSS Klasse"
 
 #: dist/blocks.build.js:1
 msgid "additional css classes ..."
-msgstr "Zusätzliche CSS-Klasse"
+msgstr "Zusätzliche CSS-Klasse."
 
 #: dist/blocks.build.js:1
 msgid "Render HTML"
@@ -248,7 +286,7 @@ msgstr "Frage hier eingeben ..."
 
 #: dist/blocks.build.js:1
 msgid "Enter your answer here..."
-msgstr "Antwort hier eingeben"
+msgstr "Antwort hier eingeben."
 
 #: dist/blocks.build.js:1
 msgid "Job"
@@ -268,7 +306,7 @@ msgstr "Titel tag"
 
 #: dist/blocks.build.js:1
 msgid "Enter Your job title here..."
-msgstr "Hier Stellenbezeichnung eingeben"
+msgstr "Hier Stellenbezeichnung eingeben."
 
 #: dist/blocks.build.js:1
 msgid "Enter your job description here..."
@@ -325,6 +363,46 @@ msgstr "Name des Veranstaltungsortes"
 #: dist/blocks.build.js:1
 msgid "Event Location"
 msgstr "Veranstaltungsort"
+
+#: dist/blocks.build.js:1
+msgid "Person"
+msgstr "Person"
+
+#: dist/blocks.build.js:1
+msgid "person search"
+msgstr "Jobsuche"
+
+#: dist/blocks.build.js:1
+msgid "person offer"
+msgstr "Stellenangebot"
+
+#: dist/blocks.build.js:1
+msgid "http://www.xyz.edu/students/alicejones.html"
+msgstr "http://uni.de/mitarbeiter/otto-normal.html"
+
+#: dist/blocks.build.js:1
+msgid "Person Name"
+msgstr "Max Mustermann"
+
+#: dist/blocks.build.js:1
+msgid "Professor"
+msgstr "Professor"
+
+#: dist/blocks.build.js:1
+msgid "jane-doe@xyz.edu"
+msgstr "max@mustermann.de"
+
+#: dist/blocks.build.js:1
+msgid "http://www.janedoe.com"
+msgstr "http://www.website.de"
+
+#: dist/blocks.build.js:1
+msgid "(425) 123-4567"
+msgstr "(030) 12345-67"
+
+#: dist/blocks.build.js:1
+msgid "Add One"
+msgstr "Hinzufügen"
 
 #~ msgid "Adds a FAQ block to the page."
 #~ msgstr "Fügt einen FAQ-Block auf der Seite ein."

@@ -27,4 +27,9 @@ icons.event =
 	<path d="M13.1 13.92h5.98l-.27-.26v5.67l.27-.26H13.1l.26.26V17.4v-3.05-.7c0-.32-.53-.32-.53 0v5.67c0 .13.12.25.27.25H19.08c.14 0 .26-.12.26-.25V17.4v-3.05-.7c0-.13-.12-.25-.26-.25H13.1c-.35 0-.35.5 0 .5z"/>
 </svg>;
 
+icons.person =
+<svg className="dashicon components-structuredcontent-svg" aria-hidden role="img" focusable="false" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+	<path d="M20.8 20.2c.8-1.2-1-4.8-2.3-5.4-.6-.4-1.4-.6-2.4-.8A7.2 7.2 0 0 0 12 1C8 1 4.9 4.2 4.9 8.2c0 2.4 1.2 4.5 3 5.8-1 .2-1.8.4-2.4.8-1.4.6-3.1 4.2-2.3 5.4 2.5 3.7 15.1 3.7 17.6 0z"/>
+</svg>;
+
 export default icons;

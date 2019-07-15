@@ -1,12 +1,12 @@
-== Structured Content ==
+== Structured Content (JSON-LD) #wpsc ==
 
 Contributors: gorbo,antonioleutsch
-Tags: structured content, seo, FAQ, FAQPage, JobPosting, featured snippet, wpsc, serps, schema.org, json-ld, micro data, structured data
+Tags: json-ld, FAQPage, JobPosting, Event, wpsc, structured content, serps, micro data, structured data
 Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
 Tested up to: 5.2.1
 Requires PHP: 7.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,10 +30,11 @@ You can test whether the information has been labeled correctly with the "Struct
 The basic goal is that your content can be better understood by the algorithms of different search engines.
 A special goal is, among other things, that your answers to questions from Google are displayed as featured snippets in the SERPs (position 0).
 
-The plugin works fine with the TinyMCE and Gutenberg! Currently the plugin offers three structured data elements:
+The plugin works fine with the TinyMCE and Gutenberg! Currently the plugin offers four structured data elements:
 - FAQ
 - JobPosting
 - Event
+- Person
 
 Structure your content now and MAKE CONTENT GREAT AGAIN! #wpsc
 

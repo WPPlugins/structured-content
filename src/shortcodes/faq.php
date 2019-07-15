@@ -51,7 +51,7 @@
                 "name": "<?php echo esc_attr( $atts['question'] ); ?>",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "<?php echo $content; ?>"
+                    "text": "<?php echo str_replace('"','\"', $content); ?>"
                     <?php if ( ! empty( $atts['img'] ) ) : ?>
                     ,
                     "image" : {

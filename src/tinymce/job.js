@@ -197,7 +197,6 @@ export default function ( editor ) {
 							html="${ e.data.giveHTML }" 
 							title="${ e.data.jobTitle }" 
 							title_tag="${ e.data.titleTag }" 
-							description="${ e.data.description }" 
 							valid_through="${ e.data.validThrough }" 
 							employment_type="${ e.data.employmentType }" 
 							company_name="${ e.data.companyName }" 
@@ -212,7 +211,7 @@ export default function ( editor ) {
 							quantitative_value="${ e.data.quantitativeValue }"
 							base_salary="${ e.data.baseSalary }"
 							css_class="${ e.data.sc_cssClass }"
-						]`
+						]${ e.data.description }[/sc_fs_job]`
 					);
 				},
 			} );

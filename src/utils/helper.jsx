@@ -22,5 +22,10 @@ export const escapeQuotes = (string) => {
     return string.replace(/"/g, '&quot;');
 };
 
+export const escapeQuotesSingle = (string) => {
+	console.log("convertert");
+    return string.replace(/"/g, '\"');
+};
+
 // Define accepted media for gallery blocks.
 export const ALLOWED_GALLERY_MEDIA_TYPES = [ 'image' ];

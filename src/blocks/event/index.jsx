@@ -1,9 +1,6 @@
 /**
  * Internal dependencies
  */
-import './styles/style.scss';
-import './styles/editor.scss';
-
 import InfoLabel from '../../components/infolabel'
 import icons from '../../utils/icons.jsx';
 import {escapeQuotes} from '../../utils/helper.jsx';
@@ -395,7 +392,7 @@ registerBlockType(`structured-content/${name}`, {
                 address_country="${attributes.addressCountry}"
                 css_class="${attributes.cssClass}"
                 ]
-                ${attributes.description}
+                ${escapeQuotes(attributes.description)}
                 [/sc_fs_event]`
         );
     },

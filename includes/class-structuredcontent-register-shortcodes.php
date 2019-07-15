@@ -76,6 +76,7 @@ class StructuredContent_Shortcodes {
 		add_shortcode( 'sc_fs_faq', array( $this, 'faq' ) );
 		add_shortcode( 'sc_fs_job', array( $this, 'job' ) );
 		add_shortcode( 'sc_fs_event', array( $this, 'event' ) );
+		add_shortcode( 'sc_fs_person', array( $this, 'person' ) );
 
 	}
 
@@ -166,6 +167,7 @@ class StructuredContent_Shortcodes {
 		$merged_atts['headline_close_tag'] = '</' . $merged_atts["title_tag"] . '>';
 
 		$atts = $merged_atts;
+
 		ob_start();
 		include STRUCTURED_CONTENT_PLUGIN_DIR . 'src/shortcodes/job.php';
 		$output = ob_get_contents();
@@ -200,6 +202,56 @@ class StructuredContent_Shortcodes {
 		$atts = $merged_atts;
 		ob_start();
 		include STRUCTURED_CONTENT_PLUGIN_DIR . 'src/shortcodes/event.php';
+		$output = ob_get_contents();
+		ob_end_clean();
+
+		return $output;
+	}
+
+	public function person( $atts, $content = null ) {
+
+		$merged_atts = shortcode_atts(
+			array(
+				'css_class'        => '',
+				'html'             => 'true',
+				'person_name'      => '',
+				'job_title'        => '',
+				'image_id'         => '',
+				'email'            => '',
+				'telephone'        => '',
+				'url'              => '',
+				'colleague'        => '',
+				'street_address'   => '',
+				'address_locality' => '',
+				'address_region'   => '',
+				'postal_code'      => '',
+				'address_country'  => '',
+			), $atts );
+
+		if ( ! empty( $merged_atts['image_id'] ) ) {
+			$image_id       = intval( $merged_atts['image_id'] );
+			$image_url      = wp_get_attachment_url( $image_id );
+			$image_thumburl = wp_get_attachment_image_url( $image_id, array( 150, 150 ) );
+			$image_meta     = wp_get_attachment_metadata( $image_id );
+
+			if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
+				$merged_atts['image_url']     = $image_url;
+				$merged_atts['thumbnail_url'] = $image_thumburl;
+				$merged_atts['image_size']    = array( $image_meta['width'], $image_meta['height'] );
+				if ( empty( $merged_atts['image_alt'] ) ) {
+					$merged_atts['image_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
+				}
+			} else {
+				$merged_atts['image'] = 0;
+			}
+		}
+
+		$merged_atts['links'] = explode( ",", $atts['colleague'] );
+
+		$atts = $merged_atts;
+
+		ob_start();
+		include STRUCTURED_CONTENT_PLUGIN_DIR . 'src/shortcodes/person.php';
 		$output = ob_get_contents();
 		ob_end_clean();
 
