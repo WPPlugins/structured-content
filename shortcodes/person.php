@@ -13,7 +13,7 @@
  * @link     https://structuredcontent.com/
  */
 ?>
-<?php if ( $atts['html'] === 'true' ) : ?>
+<?php if ( ! isset( $atts['html'] ) || $atts['html'] === 'true' ) : ?>
     <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_person sc_card' : $atts['css_class']; ?>">
         <div class="sc-row">
             <div class="sc-grey-box">

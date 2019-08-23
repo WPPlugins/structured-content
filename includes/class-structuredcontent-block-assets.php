@@ -75,6 +75,7 @@ class StructuredContent_Block_Assets {
 		add_action( 'init', array( $this, 'block_assets' ) );
 		add_action( 'init', array( $this, 'editor_assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_style' ) );
+
 	}
 
 	/**
@@ -83,7 +84,6 @@ class StructuredContent_Block_Assets {
 	 * @access public
 	 */
 	public function block_assets() {
-
 		// Styles.
 		wp_enqueue_style(
 			$this->_slug . '-frontend',
@@ -112,7 +112,7 @@ class StructuredContent_Block_Assets {
 		wp_register_script(
 			$this->_slug . '-editor',
 			$this->_url . '/dist/blocks.build.js',
-			array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-plugins', 'wp-components', 'wp-edit-post', 'wp-api' ),
+			array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-plugins', 'wp-components', 'wp-edit-post', 'wp-api', 'wp-date' ),
 			time(),
 			true
 		);

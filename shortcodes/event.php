@@ -13,15 +13,25 @@
  * @link     https://structuredcontent.com/
  */ ?>
 
-<?php if ( $atts['html'] === 'true' ) : ?>
+<?php if ( ! isset( $atts['html'] ) || $atts['html'] === 'true' ) : ?>
     <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_event sc_card' : $atts['css_class']; ?>">
 		<?php
 		echo $atts['headline_open_tag'];
 		echo esc_attr( $atts['title'] );
 		echo $atts['headline_close_tag'];
 		?>
+		<?php if ( ! empty( $atts['image_id'] ) ) : ?>
+            <figure>
+                <a href="<?php echo $atts['img_url']; ?>" title="<?php echo $atts['img_alt']; ?>">
+                    <img src="<?php echo $atts['thumbnail_url']; ?>" alt="<?php echo $atts['img_alt']; ?>"/>
+                </a>
+                <meta content="<?php echo $atts['img_url'] ?>">
+                <meta content="<?php echo $atts['img_size'][0]; ?>">
+                <meta content="<?php echo $atts['img_size'][1]; ?>">
+            </figure>
+		<?php endif; ?>
         <p>
-	        <?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
+			<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
         </p>
         <div class="sc-row">
             <div class="sc-grey-box">
@@ -43,7 +53,7 @@
 								<?php echo __( 'Start Date', 'structured-content' ) ?>
                             </div>
                             <div class="wp-block-structured-content-event__sameAs">
-								<?php echo date('d.m.Y', strtotime($atts['start_date'])) ?>
+								<?php echo date( 'd.m.Y H:i', strtotime( $atts['start_date'] ) ) ?>
                             </div>
                         </div>
                         <div class="sc-input-group">
@@ -51,8 +61,7 @@
 								<?php echo __( 'End Date', 'structured-content' ) ?>
                             </div>
                             <div class="wp-block-structured-content-event__sameAs">
-								<?php echo date('d.m.Y', strtotime($atts['end_date'])) ?>
-
+								<?php echo date( 'd.m.Y H:i', strtotime( $atts['end_date'] ) ) ?>
                             </div>
                         </div>
                     </div>
@@ -106,6 +115,26 @@
                         </div>
                     </div>
                 </div>
+	            <?php if ( $atts['currency_code'] && $atts['price'] ) : ?>
+                    <div class="sc-row">
+                        <div class="sc-input-group">
+                            <div class="sc-input-label">
+                                <?php echo __( 'Currency ISO Code', 'structured-content' ) ?>
+                            </div>
+                            <div class="wp-block-structured-content-event__currency">
+                                <?php echo $atts['currency_code'] ?>
+                            </div>
+                        </div>
+                        <div class="sc-input-group">
+                            <div class="sc-input-label">
+                                <?php echo __( 'Price', 'structured-content' ) ?>
+                            </div>
+                            <div class="wp-block-structured-content-event__price">
+                                <?php echo number_format_i18n( $atts['price'], 2) ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     </section>
@@ -129,6 +158,16 @@
 				"addressCountry": "<?php echo $atts['address_country'] ?>"
             }
         },
-        "description": "<?php echo str_replace('"','\"', $content); ?>"
+      <?php if ( $atts['image_id'] ) : ?>
+            "image" : ["<?php echo wp_get_attachment_url( $atts['image_id'] ) ?>"],
+    <?php endif; ?>
+    <?php if ( $atts['currency_code'] && $atts['price'] ) : ?>
+        "offers": {
+            "@type": "Offer",
+            "price": "<?php echo number_format( $atts['price'], 2, '.', '' ) ?>",
+            "priceCurrency": "<?php echo $atts['currency_code'] ?>"
+        },
+    <?php endif; ?>
+        "description": "<?php echo str_replace( '"', '\"', $content ); ?>"
     }
 </script>

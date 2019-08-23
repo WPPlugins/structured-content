@@ -1,11 +1,17 @@
-export default function (editor) {
+export default function ( editor ) {
+    let postfixDateLabel;
+    let minWidth = 500;
+    if ( !datetimeLocalSupported() ) {
+         postfixDateLabel = '(Format: 2019-08-22T10:25)';
+         minWidth = 800;
+    }
     return {
         text   : 'Event',
         tooltip: 'Adds a Event block to the page.',
         onclick: () => {
-            editor.windowManager.open({
+            editor.windowManager.open( {
                 title     : 'Featured Snippet Event',
-                minWidth  : 500,
+                minWidth  : minWidth,
                 height    : 500,
                 autoScroll: true,
                 classes   : 'sc-panel',
@@ -21,17 +27,17 @@ export default function (editor) {
                         name  : 'titleTag',
                         label : 'Headline-Tag',
                         values: [
-                            {text: 'h2', value: 'h2'},
-                            {text: 'h3', value: 'h3'},
-                            {text: 'h4', value: 'h4'},
-                            {text: 'h5', value: 'h5'},
-                            {text: 'h6', value: 'h6'},
-                            {text: 'p', value: 'p'},
+                            { text: 'h2', value: 'h2' },
+                            { text: 'h3', value: 'h3' },
+                            { text: 'h4', value: 'h4' },
+                            { text: 'h5', value: 'h5' },
+                            { text: 'h6', value: 'h6' },
+                            { text: 'p', value: 'p' },
                         ],
                         value : 'h2', // Sets the default
                     },
                     {
-                        label      : 'Job Title',
+                        label      : 'Title',
                         type       : 'textbox',
                         name       : 'title',
                         value      : '',
@@ -64,13 +70,13 @@ export default function (editor) {
                     {
                         type   : 'textbox',
                         name   : 'startDate',
-                        label  : 'Start Date',
+                        label  : `Start Date ${postfixDateLabel}`,
                         classes: 'sc_start_date',
                     },
                     {
                         type   : 'textbox',
                         name   : 'endDate',
-                        label  : 'End Date',
+                        label  : `End Date ${postfixDateLabel}`,
                         classes: 'sc_end_date',
                     },
                     {
@@ -124,26 +130,33 @@ export default function (editor) {
                 onsubmit  : e => {
                     editor.insertContent(
                         `[sc_fs_event 
-                html="${e.data.giveHTML}" 
-                title="${e.data.title}" 
-                title_tag="${e.data.titleTag}"
-                event_location="${e.data.eventLocation}"
-                start_date="${e.data.startDate}"
-                end_date="${e.data.endDate}"
-                street_address="${e.data.streetAddress}"
-                address_locality="${e.data.addressLocality}"
-                address_region="${e.data.addressRegion}"
-                postal_code="${e.data.postalCode}"
-                address_country="${e.data.addressCountry}"
-                css_class="${e.data.cssClass}"
+                html="${ e.data.giveHTML }" 
+                title="${ e.data.title }" 
+                title_tag="${ e.data.titleTag }"
+                event_location="${ e.data.eventLocation }"
+                start_date="${ e.data.startDate }"
+                end_date="${ e.data.endDate }"
+                street_address="${ e.data.streetAddress }"
+                address_locality="${ e.data.addressLocality }"
+                address_region="${ e.data.addressRegion }"
+                postal_code="${ e.data.postalCode }"
+                address_country="${ e.data.addressCountry }"
+                css_class="${ e.data.cssClass }"
                 ]
-                ${e.data.description}
+                ${ e.data.description }
                 [/sc_fs_event]`
                     );
                 },
-            });
-            $('.sc_end_date').prop('type', 'date');
-            $('.sc_start_date').prop('type', 'date');
+            } );
+            if ( datetimeLocalSupported() ) {
+                $( '.mce-sc_start_date' ).prop( 'type', 'datetime-local' );
+                $( '.mce-sc_end_date' ).prop( 'type', 'datetime-local' );
+            }
         },
     }
+};
+window.datetimeLocalSupported = function () {
+    let input = document.createElement( 'input' );
+    input.setAttribute( 'type', 'datetime-local' );
+    return input.type === 'datetime-local';
 };

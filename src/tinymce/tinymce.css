@@ -1,0 +1,68 @@
+form#sc-start-point input:not([type="checkbox"]),
+form#sc-start-point select {
+    width: 69%;
+    display: block;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    height: 30px;
+    border: 1px solid #dddddd;
+}
+
+input.mce-sc_serialized {
+    display: none;
+}
+
+form#sc-start-point label {
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    width: 31%;
+    float: left;
+}
+
+form#sc-start-point div {
+    overflow: hidden;
+    clear: both;
+}
+
+form#sc-start-point div[name="imageID"] {
+    width: 31%;
+    float: left;
+}
+
+.sc-hr {
+    border: 0.5px solid #dddddd;
+    margin: 10px 0;
+}
+
+form#sc-start-point div[name="imageID"]::before {
+    content: 'Bild ID: ';
+    pointer-events: none;
+}
+
+button#addOne {
+    width: 100%;
+}
+
+div#fields fieldset {
+    padding-top: 15px;
+}
+
+.mce-btn.removeLast {
+    display: none;
+}
+
+form#sc-start-point fieldset:last-of-type .mce-btn.removeLast {
+    display: table;
+}
+
+form#sc-start-point textarea {
+    border: 1px solid #ddd;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.07);
+    background-color: #fff;
+    color: #32373c;
+    margin-bottom: 15px;
+    width: 69%;
+    display: block;
+    box-sizing: border-box;
+}

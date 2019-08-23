@@ -32,7 +32,7 @@ export default function ( editor ) {
 						value : 'h2', // Sets the default
 					},
 					{
-						label      : 'Job Title',
+						label      : 'Title',
 						type       : 'textbox',
 						name       : 'jobTitle',
 						value      : '',

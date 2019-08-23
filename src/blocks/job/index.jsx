@@ -1,6 +1,7 @@
 /**
  * Internal dependencies
  */
+import VisibleLabel from '../../components/visibleLabel'
 import InfoLabel from '../../components/infolabel'
 import icons from '../../utils/icons.jsx';
 import {escapeQuotes, escapeQuotesSingle} from '../../utils/helper.jsx';
@@ -11,7 +12,7 @@ import {escapeQuotes, escapeQuotesSingle} from '../../utils/helper.jsx';
 const {__} = wp.i18n; // Import __() from wp.i18n
 const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.editor;
 const {Fragment} = wp.element;
-const {PanelRow, PanelBody, SelectControl, TextControl, ToggleControl} = wp.components;
+const {PanelRow, PanelBody, SelectControl, TextControl} = wp.components;
 const {registerBlockType} = wp.blocks;
 
 /**
@@ -19,11 +20,11 @@ const {registerBlockType} = wp.blocks;
  */
 const name = 'job';
 
-const title = __('Job', 'structured-content');
+const blockTitle = __('Job', 'structured-content');
 
 const icon = icons.job;
 
-const iconColor = '#0fbe7c';
+const iconColor = '#F03009';
 
 const keywords = [
     __('job search', 'structured-content'),
@@ -33,7 +34,7 @@ const keywords = [
 
 
 const blockAttributes = {
-    jobTitle         : {
+    title         : {
         type    : 'string',
         selector: '.wp-block-structured-content-job__title',
         default : 'Job Title'
@@ -47,66 +48,66 @@ const blockAttributes = {
         selector: '.wp-block-structured-content-job__description',
         default : '',
     },
-    validThrough     : {
+    valid_through     : {
         type   : 'string',
         default: '',
     },
-    companyName      : {
+    company_name      : {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__companyName',
+        selector: '.wp-block-structured-content-job__company_name',
         default : '',
     },
-    employmentType   : {
+    employment_type   : {
         type    : 'string',
         selector: '.wp-block-structured-content-job__type',
         default : 'FULL_TIME',
     },
-    sameAs           : {
+    same_as           : {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__sameAs',
+        selector: '.wp-block-structured-content-job__same_as',
         default : '',
     },
-    streetAddress    : {
+    street_address    : {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__streetAddress',
+        selector: '.wp-block-structured-content-job__street_address',
         default : '',
     },
-    addressLocality  : {
+    address_locality  : {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__addressLocality',
+        selector: '.wp-block-structured-content-job__address_locality',
         default : '',
     },
-    postalCode       : {
+    postal_code       : {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__postalCode',
+        selector: '.wp-block-structured-content-job__postal_code',
         default : '',
     },
-    addressRegion    : {
+    address_region    : {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__addressRegion',
+        selector: '.wp-block-structured-content-job__address_region',
         default : '',
     },
-    addressCountry   : {
+    address_country   : {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__addressCountry',
+        selector: '.wp-block-structured-content-job__address_country',
         default : '',
     },
-    baseSalary       : {
+    base_salary       : {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__baseSalary',
+        selector: '.wp-block-structured-content-job__base_salary',
         default : 'HOUR'
     },
-    currencyCode     : {
+    currency_code     : {
         type    : 'string',
         selector: '.wp-block-structured-content-job__currency',
         default : '',
     },
-    quantitativeValue: {
+    quantitative_value: {
         type    : 'string',
-        selector: '.wp-block-structured-content-job__quantitativeValue',
+        selector: '.wp-block-structured-content-job__quantitative_value',
         default : '',
     },
-    imageID          : {
+    logo_id          : {
         type   : 'number',
         default: ''
     },
@@ -118,14 +119,14 @@ const blockAttributes = {
         type   : 'string',
         default: ''
     },
-    cssClass         : {
+    css_class         : {
         type   : 'string',
         default: ''
     },
     textAlign        : {
         type: 'string',
     },
-    giveHTML         : {
+    html         : {
         type   : 'bool',
         default: true,
     },
@@ -146,7 +147,7 @@ const blockAttributes = {
  *                             registered; otherwise `undefined`.
  */
 registerBlockType(`structured-content/${name}`, {
-    title   : title, // Block title.
+    title   : blockTitle, // Block title.
     icon    : {src: icon, foreground: iconColor},
     category: 'structured-content',
     keywords: keywords,
@@ -169,31 +170,30 @@ registerBlockType(`structured-content/${name}`, {
                   align,
                   textAlign,
                   titleTag,
-                  jobTitle,
-                  cssClass,
+                  title,
+                  css_class,
                   description,
-                  sameAs,
-                  companyName,
-                  streetAddress,
-                  addressLocality,
-                  postalCode,
-                  addressRegion,
-                  addressCountry,
-                  baseSalary,
-                  currencyCode,
-                  quantitativeValue,
-                  validThrough,
-                  employmentType,
-                  imageID,
+                  same_as,
+                  company_name,
+                  street_address,
+                  address_locality,
+                  postal_code,
+                  address_region,
+                  address_country,
+                  base_salary,
+                  currency_code,
+                  quantitative_value,
+                  valid_through,
+                  employment_type,
+                  logo_id,
                   imageAlt,
                   thumbnailImageUrl,
-                  giveHTML,
+                  html,
               } = attributes;
 
         function onImageSelect(imageObject) {
-            console.log(imageObject);
             setAttributes({
-                imageID          : imageObject.id,
+                logo_id          : imageObject.id,
                 imageAlt         : imageObject.alt,
                 thumbnailImageUrl: imageObject.sizes.thumbnail.url,
             });
@@ -201,7 +201,7 @@ registerBlockType(`structured-content/${name}`, {
 
         function onRemoveImage() {
             setAttributes({
-                imageID          : null,
+                logo_id          : null,
                 imageAlt         : null,
                 thumbnailImageUrl: '',
             });
@@ -245,18 +245,10 @@ registerBlockType(`structured-content/${name}`, {
                                     <TextControl
                                         label={__('CSS class', 'structured-content')}
                                         className="w-100"
-                                        value={cssClass}
+                                        value={css_class}
                                         placeholder={__('additional css classes ...', 'structured-content')}
-                                        onChange={(cssClass) => setAttributes({cssClass: cssClass})}
+                                        onChange={(css_class) => setAttributes({css_class: css_class})}
                                     />
-                                </PanelRow>
-                                <PanelRow>
-                                    <ToggleControl
-                                        label={__('Render HTML', 'structured-content')}
-                                        checked={giveHTML}
-                                        onChange={(giveHTML) => {
-                                            setAttributes({giveHTML: giveHTML})
-                                        }}/>
                                 </PanelRow>
                             </PanelBody>
                         </InspectorControls>
@@ -266,12 +258,13 @@ registerBlockType(`structured-content/${name}`, {
                     className={
                         className,
                         align && `align${align}`,
-                        cssClass ? cssClass : `sc_card`
+                        css_class ? css_class : `sc_card`
                     }
                     style={{
                         textAlign: textAlign,
                     }}>
                     <div style={{marginBottom: 5, overflow: 'hidden'}}>
+                        <div onClick={() => {setAttributes({html : !html})}}>{ VisibleLabel( html ) }</div>
                         {InfoLabel({
                             URL  : 'https://developers.google.com/search/docs/data-types/job-posting',
                             float: 'right'
@@ -281,10 +274,10 @@ registerBlockType(`structured-content/${name}`, {
                         {wp.element.createElement(titleTag, {},
                             <PlainText
                                 placeholder={__('Enter Your job title here...', 'structured-content')}
-                                value={jobTitle}
+                                value={title}
                                 className='wp-block-structured-content-job__title'
                                 tag={titleTag}
-                                onChange={(value) => setAttributes({jobTitle: value})}
+                                onChange={(value) => setAttributes({title: value})}
                                 keepPlaceholderOnFocus
                             />
                         )}
@@ -313,10 +306,10 @@ registerBlockType(`structured-content/${name}`, {
                                             </div>
                                             <TextControl
                                                 type="text"
-                                                value={companyName}
+                                                value={company_name}
                                                 placeholder="Company Name"
-                                                className="wp-block-structured-content-job__companyName"
-                                                onChange={(companyName) => setAttributes({companyName: companyName})}
+                                                className="wp-block-structured-content-job__company_name"
+                                                onChange={(company_name) => setAttributes({company_name: company_name})}
                                             />
                                         </div>
                                         <div className="sc-input-group">
@@ -325,10 +318,10 @@ registerBlockType(`structured-content/${name}`, {
                                             </div>
                                             <TextControl
                                                 type="url"
-                                                value={sameAs}
+                                                value={same_as}
                                                 placeholder={__('https://your-website.com', 'structured-content')}
-                                                className="wp-block-structured-content-job__sameAs"
-                                                onChange={(sameAs) => setAttributes({sameAs: sameAs})}
+                                                className="wp-block-structured-content-job__same_as"
+                                                onChange={(same_as) => setAttributes({same_as: same_as})}
                                             />
                                         </div>
                                     </div>
@@ -341,7 +334,7 @@ registerBlockType(`structured-content/${name}`, {
                                                 <MediaUpload
                                                     onSelect={onImageSelect}
                                                     type="image"
-                                                    value={imageID}
+                                                    value={logo_id}
                                                     render={({open}) => (
                                                         <button className="components-button is-button is-default"
                                                                 onClick={open}>
@@ -391,9 +384,9 @@ registerBlockType(`structured-content/${name}`, {
                                     <TextControl
                                         placeholder={__('Any Street 3A', 'structured-content')}
                                         type="text"
-                                        value={streetAddress}
-                                        className="wp-block-structured-content-job__streetAddress"
-                                        onChange={(streetAddress) => setAttributes({streetAddress: streetAddress})}
+                                        value={street_address}
+                                        className="wp-block-structured-content-job__street_address"
+                                        onChange={(street_address) => setAttributes({street_address: street_address})}
                                     />
                                 </div>
                                 <div className="sc-row">
@@ -404,9 +397,9 @@ registerBlockType(`structured-content/${name}`, {
                                         <TextControl
                                             placeholder={__('Any Postal Code', 'structured-content')}
                                             type="text"
-                                            value={postalCode}
-                                            className="wp-block-structured-content-job__postalCode"
-                                            onChange={(postalCode) => setAttributes({postalCode: postalCode})}
+                                            value={postal_code}
+                                            className="wp-block-structured-content-job__postal_code"
+                                            onChange={(postal_code) => setAttributes({postal_code: postal_code})}
                                         />
                                     </div>
                                     <div className="sc-input-group">
@@ -416,9 +409,9 @@ registerBlockType(`structured-content/${name}`, {
                                         <TextControl
                                             placeholder={__('Any City', 'structured-content')}
                                             type="text"
-                                            value={addressLocality}
-                                            className="wp-block-structured-content-job__addressLocality"
-                                            onChange={(addressLocality) => setAttributes({addressLocality: addressLocality})}
+                                            value={address_locality}
+                                            className="wp-block-structured-content-job__address_locality"
+                                            onChange={(address_locality) => setAttributes({address_locality: address_locality})}
                                         />
                                     </div>
                                 </div>
@@ -430,9 +423,9 @@ registerBlockType(`structured-content/${name}`, {
                                         <TextControl
                                             placeholder={__('US', 'structured-content')}
                                             type="text"
-                                            value={addressCountry}
-                                            className="wp-block-structured-content-job__addressCountry"
-                                            onChange={(addressCountry) => setAttributes({addressCountry: addressCountry})}
+                                            value={address_country}
+                                            className="wp-block-structured-content-job__address_country"
+                                            onChange={(address_country) => setAttributes({address_country: address_country})}
                                         />
                                     </div>
                                     <div className="sc-input-group">
@@ -442,9 +435,9 @@ registerBlockType(`structured-content/${name}`, {
                                         <TextControl
                                             placeholder={__('CA', 'structured-content')}
                                             type="text"
-                                            value={addressRegion}
-                                            className="wp-block-structured-content-job__addressRegion"
-                                            onChange={(addressRegion) => setAttributes({addressRegion: addressRegion})}
+                                            value={address_region}
+                                            className="wp-block-structured-content-job__address_region"
+                                            onChange={(address_region) => setAttributes({address_region: address_region})}
                                         />
                                     </div>
                                 </div>
@@ -460,7 +453,7 @@ registerBlockType(`structured-content/${name}`, {
                                         {__('Unit', 'structured-content')}
                                     </div>
                                     <SelectControl
-                                        value={baseSalary}
+                                        value={base_salary}
                                         className="w-100"
                                         options={[
                                             {label: __('Hourly', 'structured-content'), value: 'HOUR'},
@@ -469,8 +462,8 @@ registerBlockType(`structured-content/${name}`, {
                                             {label: __('Monthly', 'structured-content'), value: 'MONTH'},
                                             {label: __('Yearly', 'structured-content'), value: 'YEAR'},
                                         ]}
-                                        onChange={(baseSalary) => {
-                                            setAttributes({baseSalary: baseSalary})
+                                        onChange={(base_salary) => {
+                                            setAttributes({base_salary: base_salary})
                                         }}
                                     />
                                 </div>
@@ -481,10 +474,10 @@ registerBlockType(`structured-content/${name}`, {
                                         </div>
                                         <TextControl
                                             placeholder={__('USD', 'structured-content')}
-                                            value={currencyCode}
+                                            value={currency_code}
                                             type="text"
                                             className='wp-block-structured-content-job__currency'
-                                            onChange={(currencyCode) => setAttributes({currencyCode: currencyCode})}
+                                            onChange={(currency_code) => setAttributes({currency_code: currency_code})}
                                         />
                                     </div>
                                     <div className="sc-input-group">
@@ -494,9 +487,9 @@ registerBlockType(`structured-content/${name}`, {
                                         <TextControl
                                             placeholder="40"
                                             type="number"
-                                            value={quantitativeValue}
-                                            className="wp-block-structured-content-job__quantitativeValue"
-                                            onChange={(quantitativeValue) => setAttributes({quantitativeValue: quantitativeValue})}
+                                            value={quantitative_value}
+                                            className="wp-block-structured-content-job__quantitative_value"
+                                            onChange={(quantitative_value) => setAttributes({quantitative_value: quantitative_value})}
                                         />
                                     </div>
                                 </div>
@@ -510,7 +503,7 @@ registerBlockType(`structured-content/${name}`, {
                                         {__('Employment Type', 'structured-content')}
                                     </div>
                                     <SelectControl
-                                        value={employmentType}
+                                        value={employment_type}
                                         className="w-100"
                                         options={[
                                             {label: __('Full Time', 'structured-content'), value: 'FULL_TIME'},
@@ -522,8 +515,8 @@ registerBlockType(`structured-content/${name}`, {
                                             {label: __('Per Diem', 'structured-content'), value: 'PER_DIEM'},
                                             {label: __('Other', 'structured-content'), value: 'OTHER'},
                                         ]}
-                                        onChange={(employmentType) => {
-                                            setAttributes({employmentType: employmentType});
+                                        onChange={(employment_type) => {
+                                            setAttributes({employment_type: employment_type});
                                         }}
                                     />
                                 </div>
@@ -533,8 +526,8 @@ registerBlockType(`structured-content/${name}`, {
                                     </div>
                                     <TextControl
                                         type="date"
-                                        value={validThrough}
-                                        onChange={(validThrough) => setAttributes({validThrough: validThrough})}
+                                        value={valid_through}
+                                        onChange={(valid_through) => setAttributes({valid_through: valid_through})}
                                     />
                                 </div>
                             </div>
@@ -555,52 +548,8 @@ registerBlockType(`structured-content/${name}`, {
      */
     save: function (props) {
 
-        const {attributes, className} = props;
-        const {thumbnailImageUrl} = props.attributes;
-
-        console.log(attributes, className, thumbnailImageUrl);
-        console.log(
-            `[sc_fs_job 
-            html="${attributes.giveHTML}" 
-            title="${attributes.jobTitle}" 
-            title_tag="${attributes.titleTag}" 
-            description="${escapeQuotesSingle(attributes.description)}" 
-            valid_through="${attributes.validThrough}" 
-            employment_type="${attributes.employmentType}" 
-            company_name="${attributes.companyName}" 
-            same_as="${attributes.sameAs}" 
-            logo_id="${attributes.imageID}"
-            street_address="${attributes.streetAddress}"
-            address_locality="${attributes.addressLocality}"
-            address_region="${attributes.addressRegion}"
-            postal_code="${attributes.postalCode}"
-            address_country="${attributes.addressCountry}"
-            currency_code="${attributes.currencyCode}"
-            quantitative_value="${attributes.quantitativeValue}"
-            base_salary="${attributes.baseSalary}"
-            css_class="${attributes.cssClass}"
-            ]`
-        );
-        return (
-            `[sc_fs_job 
-            html="${attributes.giveHTML}" 
-            title="${attributes.jobTitle}" 
-            title_tag="${attributes.titleTag}"
-            valid_through="${attributes.validThrough}" 
-            employment_type="${attributes.employmentType}" 
-            company_name="${attributes.companyName}" 
-            same_as="${attributes.sameAs}" 
-            logo_id="${attributes.imageID}"
-            street_address="${attributes.streetAddress}"
-            address_locality="${attributes.addressLocality}"
-            address_region="${attributes.addressRegion}"
-            postal_code="${attributes.postalCode}"
-            address_country="${attributes.addressCountry}"
-            currency_code="${attributes.currencyCode}"
-            quantitative_value="${attributes.quantitativeValue}"
-            base_salary="${attributes.baseSalary}"
-            css_class="${attributes.cssClass}"
-            ]${escapeQuotes(attributes.description)}[/sc_fs_job]`
-        );
+        const {attributes} = props;
+        attributes.description = escapeQuotes(attributes.description);
+        return null;
     }
 });

@@ -1,5 +1,6 @@
 import faq from './tinymce/faq';
 import job from './tinymce/job';
+import multiFaq from './tinymce/multiFaq';
 import event from './tinymce/event';
 import person from './tinymce/person';
 
@@ -14,6 +15,7 @@ import person from './tinymce/person';
                 type: 'menubutton',
                 menu: [
                     faq(editor),
+                    multiFaq(editor),
                     job(editor),
                     event(editor),
                     person(editor)
@@ -21,6 +23,7 @@ import person from './tinymce/person';
             });
         });
     }
+
 })();
 
 jQuery(document).ready(function ($) {
@@ -28,22 +31,34 @@ jQuery(document).ready(function ($) {
 
     function upload_image_tinymce(e) {
         e.preventDefault();
-        const $input_field = $('.mce-image');
-        const custom_uploader = (wp.media.frames.file_frame = wp.media({
-            title   : 'Add Image',
-            button  : {
-                text: 'Add Image',
-            },
-            multiple: false,
-        }));
-        custom_uploader.on('select', function () {
-            const attachment = custom_uploader
+        let idTarget;
+        let val = true;
+        if (typeof e.target.dataset.target === 'undefined') {
+            idTarget = $('.mce-image');
+        } else {
+            idTarget = $(`#${e.target.dataset.target}`);
+            val = !val;
+        }
+        const customUploader = (
+            wp.media.frames.file_frame = wp.media(
+                {
+                    title   : 'Add Image',
+                    button  : {
+                        text: 'Add Image',
+                    },
+                    multiple: false,
+                }
+            )
+        );
+        customUploader.on('select', () => {
+            const attachment = customUploader
                 .state()
                 .get('selection')
                 .first()
                 .toJSON();
-            $input_field.val(attachment.id);
+
+            val ? idTarget.val(attachment.id) : idTarget.html(attachment.id);
         });
-        custom_uploader.open();
+        customUploader.open();
     }
 });

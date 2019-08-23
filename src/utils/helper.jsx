@@ -23,8 +23,11 @@ export const escapeQuotes = (string) => {
 };
 
 export const escapeQuotesSingle = (string) => {
-	console.log("convertert");
     return string.replace(/"/g, '\"');
+};
+
+export const escapeQuotesParty = (string) => {
+    return string.replace(/"/g, '%%');
 };
 
 // Define accepted media for gallery blocks.

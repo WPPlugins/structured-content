@@ -1,27 +1,24 @@
 <?php
 /**
- * structured-content
- * faq.php
+ * structuredcontent
+ * faq-old.php
  *
- *
- * @category Production
- * @author anl
+ * @author antonioleutsch
  * @package  Default
- * @date     2019-05-27 01:19
- * @license  http://structured-content.com/license.txt structured-content License
+ * @date     2019-08-13 11:19
  * @version  GIT: 1.0
- * @link     https://structured-content.com/
+ *
  */
-?>
 
+?>
 <?php if ( $atts['html'] === 'true' ) : ?>
     <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_faq sc_card' : $atts['css_class']; ?>">
         <div>
-			<?php
-			echo $atts['headline_open_tag'];
-			echo esc_attr( $atts['question'] );
-			echo $atts['headline_close_tag'];
-			?>
+				<?php
+				echo $atts['headline_open_tag'];
+				echo esc_attr( $atts['question'] );
+				echo $atts['headline_close_tag'];
+				?>
             <div>
 				<?php if ( ! empty( $atts['img'] ) ) : ?>
                     <figure>
@@ -51,7 +48,7 @@
                 "name": "<?php echo esc_attr( $atts['question'] ); ?>",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "<?php echo str_replace('"','\"', $content); ?>"
+                    "text": "<?php echo str_replace( '"', '\"', $content ); ?>"
                     <?php if ( ! empty( $atts['img'] ) ) : ?>
                     ,
                     "image" : {
@@ -63,5 +60,4 @@
             }
         ]
     }
-
 </script>

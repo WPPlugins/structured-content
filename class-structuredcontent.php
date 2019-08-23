@@ -5,7 +5,7 @@
  * Description: Pimp your content with some feature boxes, which labels the output with micro formats http://schema.org/
  * Author: Gordon Böhme, Antonio Leutsch
  * Author URI: https://gorbo.de/structured-content/
- * Version: 1.2.0
+ * Version: 1.3.0
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: structured-content
@@ -206,7 +206,7 @@ function StructuredContent() {
 
 // Get the plugin running. Load on plugins_loaded action to avoid issue on multisite.
 if ( function_exists( 'is_multisite' ) && is_multisite() ) {
-	add_action( 'plugins_loaded', 'structured_content', 90 );
+	add_action( 'plugins_loaded', 'StructuredContent', 90 );
 } else {
 	StructuredContent();
 }
