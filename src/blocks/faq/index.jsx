@@ -39,17 +39,7 @@ const keywords = [
 const blockAttributes = {
     elements   : {
         type   : 'array',
-        default: [
-            {
-                id               : 0,
-                question         : '',
-                answer           : '',
-                imageID          : '',
-                imageAlt         : '',
-                thumbnailImageUrl: '',
-                visible          : true,
-            }
-        ],
+        default: [],
     },
     question_tag: {
         type   : 'string',
@@ -279,6 +269,9 @@ registerBlockType( `structured-content/${ name }`, {
                     )
                 } );
 
+        if (elements.length == 0) {
+            addQuestion();
+        }
 
         return [
             <Fragment>

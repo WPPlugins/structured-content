@@ -4,9 +4,9 @@ Contributors: gorbo,antonioleutsch
 Tags: json-ld, FAQPage, JobPosting, Event, wpsc, structured content, serps, micro data, structured data
 Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
-Tested up to: 5.2.1
+Tested up to: 5.2.3
 Requires PHP: 7.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ Alternatively
 With this plugin you can insert structured data elements multiple times in any post or page. 
 
 In simple dialogs, for example FAQ can be inserted. Because the the plugin renders the given information as JSON-LD according to schema.org, the bots of the search engines, like google, recognize this schema. 
-Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible.
+Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the "Render HTML" box to do this. 
 
 You can test whether the information has been labeled correctly with the [Structured Data Testing Tool](https://search.google.com/structured-data/testing-tool) from Google, for example.
 
@@ -72,18 +72,28 @@ We will continuously offer new structured data elements and deliver them as upda
 3. Adding a Event
 4. Adding a FAQPage section in Gutenberg
 
-== Sponsoring ==
-If you want a special structured data element, we can implement it especially for your needs. As a sponsor you will be mentioned on the website, the plugin description and the changelog. If you are interested, write us an e-mail. 
-
-== Credits ==
-Thanks for your support: codemacher, web/dev/media, pixeldreher, superguppi
-
 == Changelog ==
+= 1.3.1 =
+* fix for FAQ &gt;10 (thanks to WOLFER MEDIA, tobias.grasse)
+
+= 1.3.0 =
+* Added Multi FAQ (Gutenberg & TinyMCE)
+* Added Datepicker for Event
+
+= 1.2.0 =
+* added Person as structured element
+* added Person as  structured element
+* fix: escape links
+
+= 1.0.0 =
+* complete rewrite
+* Thanks for your support: codemacher, web/dev/media, pixeldreher, superguppi
 
 Please visit [https://gitlab.com/webwirtschaft/structured-content/activity](https://gitlab.com/webwirtschaft/structured-content/activity) to see detailed changes.
 
+== Sponsoring ==
+If you want a special structured data element, we can implement it especially for your needs. As a sponsor you will be mentioned on the website, the plugin description and the changelog. If you are interested, write us an e-mail. 
+
 == Frequently Asked Questions ==
-
 = Where i can report bugs? =
-
 Please use the ["Issue" section](https://gitlab.com/webwirtschaft/structured-content/issues) of the gitlab page of the Plugin.

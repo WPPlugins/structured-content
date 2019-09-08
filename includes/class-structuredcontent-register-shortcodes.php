@@ -101,7 +101,7 @@ class StructuredContent_Shortcodes {
 
 		foreach ( $atts as $key => $merged_att ) {
 			if ( strpos( $key, 'headline' ) !== false || strpos( $key, 'question' ) !== false || strpos( $key, 'answer' ) !== false || strpos( $key, 'image' ) !== false ) {
-				$merged_atts['elements'][ substr( $key, - 1 ) ][ substr( $key, 0, strpos( $key, '-' ) ) ] = $merged_att;
+				$merged_atts['elements'][ explode( '-', $key )[1] ][ substr( $key, 0, strpos( $key, '-' ) ) ] = $merged_att;
 			}
 		}
 
