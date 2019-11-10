@@ -1,121 +1,102 @@
 /**
- * Internal dependencies
+ /* Internal dependencies
  */
-import VisibleLabel from '../../components/visibleLabel'
-import InfoLabel from '../../components/infolabel'
-import icons from '../../utils/icons.jsx';
-import {escapeQuotes, escapeQuotesSingle} from '../../utils/helper.jsx';
+import {icons, iconColor} from '../../utils/icons.jsx'
+import {escapeQuotes,} from '../../utils/helper.jsx'
+import SC_Button from '../../components/scButtons/index.jsx'
+import InfoLabel from '../../components/infoLabel/index.jsx'
+import VisibleLabel from '../../components/visibleLabel/index.jsx'
 
 /**
- * WordPress dependencies
+ /* WordPress dependencies
  */
-const {__} = wp.i18n; // Import __() from wp.i18n
-const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.editor;
-const {Fragment} = wp.element;
-const {PanelRow, PanelBody, SelectControl, TextControl} = wp.components;
-const {registerBlockType} = wp.blocks;
-
-/**
- * Block constants
- */
-const name = 'job';
-
-const blockTitle = __('Job', 'structured-content');
-
-const icon = icons.job;
-
-const iconColor = '#F03009';
+const {__} = wp.i18n // Import __() from wp.i18n
+const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.editor
+const {Fragment} = wp.element
+const {PanelRow, PanelBody, SelectControl, TextControl} = wp.components
+const {registerBlockType} = wp.blocks
+/* Block constants
+*/
+const name = 'job'
+const blockTitle = __('Job', 'structured-content')
+const icon = {src: icons[name], foreground: iconColor}
 
 const keywords = [
     __('job search', 'structured-content'),
     __('job offer', 'structured-content'),
     __('structured-content', 'structured-content'),
-];
-
+]
 
 const blockAttributes = {
-    title         : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__title',
-        default : 'Job Title'
+    title             : {
+        type   : 'string',
+        default: 'Job Title'
     },
-    titleTag         : {
+    titleTag          : {
         type   : 'string',
         default: 'h2',
     },
-    description      : {
-        type    : 'html',
-        selector: '.wp-block-structured-content-job__description',
-        default : '',
+    description       : {
+        type   : 'html',
+        default: '',
     },
     valid_through     : {
         type   : 'string',
         default: '',
     },
     company_name      : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__company_name',
-        default : '',
+        type   : 'string',
+        default: '',
     },
     employment_type   : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__type',
-        default : 'FULL_TIME',
+        type   : 'string',
+        default: 'FULL_TIME',
     },
     same_as           : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__same_as',
-        default : '',
+        type   : 'string',
+        default: '',
     },
     street_address    : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__street_address',
-        default : '',
+        type   : 'string',
+        default: '',
     },
     address_locality  : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__address_locality',
-        default : '',
+        type   : 'string',
+        default: '',
     },
     postal_code       : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__postal_code',
-        default : '',
+        type   : 'string',
+        default: '',
     },
     address_region    : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__address_region',
-        default : '',
+        type   : 'string',
+        default: '',
     },
     address_country   : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__address_country',
-        default : '',
+        type   : 'string',
+        default: '',
     },
     base_salary       : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__base_salary',
-        default : 'HOUR'
+        type   : 'string',
+        default: 'HOUR'
     },
     currency_code     : {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__currency',
-        default : '',
+        type   : 'string',
+        default: '',
     },
     quantitative_value: {
-        type    : 'string',
-        selector: '.wp-block-structured-content-job__quantitative_value',
-        default : '',
+        type   : 'string',
+        default: '',
     },
-    logo_id          : {
+    logo_id           : {
         type   : 'number',
         default: ''
     },
-    imageAlt         : {
+    imageAlt          : {
         type   : 'string',
         default: ''
     },
-    thumbnailImageUrl: {
+    thumbnailImageUrl : {
         type   : 'string',
         default: ''
     },
@@ -123,32 +104,29 @@ const blockAttributes = {
         type   : 'string',
         default: ''
     },
-    textAlign        : {
+    textAlign         : {
         type: 'string',
     },
-    html         : {
+    html              : {
         type   : 'bool',
         default: true,
     },
-};
-
-
-/**
- * Register: aa Gutenberg Block.
- *
- * Registers a new block provided a unique name and an object defining its
- * behavior. Once registered, the block is made editor as an option to any
- * editor interface where blocks are implemented.
- *
- * @link https://wordpress.org/gutenberg/handbook/block-api/
- * @param  {string}   name     Block name.
- * @param  {Object}   settings Block settings.
- * @return {?WPBlock}          The block, if it has been successfully
- *                             registered; otherwise `undefined`.
- */
+}
+/* Register: aa Gutenberg Block.
+/*
+/* Registers a new block provided a unique name and an object defining its
+/* behavior. Once registered, the block is made editor as an option to any
+/* editor interface where blocks are implemented.
+/*
+/* @link https://wordpress.org/gutenberg/handbook/block-api/
+/* @param  {string}   name     Block name.
+/* @param  {Object}   settings Block settings.
+/* @return {?WPBlock}          The block, if it has been successfully
+/*                             registered otherwise `undefined`.
+*/
 registerBlockType(`structured-content/${name}`, {
     title   : blockTitle, // Block title.
-    icon    : {src: icon, foreground: iconColor},
+    icon    : icon,
     category: 'structured-content',
     keywords: keywords,
 
@@ -189,14 +167,14 @@ registerBlockType(`structured-content/${name}`, {
                   imageAlt,
                   thumbnailImageUrl,
                   html,
-              } = attributes;
+              } = attributes
 
         function onImageSelect(imageObject) {
             setAttributes({
                 logo_id          : imageObject.id,
                 imageAlt         : imageObject.alt,
                 thumbnailImageUrl: imageObject.sizes.thumbnail.url,
-            });
+            })
         }
 
         function onRemoveImage() {
@@ -204,9 +182,30 @@ registerBlockType(`structured-content/${name}`, {
                 logo_id          : null,
                 imageAlt         : null,
                 thumbnailImageUrl: '',
-            });
+            })
         }
 
+        const employmentOptions = [
+            {label: __('Select a Type', 'structured-content'), value: null},
+            {label: __('Full Time', 'structured-content'), value: 'FULL_TIME'},
+            {label: __('Part Time', 'structured-content'), value: 'PART_TIME'},
+            {label: __('Contractor', 'structured-content'), value: 'CONTRACTOR'},
+            {label: __('Temporary', 'structured-content'), value: 'TEMPORARY'},
+            {label: __('Intern', 'structured-content'), value: 'INTERN'},
+            {label: __('Volunteer', 'structured-content'), value: 'VOLUNTEER'},
+            {label: __('Per Diem', 'structured-content'), value: 'PER_DIEM'},
+            {label: __('Other', 'structured-content'), value: 'OTHER'},
+        ];
+
+        const baseSalaryOptions = [
+            {label: __('Select a Type', 'structured-content'), value: null},
+            {label: __('Hourly', 'structured-content'), value: 'HOUR'},
+            {label: __('Daily', 'structured-content'), value: 'DAY'},
+            {label: __('Weekly', 'structured-content'), value: 'WEEK'},
+            {label: __('Monthly', 'structured-content'), value: 'MONTH'},
+            {label: __('Yearly', 'structured-content'), value: 'YEAR'},
+
+        ];
 
         return [
             <Fragment>
@@ -263,12 +262,13 @@ registerBlockType(`structured-content/${name}`, {
                     style={{
                         textAlign: textAlign,
                     }}>
-                    <div style={{marginBottom: 5, overflow: 'hidden'}}>
-                        <div onClick={() => {setAttributes({html : !html})}}>{ VisibleLabel( html ) }</div>
-                        {InfoLabel({
-                            URL  : 'https://developers.google.com/search/docs/data-types/job-posting',
-                            float: 'right'
-                        })}
+                    <div className="sc_toggle-bar">
+                        <div onClick={() => {
+                            setAttributes({html: !html})
+                        }}>
+                            <VisibleLabel visible={html}/>
+                        </div>
+                        <InfoLabel url="https://developers.google.com/search/docs/data-types/job-posting"/>
                     </div>
                     <div>
                         {wp.element.createElement(titleTag, {},
@@ -278,7 +278,7 @@ registerBlockType(`structured-content/${name}`, {
                                 className='wp-block-structured-content-job__title'
                                 tag={titleTag}
                                 onChange={(value) => setAttributes({title: value})}
-                                keepPlaceholderOnFocus
+                                keepplaceholderonfocus="true"
                             />
                         )}
                         <div>
@@ -288,20 +288,19 @@ registerBlockType(`structured-content/${name}`, {
                                     value={description}
                                     className='wp-block-structured-content-job__text'
                                     onChange={(value) => setAttributes({description: value})}
-                                    keepPlaceholderOnFocus
+                                    keepplaceholderonfocus="true"
                                 />
                             </div>
                         </div>
-                        <div className="sc-row" style={{marginTop: 15}}>
-                            <div className="sc-grey-box">
-                                <div className="sc-box-label">
+                        <div className="sc_row" style={{marginTop: 15}}>
+                            <div className="sc_grey-box">
+                                <div className="sc_box-label">
                                     {__('Company', 'structured-content')}
                                 </div>
                                 <div style={{display: 'grid', gridTemplateColumns: '2fr 1fr', gridColumnGap: 15}}>
-                                    <div className="sc-company-infos">
-
-                                        <div className="sc-input-group">
-                                            <div className="sc-input-label">
+                                    <div className="sc_company-infos">
+                                        <div className="sc_input-group">
+                                            <div className="sc_input-label">
                                                 {__('Name', 'structured-content')}
                                             </div>
                                             <TextControl
@@ -312,8 +311,8 @@ registerBlockType(`structured-content/${name}`, {
                                                 onChange={(company_name) => setAttributes({company_name: company_name})}
                                             />
                                         </div>
-                                        <div className="sc-input-group">
-                                            <div className="sc-input-label">
+                                        <div className="sc_input-group">
+                                            <div className="sc_input-label">
                                                 {__('Same as (Website / Social Media)', 'structured-content')}
                                             </div>
                                             <TextControl
@@ -325,60 +324,44 @@ registerBlockType(`structured-content/${name}`, {
                                             />
                                         </div>
                                     </div>
-                                    <div className="sc-company-logo">
-                                        <div className="sc-input-group">
-                                            <div className="sc-input-label">
+                                    <div className="sc_company-logo">
+                                        <div className="sc_input-group">
+                                            <div className="sc_input-label">
                                                 {__('Logo', 'structured-content')}
                                             </div>
                                             <div>
-                                                <MediaUpload
-                                                    onSelect={onImageSelect}
-                                                    type="image"
-                                                    value={logo_id}
-                                                    render={({open}) => (
-                                                        <button className="components-button is-button is-default"
-                                                                onClick={open}>
-                                                            {__('Add Image', 'structured-content')}
-                                                        </button>
-                                                    )}
-                                                />
-                                                {thumbnailImageUrl && (
+                                                {!thumbnailImageUrl ?
+                                                    <MediaUpload
+                                                        onSelect={onImageSelect}
+                                                        type="image"
+                                                        value={logo_id}
+                                                        render={({open}) => (
+                                                            <SC_Button action={open} className="no-margin-top">
+                                                                {__('Add Image', 'structured-content')}
+                                                            </SC_Button>
+                                                        )}
+                                                    />
+                                                    :
                                                     <div>
-                                                        <div style={{
-                                                            'height'       : 'auto',
-                                                            'marginTop'    : 15,
-                                                            'background'   : 'rgb(255, 255, 255)',
-                                                            'boxShadow'    : 'rgba(0, 0, 0, 0.16) 0px 2px 2px, rgba(0, 0, 0, 0.08) 0px 0px 1px',
-                                                            'borderRadius' : '4px',
-                                                            'maxWidth'     : '100%',
-                                                            'width'        : 'auto',
-                                                            'overflow'     : 'hidden',
-                                                            'margin-bottom': 10
-                                                        }}>
-                                                            <img src={thumbnailImageUrl} style={{
-                                                                'width'    : 'auto',
-                                                                'height'   : 'auto',
-                                                                'max-width': '100%',
-                                                                'margin'   : 0
-                                                            }}/>
+                                                        <div className="image-wrapper">
+                                                            <img itemProp="image" src={thumbnailImageUrl}/>
                                                         </div>
-                                                        <button className="components-button is-button is-default"
-                                                                onClick={() => onRemoveImage()}>
+                                                        <SC_Button action={onRemoveImage} className="no-margin-top">
                                                             {__('Remove Image', 'structured-content')}
-                                                        </button>
+                                                        </SC_Button>
                                                     </div>
-                                                )}
+                                                }
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div className="sc-grey-box">
-                                <div className="sc-box-label">
+                            <div className="sc_grey-box">
+                                <div className="sc_box-label">
                                     {__('Job Location', 'structured-content')}
                                 </div>
-                                <div className="sc-input-group">
-                                    <div className="sc-input-label">
+                                <div className="sc_input-group">
+                                    <div className="sc_input-label">
                                         {__('Street', 'structured-content')}
                                     </div>
                                     <TextControl
@@ -389,9 +372,9 @@ registerBlockType(`structured-content/${name}`, {
                                         onChange={(street_address) => setAttributes({street_address: street_address})}
                                     />
                                 </div>
-                                <div className="sc-row">
-                                    <div className="sc-input-group">
-                                        <div className="sc-input-label">
+                                <div className="sc_row">
+                                    <div className="sc_input-group">
+                                        <div className="sc_input-label">
                                             {__('Postal Code', 'structured-content')}
                                         </div>
                                         <TextControl
@@ -402,8 +385,8 @@ registerBlockType(`structured-content/${name}`, {
                                             onChange={(postal_code) => setAttributes({postal_code: postal_code})}
                                         />
                                     </div>
-                                    <div className="sc-input-group">
-                                        <div className="sc-input-label">
+                                    <div className="sc_input-group">
+                                        <div className="sc_input-label">
                                             {__('Locality', 'structured-content')}
                                         </div>
                                         <TextControl
@@ -415,9 +398,9 @@ registerBlockType(`structured-content/${name}`, {
                                         />
                                     </div>
                                 </div>
-                                <div className="sc-row">
-                                    <div className="sc-input-group">
-                                        <div className="sc-input-label">
+                                <div className="sc_row">
+                                    <div className="sc_input-group">
+                                        <div className="sc_input-label">
                                             {__('Country ISO Code', 'structured-content')}
                                         </div>
                                         <TextControl
@@ -428,8 +411,8 @@ registerBlockType(`structured-content/${name}`, {
                                             onChange={(address_country) => setAttributes({address_country: address_country})}
                                         />
                                     </div>
-                                    <div className="sc-input-group">
-                                        <div className="sc-input-label">
+                                    <div className="sc_input-group">
+                                        <div className="sc_input-label">
                                             {__('Region ISO Code', 'structured-content')}
                                         </div>
                                         <TextControl
@@ -443,33 +426,27 @@ registerBlockType(`structured-content/${name}`, {
                                 </div>
                             </div>
                         </div>
-                        <div className="sc-row" style={{marginTop: 15}}>
-                            <div className="sc-grey-box">
-                                <div className="sc-box-label">
+                        <div className="sc_row" style={{marginTop: 15}}>
+                            <div className="sc_grey-box">
+                                <div className="sc_box-label">
                                     {__('Salary', 'structured-content')}
                                 </div>
-                                <div className="sc-input-group">
-                                    <div className="sc-input-label">
+                                <div className="sc_input-group">
+                                    <div className="sc_input-label">
                                         {__('Unit', 'structured-content')}
                                     </div>
                                     <SelectControl
                                         value={base_salary}
                                         className="w-100"
-                                        options={[
-                                            {label: __('Hourly', 'structured-content'), value: 'HOUR'},
-                                            {label: __('Daily', 'structured-content'), value: 'DAY'},
-                                            {label: __('Weekly', 'structured-content'), value: 'WEEK'},
-                                            {label: __('Monthly', 'structured-content'), value: 'MONTH'},
-                                            {label: __('Yearly', 'structured-content'), value: 'YEAR'},
-                                        ]}
+                                        options={baseSalaryOptions}
                                         onChange={(base_salary) => {
                                             setAttributes({base_salary: base_salary})
                                         }}
                                     />
                                 </div>
-                                <div className="sc-row">
-                                    <div className="sc-input-group">
-                                        <div className="sc-input-label">
+                                <div className="sc_row">
+                                    <div className="sc_input-group">
+                                        <div className="sc_input-label">
                                             {__('Currency ISO Code', 'structured-content')}
                                         </div>
                                         <TextControl
@@ -480,8 +457,8 @@ registerBlockType(`structured-content/${name}`, {
                                             onChange={(currency_code) => setAttributes({currency_code: currency_code})}
                                         />
                                     </div>
-                                    <div className="sc-input-group">
-                                        <div className="sc-input-label">
+                                    <div className="sc_input-group">
+                                        <div className="sc_input-label">
                                             {__('Value', 'structured-content')}
                                         </div>
                                         <TextControl
@@ -494,34 +471,25 @@ registerBlockType(`structured-content/${name}`, {
                                     </div>
                                 </div>
                             </div>
-                            <div className="sc-grey-box">
-                                <div className="sc-box-label">
+                            <div className="sc_grey-box">
+                                <div className="sc_box-label">
                                     {__('Job Meta', 'structured-content')}
                                 </div>
-                                <div className="sc-input-group">
-                                    <div className="sc-input-label">
+                                <div className="sc_input-group">
+                                    <div className="sc_input-label">
                                         {__('Employment Type', 'structured-content')}
                                     </div>
                                     <SelectControl
                                         value={employment_type}
                                         className="w-100"
-                                        options={[
-                                            {label: __('Full Time', 'structured-content'), value: 'FULL_TIME'},
-                                            {label: __('Part Time', 'structured-content'), value: 'PART_TIME'},
-                                            {label: __('Contractor', 'structured-content'), value: 'CONTRACTOR'},
-                                            {label: __('Temporary', 'structured-content'), value: 'TEMPORARY'},
-                                            {label: __('Intern', 'structured-content'), value: 'INTERN'},
-                                            {label: __('Volunteer', 'structured-content'), value: 'VOLUNTEER'},
-                                            {label: __('Per Diem', 'structured-content'), value: 'PER_DIEM'},
-                                            {label: __('Other', 'structured-content'), value: 'OTHER'},
-                                        ]}
+                                        options={employmentOptions}
                                         onChange={(employment_type) => {
-                                            setAttributes({employment_type: employment_type});
+                                            setAttributes({employment_type: employment_type})
                                         }}
                                     />
                                 </div>
-                                <div className="sc-input-group">
-                                    <div className="sc-input-label">
+                                <div className="sc_input-group">
+                                    <div className="sc_input-label">
                                         {__('Valid Through', 'structured-content')}
                                     </div>
                                     <TextControl
@@ -535,21 +503,21 @@ registerBlockType(`structured-content/${name}`, {
                     </div>
                 </section>
             </Fragment>
-        ];
+        ]
     },
 
     /**
-     * The save function defines the way in which the different attributes should be combined
-     * into the final markup, which is then serialized by Gutenberg into post_content.
-     *
-     * The "save" property must be specified and must be a valid function.
-     *
-     * @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
+     /* The save function defines the way in which the different attributes should be combined
+     /* into the final markup, which is then serialized by Gutenberg into post_content.
+     /*
+     /* The "save" property must be specified and must be a valid function.
+     /*
+     /* @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
      */
     save: function (props) {
 
-        const {attributes} = props;
-        attributes.description = escapeQuotes(attributes.description);
-        return null;
+        const {attributes} = props
+        attributes.description = escapeQuotes(attributes.description)
+        return null
     }
-});
+})

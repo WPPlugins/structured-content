@@ -87,7 +87,7 @@ class StructuredContent_Block_Assets {
 		// Styles.
 		wp_enqueue_style(
 			$this->_slug . '-frontend',
-			$this->_url . '/dist/blocks.style.css',
+			$this->_url . '/dist/blocks.style.build.css',
 			array(),
 			$this->_version
 		);
@@ -99,7 +99,7 @@ class StructuredContent_Block_Assets {
 	 * @access public
 	 */
 	public function admin_style() {
-		wp_enqueue_style( $this->_slug . '-editor', $this->_url . '/dist/blocks.editor.css', [], $this->_version );
+		wp_enqueue_style( $this->_slug . '-editor', $this->_url . '/dist/blocks.editor.build.css', [], $this->_version );
 	}
 
 	/**

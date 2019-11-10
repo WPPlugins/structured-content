@@ -40,6 +40,7 @@ class StructuredContent_Register_Blocks {
 	 */
 	public $blocks;
 
+
 	/**
 	 * Registers the plugin.
 	 */
@@ -48,9 +49,8 @@ class StructuredContent_Register_Blocks {
 			self::$instance = new StructuredContent_Register_Blocks();
 		}
 	}
-
 	/**
-	 * The Plugin version.
+	 * The Slug of the Plugin.
 	 *
 	 * @var string $_slug
 	 */
@@ -62,7 +62,7 @@ class StructuredContent_Register_Blocks {
 	private function __construct() {
 		$this->_slug = 'structured-content';
 
-		$this->blocks = [ 'faq', 'job', 'event', 'person' ];
+		$this->blocks = [ 'faq', 'job', 'event', 'person', 'course' ];
 
 		add_action( 'init', array( $this, 'register_blocks' ), 99 );
 	}

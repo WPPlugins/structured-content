@@ -13,7 +13,6 @@
  * @link     https://structured-content.com/
  */
 
-
 foreach ( $atts['elements'] as $element ) {
 	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) : ?>
         <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_faq sc_card' : $atts['css_class']; ?>">

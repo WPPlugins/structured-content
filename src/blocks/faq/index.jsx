@@ -1,43 +1,36 @@
 /**
- * Internal dependencies
+ /* Internal dependencies
  */
-import VisibleLabel from '../../components/visibleLabel'
-import InfoLabel from '../../components/infolabel'
-import icons from '../../utils/icons.jsx';
-import { escapeQuotes } from '../../utils/helper.jsx';
-import _ from 'lodash';
+import { icons, iconColor } from '../../utils/icons.jsx'
+import SC_Button from '../../components/scButtons/index.jsx'
+import InfoLabel from '../../components/infoLabel/index.jsx'
+import VisibleLabel from '../../components/visibleLabel/index.jsx'
+import { findNextFreeID, removeElement } from '../../utils/helper.jsx'
 
 /**
- * WordPress dependencies
+ /* WordPress dependencies
  */
 
-const { __ } = wp.i18n; // Import __() from wp.i18n
-const { Fragment } = wp.element;
-const { RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls } = wp.editor;
-const { PanelRow, PanelBody, SelectControl, TextControl } = wp.components;
-const { registerBlockType } = wp.blocks;
+const { __ } = wp.i18n // Import __() from wp.i18n
+const { Fragment } = wp.element
+const { RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls } = wp.editor
+const { PanelRow, PanelBody, SelectControl, TextControl } = wp.components
+const { registerBlockType } = wp.blocks
 
-/**
- * Block constants
- */
-const name = 'faq';
-
-const title = __( 'FAQ', 'structured-content' );
-
-const icon = icons.faq;
-
-// Custom foreground icon color based on the StructuredContent branding
-const iconColor = '#f03009';
+/* Block constants
+*/
+const name = 'faq'
+const title = __( 'FAQ', 'structured-content' )
+const icon = { src: icons[name], foreground: iconColor }
 
 const keywords = [
     __( 'faq question', 'structured-content' ),
     __( 'faq answer', 'structured-content' ),
     __( 'structured-content', 'structured-content' ),
-];
-
+]
 
 const blockAttributes = {
-    elements   : {
+    elements    : {
         type   : 'array',
         default: [],
     },
@@ -49,27 +42,27 @@ const blockAttributes = {
         type   : 'string',
         default: ''
     },
-    textAlign  : {
+    textAlign   : {
         type: 'string',
     },
-};
+}
 
 /**
- * Register: aa Gutenberg Block.
- *
- * Registers a new block provided a unique name and an object defining its
- * behavior. Once registered, the block is made editor as an option to any
- * editor interface where blocks are implemented.
- *
- * @link https://wordpress.org/gutenberg/handbook/block-api/
- * @param  {string}   name     Block name.
- * @param  {Object}   settings Block settings.
- * @return {?WPBlock}          The block, if it has been successfully
- *                             registered; otherwise `undefined`.
+ /* Register: aa Gutenberg Block.
+ /*
+ /* Registers a new block provided a unique name and an object defining its
+ /* behavior. Once registered, the block is made editor as an option to any
+ /* editor interface where blocks are implemented.
+ /*
+ /* @link https://wordpress.org/gutenberg/handbook/block-api/
+ /* @param  {string}   name     Block name.
+ /* @param  {Object}   settings Block settings.
+ /* @return {?WPBlock}          The block, if it has been successfully
+ /*                             registered otherwise `undefined`.
  */
 registerBlockType( `structured-content/${ name }`, {
-    title   : title, // Block title.
-    icon    : { src: icon, foreground: iconColor },
+    title   : title,
+    icon    : icon,
     category: 'structured-content',
     keywords: keywords,
 
@@ -81,40 +74,27 @@ registerBlockType( `structured-content/${ name }`, {
     },
 
     /**
-     * The edit function describes the structure of your block in the context of the editor.
-     * This represents what the editor will render when the block is used.
-     *
-     * The "edit" property must be a valid function.
-     *
-     * @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
+     /* The edit function describes the structure of your block in the context of the editor.
+     /* This represents what the editor will render when the block is used.
+     /*
+     /* The "edit" property must be a valid function.
+     /*
+     /* @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
      */
     edit: ( {
                 attributes,
                 className,
+                align,
                 isSelected,
                 setAttributes,
             } ) => {
 
         const {
                   elements,
-                  align,
                   textAlign,
                   question_tag,
                   css_class,
-              } = attributes;
-
-        const buttonStyle = {
-            backgroundColor: 'black',
-            color          : 'white',
-            borderRadius   : 4,
-            padding        : '8px 8px 8px 24px',
-            fontSize       : 12,
-            border         : 'none',
-            position       : 'relative',
-            cursor         : 'pointer',
-            width          : '100%',
-            marginTop      : 15,
-        }
+              } = attributes
 
         function onImageSelect( imageObject, index ) {
             setAttributes(
@@ -124,7 +104,7 @@ registerBlockType( `structured-content/${ name }`, {
                     imageAlt         : imageObject.alt,
                     thumbnailImageUrl: imageObject.sizes.thumbnail.url,
                 }
-            );
+            )
         }
 
         function onRemoveImage( index ) {
@@ -135,15 +115,11 @@ registerBlockType( `structured-content/${ name }`, {
                     imageAlt         : '',
                     thumbnailImageUrl: '',
                 }
-            );
-        }
-
-        function findNextFreeID() {
-            return Math.max( ... elements.map( user => user.id ) ) !== -Infinity ? Math.max( ... elements.map( user => user.id ) ) + 1 : 0;
+            )
         }
 
         function addQuestion() {
-            let id = findNextFreeID();
+            let id = findNextFreeID( elements )
             setAttributes( {
                 elements: [
                     ... elements,
@@ -157,20 +133,13 @@ registerBlockType( `structured-content/${ name }`, {
                         visible          : true,
                     }
                 ]
-            } );
-        }
-
-        function removeQuestion( id ) {
-            let c = _.filter( elements, ( f ) => {
-                return f.id !== id;
-            } );
-            setAttributes( { elements: c } );
+            } )
         }
 
         let questionRender =
                 elements
                     .sort( function ( a, b ) {
-                        return a.index - b.index;
+                        return a.index - b.index
                     } ).map( ( data, index ) => {
                     return (
                         <section
@@ -185,19 +154,14 @@ registerBlockType( `structured-content/${ name }`, {
                                     margin   : '15px auto 0'
                                 }
                             }
-                            key={ `question-${ index }` }
+                            key={ index }
                         >
-                            <div
-                                style={ { marginBottom: 10, overflow: 'hidden', height: 30 } }
-                            >
+                            <div className="sc_toggle-bar">
                                 <div onClick={ () => ( setAttributes( elements[index] = { ... elements[index], visible: !elements[index].visible } ) ) } style={ { float: 'left' } }>
-                                    { VisibleLabel( data.visible ) }
+                                    <VisibleLabel visible={ data.visible }/>
                                 </div>
-                                <div onClick={ () => removeQuestion( data.id ) } style={ { float: 'right', cursor: 'pointer' } }>
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <rect width="24" height="24" rx="12" fill="#F0DADA"/>
-                                        <path d="M17.25 7.8075L16.1925 6.75L12 10.9425L7.8075 6.75L6.75 7.8075L10.9425 12L6.75 16.1925L7.8075 17.25L12 13.0575L16.1925 17.25L17.25 16.1925L13.0575 12L17.25 7.8075Z" fill="#6A1B1B"/>
-                                    </svg>
+                                <div onClick={ () => setAttributes( { elements: removeElement( data.id, elements ) } ) }>
+                                    { icons.remove }
                                 </div>
                             </div>
                             <div>
@@ -214,44 +178,27 @@ registerBlockType( `structured-content/${ name }`, {
                                     />
                                 ) }
                                 <div>
-                                    { !data.thumbnailImageUrl ? (
+                                    { !data.thumbnailImageUrl ?
                                         <MediaUpload
                                             onSelect={ ( media ) => onImageSelect( media, index ) }
                                             type="image"
                                             value={ data.imageID }
                                             render={ ( { open } ) => (
-                                                <button style={ {
-                                                    ... buttonStyle, padding: 8, marginTop: 0, width: 'auto', float: 'right', position: 'relative', zIndex: '9'
-                                                } } onClick={ open }>
+                                                <SC_Button action={ open } className="inline">
                                                     { __( 'Add Image', 'structured-content' ) }
-                                                </button>
+                                                </SC_Button>
                                             ) }
                                         />
-                                    ) : (
+                                        :
                                         <figure style={ { position: 'relative' } }>
                                             <a href="#" title={ data.imageAlt }>
                                                 <img itemProp="image" src={ data.thumbnailImageUrl } alt={ data.imageAlt } style={ { marginRight: '-1em', marginTop: 0 } }/>
                                             </a>
-                                            <button
-                                                style={ {
-                                                    ... buttonStyle, padding: 8, width: 35, height: 35, borderRadius: '100%', marginTop: 0, position: 'absolute', top: '-1.5em', right: '-3em'
-                                                } }
-                                                onClick={ () => {
-                                                    onRemoveImage( index )
-                                                } }
-                                                title={ __( 'Remove Image', 'structured-content' ) }
-                                            >
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
-                                                    <g data-name="Layer 2">
-                                                        <g data-name="close">
-                                                            <rect width="24" height="24" transform="rotate(180 12 12)" opacity="0"/>
-                                                            <path d="M13.41 12l4.3-4.29a1 1 0 1 0-1.42-1.42L12 10.59l-4.29-4.3a1 1 0 0 0-1.42 1.42l4.3 4.29-4.3 4.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l4.29-4.3 4.29 4.3a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42z"/>
-                                                        </g>
-                                                    </g>
-                                                </svg>
-                                            </button>
+                                            <SC_Button action={ onRemoveImage.bind( this, index ) } className="delete no-margin-top">
+                                                { icons.close }
+                                            </SC_Button>
                                         </figure>
-                                    ) }
+                                    }
                                     <div className="answer" itemProp="text">
                                         <RichText
                                             placeholder={ __( 'Enter your answer here...', 'structured-content' ) }
@@ -267,10 +214,10 @@ registerBlockType( `structured-content/${ name }`, {
                             </div>
                         </section>
                     )
-                } );
+                } )
 
-        if (elements.length == 0) {
-            addQuestion();
+        if ( elements.length === 0 ) {
+            addQuestion()
         }
 
         return [
@@ -319,54 +266,30 @@ registerBlockType( `structured-content/${ name }`, {
                         </InspectorControls>
                     </Fragment>
                 ) }
-                <div style={ { background: 'whitesmoke', padding: 15, borderRadius: 4 } }>
-                    <div style={ { marginBottom: 0, overflow: 'hidden' } }>
-                        { InfoLabel( {
-                            URL  : 'https://developers.google.com/search/docs/data-types/faqpage',
-                            float: 'right'
-                        } ) }
+                <div className="sc_multi-wrapper">
+                    <div className="sc_toggle-bar single">
+                        <InfoLabel url="https://developers.google.com/search/docs/data-types/faqpage"/>
                     </div>
-                    <div>{ questionRender }</div>
-                    <button
-                        type="button"
-                        style={ buttonStyle }
-                        onClick={ addQuestion }
-                    >
-                        <span style={ {
-                            display    : 'inline',
-                            marginRight: 5
-                        } }>
-                             <svg
-                                 xmlns="http://www.w3.org/2000/svg"
-                                 fill="none"
-                                 viewBox="0 0 10 10"
-                                 style={ {
-                                     width   : 12,
-                                     height  : 12,
-                                     position: 'relative',
-                                     top     : 1,
-                                 } }
-                             >
-                            <circle cx="5" cy="5" r="5" fill="#fff"/>
-                            <path fill="#000" d="M5.7 7.8V5.6h2V4.4h-2V2.2H4.3v2.2h-2v1.2h2v2.2h1.4z"/>
-                        </svg>
-                        </span>
+                    <div>{ questionRender }
+                    </div>
+                    <SC_Button action={ addQuestion } icon={ true }>
                         { __( 'Add One', 'structured-content' ) }
-                    </button>
+                    </SC_Button>
                 </div>
             </Fragment>
-        ];
+        ]
     },
 
     /**
-     * The save function defines the way in which the different attributes should be combined
-     * into the final markup, which is then serialized by Gutenberg into post_content.
-     *
-     * The "save" property must be specified and must be a valid function.
-     *
-     * @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
+     /* The save function defines the way in which the different attributes should be combined
+     /* into the final markup, which is then serialized by Gutenberg into post_content.
+     /*
+     /* The "save" property must be specified and must be a valid function.
+     /*
+     /* @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
      */
     save: function ( props ) {
-        return null;
+        console.log( props )
+        return null
     },
-} );
+} )

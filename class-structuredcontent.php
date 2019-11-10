@@ -5,7 +5,7 @@
  * Description: Pimp your content with some feature boxes, which labels the output with micro formats http://schema.org/
  * Author: Gordon Böhme, Antonio Leutsch
  * Author URI: https://gorbo.de/structured-content/
- * Version: 1.3.1
+ * Version: 1.4.0
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: structured-content
@@ -18,6 +18,16 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+define( 'STRUCTURED_CONTENT_VERSION', '1.0.0' );
+define( 'STRUCTURED_CONTENT_HAS_PRO', false );
+define( 'STRUCTURED_CONTENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'STRUCTURED_CONTENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'STRUCTURED_CONTENT_PLUGIN_FILE', __FILE__ );
+define( 'STRUCTURED_CONTENT_PLUGIN_BASE', plugin_basename( __FILE__ ) );
+define( 'STRUCTURED_CONTENT_SHOP_URL', 'https://gorbo.de/structured-content/' );
+define( 'STRUCTURED_CONTENT_REVIEW_URL', 'https://wordpress.org/support/plugin/structured-content/reviews/?filter=5' );
+define( 'STRUCTURED_CONTENT_ASSET_SUFFIX', SCRIPT_DEBUG ? null : '.min' );
 
 if ( ! class_exists( 'StructuredContent' ) ) :
 	/**
@@ -48,7 +58,6 @@ if ( ! class_exists( 'StructuredContent' ) ) :
 			if ( ! isset( self::$instance ) && ! ( self::$instance instanceof StructuredContent ) ) {
 				self::$instance = new StructuredContent();
 				self::$instance->init();
-				self::$instance->constants();
 				self::$instance->includes();
 			}
 
@@ -67,7 +76,7 @@ if ( ! class_exists( 'StructuredContent' ) ) :
 		 */
 		public function __clone() {
 			// Cloning instances of the class is forbidden.
-			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheating huh?', 'structured-content' ), '1.0' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Ahh not so funny Dude?', 'structured-content' ), '1.0' );
 		}
 
 		/**
@@ -79,38 +88,7 @@ if ( ! class_exists( 'StructuredContent' ) ) :
 		 */
 		public function __wakeup() {
 			// Unserializing instances of the class is forbidden.
-			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheating huh?', 'structured-content' ), '1.0' );
-		}
-
-		/**
-		 * Setup plugin constants.
-		 *
-		 * @access private
-		 * @return void
-		 * @since 1.0.0
-		 */
-		private function constants() {
-			$this->define( 'STRUCTURED_CONTENT_VERSION', '1.0.0' );
-			$this->define( 'STRUCTURED_CONTENT_HAS_PRO', false );
-			$this->define( 'STRUCTURED_CONTENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-			$this->define( 'STRUCTURED_CONTENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-			$this->define( 'STRUCTURED_CONTENT_PLUGIN_FILE', __FILE__ );
-			$this->define( 'STRUCTURED_CONTENT_PLUGIN_BASE', plugin_basename( __FILE__ ) );
-			$this->define( 'STRUCTURED_CONTENT_SHOP_URL', 'https://gorbo.de/structured-content/' );
-			$this->define( 'STRUCTURED_CONTENT_REVIEW_URL', 'https://wordpress.org/support/plugin/structured-content/reviews/?filter=5' );
-		}
-
-
-		/**
-		 * Define constant if not already set.
-		 *
-		 * @param  string|string  $name  Name of the definition.
-		 * @param  string|bool  $value  Default value.
-		 */
-		private function define( $name, $value ) {
-			if ( ! defined( $name ) ) {
-				define( $name, $value );
-			}
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Ahh not so funny Dude?', 'structured-content' ), '1.0' );
 		}
 
 
@@ -137,18 +115,7 @@ if ( ! class_exists( 'StructuredContent' ) ) :
 		 */
 		private function init() {
 			add_action( 'plugins_loaded', array( $this, 'load_textdomain' ), 99 );
-		}
-
-		/**
-		 * Change the plugin's minified or src file name, based on debug mode.
-		 *
-		 * @since 1.0.0
-		 */
-		public function asset_suffix() {
-
-			$suffix = SCRIPT_DEBUG ? null : '.min';
-
-			$this->define( 'STRUCTURED_CONTENT_ASSET_SUFFIX', $suffix );
+			add_action( 'enqueue_block_editor_assets', array( $this, 'block_localization' ) );
 		}
 
 		/**
@@ -160,13 +127,8 @@ if ( ! class_exists( 'StructuredContent' ) ) :
 		 * @since 1.0.0
 		 */
 		public function asset_source( $type = 'js', $directory = null ) {
-
 			if ( 'js' === $type ) {
-				if ( SCRIPT_DEBUG ) {
-					return STRUCTURED_CONTENT_PLUGIN_URL . 'src/' . $type . '/' . $directory;
-				} else {
-					return STRUCTURED_CONTENT_PLUGIN_URL . 'dist/' . $type . '/' . $directory;
-				}
+				return SCRIPT_DEBUG ? STRUCTURED_CONTENT_PLUGIN_URL . 'src/' . $type . '/' . $directory : STRUCTURED_CONTENT_PLUGIN_URL . 'dist/' . $type . '/' . $directory;
 			} else {
 				return STRUCTURED_CONTENT_PLUGIN_URL . 'dist/css/' . $directory;
 			}
@@ -182,6 +144,17 @@ if ( ! class_exists( 'StructuredContent' ) ) :
 		 */
 		public function load_textdomain() {
 			load_plugin_textdomain( 'structured-content', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+		}
+
+		/**
+		 * Enqueue localization data for our blocks.
+		 *
+		 * @access public
+		 */
+		public function block_localization() {
+			if ( function_exists( 'wp_set_script_translations' ) ) {
+				wp_set_script_translations( 'structured-content-editor', 'structured-content', STRUCTURED_CONTENT_PLUGIN_DIR . '/languages' );
+			}
 		}
 
 	}

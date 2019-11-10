@@ -1,4 +1,4 @@
-import '../styles/tinymce.scss';
+import './tinymce.css';
 
 export default function (editor) {
     return {

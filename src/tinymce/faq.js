@@ -47,7 +47,6 @@ export default function ( editor ) {
                         multiline  : true,
                         minHeight  : 100,
                     },
-
                     {
                         type   : 'textbox',
                         name   : 'sc_img',
@@ -89,8 +88,8 @@ export default function ( editor ) {
                     ]${ e.data.sc_answer }[/sc_fs_faq]`
                     );
                 }
-        ,
-                    } );
-                },
-            }
-        };
+                ,
+            } );
+        },
+    }
+};

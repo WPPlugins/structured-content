@@ -72,7 +72,7 @@ export default function ( editor ) {
                         name       : 'homepage',
                         label      : 'URL',
                         value      : '',
-                        placeholder: 'https://your-website.com',
+                        placeholder: 'https://example.com',
                         multiline  : false,
                     },
                     {

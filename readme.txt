@@ -1,12 +1,12 @@
 == Structured Content (JSON-LD) #wpsc ==
 
 Contributors: gorbo,antonioleutsch
-Tags: json-ld, FAQPage, JobPosting, Event, wpsc, structured content, serps, micro data, structured data
+Tags: json-ld, FAQPage, JobPosting, Event, course, wpsc, structured content, micro data, structured data
 Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
-Tested up to: 5.2.3
+Tested up to: 5.3
 Requires PHP: 7.0
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,17 +26,18 @@ Alternatively
 With this plugin you can insert structured data elements multiple times in any post or page. 
 
 In simple dialogs, for example FAQ can be inserted. Because the the plugin renders the given information as JSON-LD according to schema.org, the bots of the search engines, like google, recognize this schema. 
-Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the "Render HTML" box to do this. 
+Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the \"Render HTML\" box to do this. 
 
 You can test whether the information has been labeled correctly with the [Structured Data Testing Tool](https://search.google.com/structured-data/testing-tool) from Google, for example.
 
 The basic goal is that your content can be better understood by the algorithms of different search engines.
-A special goal is, among other things, that your answers to questions from Google are displayed as featured snippets in the SERPs (position 0).
+A special goal is, among other things, that your answers to questions from Google can be displayed as featured snippets in the SERPs (position 0) or extend your existing snippet in the SERPs.
 
-**The plugin works fine with the Gutenberg & TinyMCE!** Currently the plugin offers four structured data elements:
+**The plugin works fine with the Gutenberg & TinyMCE!** Currently the plugin offers five structured data elements:
 - FAQPage
 - JobPosting
 - Event
+- Course
 - Person
 
 Structure your content now and MAKE CONTENT GREAT AGAIN! #wpsc
@@ -44,22 +45,28 @@ Structure your content now and MAKE CONTENT GREAT AGAIN! #wpsc
 == How to use it ==
 Once the the plugin is installed and activated, you'll find a new icon in the titlebar of the WYSIWYG editor. Just click it, select your preferred structured content element you want to insert and a modal will open. Fill out the form, click the save button and your done.
 
-If you use "Gutenberg" you'll find a new content block. Choose your preferred structured content element and fill out the form. If you want to answer more than one question, then simply add them by clicking on 'add' *within* this Gutenberg block.
+If you use *Gutenberg* you'll find a new content block. Choose your preferred structured content element and fill out the form. If you want to answer more than one question, then simply add them by clicking on \'Add one\' *within* this Gutenberg block.
 
 Alternatively use these shortcodes in your TinyMCE: 
 
 **FAQPage**
 *Single FAQ*
-> [sc_fs_faq sc_id="fs_faqUniqueID" html="true/false" headline="p or h2-h6" img="img-id-231" question="your question" img_alt="img-alt text" css_class="your-class"]your answer – you can format it as you want[/sc_fs_faq]
+> [sc_fs_faq sc_id="fs_faqUniqueID" html="true/false" headline="p or h2-h6" img="img-id-231" question="your question" img_alt="img-alt text" css_class="your-class"]Your answer – you can format it as you want[/sc_fs_faq]
 
 *Multi FAQ*
 > [sc_fs_multi_faq headline-0="h3" question-0="Your question 1" answer-0="Your answer 1" image-0="" headline-1="h3" question-1="Your question 2" answer-1="Your answer 2" image-1="" headline-2="h2" question-2="Your question 3" answer-2="Your answer 3" image-2="" count="3" html="false" css_class="your-class"]
 
 **JobPosting**
-> [sc_fs_job html="true" title="JobPosting Title" title_tag="h3" description="JobPosting Description" valid_through="2019-11-08" employment_type="FULL_TIME" company_name="Your Company" same_as="https://gorbo.de" logo_id="309" street_address="anystreet 4" address_locality="Any City" address_region="ST" postal_code="01234" address_country="US" currency_code="USD" quantitative_value="200" base_salary="HOUR" css_class="" ]
+> [sc_fs_job html="true" title="JobPosting Title" title_tag="h3" description="JobPosting Description" valid_through="2019-11-08" employment_type="FULL_TIME" company_name="Your Company" same_as="https://gorbo.de" logo_id="309" street_address="anystreet 4" address_locality="Any City" address_region="ST" postal_code="01234" address_country="US" currency_code="USD" quantitative_value="200" base_salary="HOUR" css_class="your-class" ]
 
 **Event**
-> [sc_fs_event html="true" title="Event tiele" title_tag="h3" event_location="Your Headquarter" start_date="2019-08-29" end_date="2019-06-30" street_address="Any Street 4" address_locality="Any City" address_region="ST" postal_code="01234" address_country="US" css_class="" ]Event-Description – you can format it as you want[/sc_fs_event]
+> [sc_fs_event html="true" title="Event title" title_tag="h2" event_location="Event location" start_date="2019-08-22T10:25" end_date="2019-08-22T11:25" street_address="Any Street" address_locality="Any City" address_region="CA" postal_code="Any Postal Code" address_country="US" image_id="" performer="PerformingGroup" performer_name="John Doe" offer_availability="InStock" offer_url="https://example.com" currency_code="EUR" price="40.00" offer_valid_from="2019-08-20T10:25" css_class="" ] Event description [/sc_fs_event]
+
+**Course**
+> [sc_fs_course html="true" title="Course title" title_tag="h3" provider_name="Provider Name" provider_same_as="https://example.com" css_class="your-class" ]Course-Description – you can format it as you want[/sc_fs_course]
+
+**Person**
+> [sc_fs_person html="true" person_name="John Doe" job_title="CEO of Something" image_id="" street_address="Aqny Street" address_locality="Any City" address_region="CS" postal_code="Any Potal Code" address_country="US" email="john-doe@example.com" url="https://example.com" telephone="(123) 45678" css_class="your-class" colleague="Jane Doe, Max Doe" ]
 
 == Updates ==
 We will continuously offer new structured data elements and deliver them as updates. Please visit https://gitlab.com/webwirtschaft/structured-content to get the latest information.
@@ -73,26 +80,36 @@ We will continuously offer new structured data elements and deliver them as upda
 4. Adding a FAQPage section in Gutenberg
 
 == Changelog ==
+= 1.4.0 =
+* [NEW] Structured element \"Course\" (Gutenberg & TinyMCE)
+* [NEW] Icon set (https://www.zondicons.com/)
+* [NEW] Update mechanism for blocks
+* [NEW] Optional fields for \"Events\": image, offers, performer
+* [FIX] \"Events\" description in JSON works now :)
+* [FIX] Refactored css classes that started with sc- to sc_
+* [FIX] Issue with select fields in Gutenberg
+* [FIX] Some improvements of the lightbox modal
+
 = 1.3.1 =
-* fix for FAQ &gt;10 (thanks to WOLFER MEDIA, tobias.grasse)
+* [FIX] for FAQ &gt;10 (thanks to WOLFER MEDIA, tobias.grasse)
 
 = 1.3.0 =
-* Added Multi FAQ (Gutenberg & TinyMCE)
-* Added Datepicker for Event
+* [NEW] Multi FAQ (Gutenberg & TinyMCE)
+* [NEW] Datepicker for Events
 
 = 1.2.0 =
-* added Person as structured element
-* added Person as  structured element
-* fix: escape links
+* [New] Person as structured element
+* [NEW] Event as  structured element
+* [FIX] escape links
 
 = 1.0.0 =
-* complete rewrite
+* Complete rewrite
 * Thanks for your support: codemacher, web/dev/media, pixeldreher, superguppi
 
 Please visit [https://gitlab.com/webwirtschaft/structured-content/activity](https://gitlab.com/webwirtschaft/structured-content/activity) to see detailed changes.
 
 == Sponsoring ==
-If you want a special structured data element, we can implement it especially for your needs. As a sponsor you will be mentioned on the website, the plugin description and the changelog. If you are interested, write us an e-mail. 
+If you want a special structured data element, we can implement it especially for your needs. As a sponsor you will be mentioned on the website, the plugin description and the changelog. If you are interested, write us an e-mail *infoⒶwpsc-plugin.com*
 
 == Frequently Asked Questions ==
 = Where i can report bugs? =
