@@ -6,7 +6,7 @@ Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
 Tested up to: 5.3
 Requires PHP: 7.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Add flexible content boxes with JSON-LD microdata output according to schema.org
 
 1. Unzip the download package
 2. Upload structured-content to the /wp-content/plugins/ directory
-3. Activate the plugin through the \'Plugins\' menu in WordPress
+3. Activate the plugin through the 'Plugins' menu in WordPress
 
 Alternatively
 1. upload the zip file from the Admin plugins page
@@ -26,7 +26,7 @@ Alternatively
 With this plugin you can insert structured data elements multiple times in any post or page. 
 
 In simple dialogs, for example FAQ can be inserted. Because the the plugin renders the given information as JSON-LD according to schema.org, the bots of the search engines, like google, recognize this schema. 
-Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the \"Render HTML\" box to do this. 
+Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the "Render HTML" box to do this. 
 
 You can test whether the information has been labeled correctly with the [Structured Data Testing Tool](https://search.google.com/structured-data/testing-tool) from Google, for example.
 
@@ -45,7 +45,7 @@ Structure your content now and MAKE CONTENT GREAT AGAIN! #wpsc
 == How to use it ==
 Once the the plugin is installed and activated, you'll find a new icon in the titlebar of the WYSIWYG editor. Just click it, select your preferred structured content element you want to insert and a modal will open. Fill out the form, click the save button and your done.
 
-If you use *Gutenberg* you'll find a new content block. Choose your preferred structured content element and fill out the form. If you want to answer more than one question, then simply add them by clicking on \'Add one\' *within* this Gutenberg block.
+If you use *Gutenberg* you'll find a new content block. Choose your preferred structured content element and fill out the form. If you want to answer more than one question, then simply add them by clicking on "Add one" *within* this Gutenberg block.
 
 Alternatively use these shortcodes in your TinyMCE: 
 
@@ -80,12 +80,16 @@ We will continuously offer new structured data elements and deliver them as upda
 4. Adding a FAQPage section in Gutenberg
 
 == Changelog ==
+= 1.4.1 =
+* [FIX] Backend issues with the lightbox modal
+* [FEATURE] jQuery completely removed from the plugin
+
 = 1.4.0 =
-* [NEW] Structured element \"Course\" (Gutenberg & TinyMCE)
+* [NEW] Structured element "Course" (Gutenberg & TinyMCE)
 * [NEW] Icon set (https://www.zondicons.com/)
 * [NEW] Update mechanism for blocks
-* [NEW] Optional fields for \"Events\": image, offers, performer
-* [FIX] \"Events\" description in JSON works now :)
+* [NEW] Optional fields for "Events": image, offers, performer
+* [FIX] "Events" description in JSON works now :)
 * [FIX] Refactored css classes that started with sc- to sc_
 * [FIX] Issue with select fields in Gutenberg
 * [FIX] Some improvements of the lightbox modal

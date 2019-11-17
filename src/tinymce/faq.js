@@ -1,9 +1,9 @@
-export default function ( editor ) {
+export default function (editor) {
     return {
         text   : 'Single FAQ',
         tooltip: 'Adds a FAQ block to the page.',
         onclick: () => {
-            editor.windowManager.open( {
+            editor.windowManager.open({
                 title     : 'Featured Snippet FAQ',
                 minWidth  : 500,
                 height    : 500,
@@ -21,12 +21,12 @@ export default function ( editor ) {
                         name  : 'sc_headline',
                         label : 'Headline-Tag',
                         values: [
-                            { text: 'h2', value: 'h2' },
-                            { text: 'h3', value: 'h3' },
-                            { text: 'h4', value: 'h4' },
-                            { text: 'h5', value: 'h5' },
-                            { text: 'h6', value: 'h6' },
-                            { text: 'p', value: 'p' },
+                            {text: 'h2', value: 'h2'},
+                            {text: 'h3', value: 'h3'},
+                            {text: 'h4', value: 'h4'},
+                            {text: 'h5', value: 'h5'},
+                            {text: 'h6', value: 'h6'},
+                            {text: 'p', value: 'p'},
                         ],
                         value : 'h2', // Sets the default
                     },
@@ -78,18 +78,18 @@ export default function ( editor ) {
                 onsubmit  : e => {
                     editor.insertContent(
                         `[sc_fs_faq 
-                        sc_id="${ 'fs_faq' + Math.random().toString( 36 ).substr( 2, 9 ) }"
-						html="${ e.data.giveHTML }" 
-                        headline="${ e.data.sc_headline }" 
-                        img="${ e.data.sc_img }" 
-                        question="${ e.data.sc_question }" 
-                        img_alt="${ e.data.sc_img_description }" 
-                        css_class="${ e.data.sc_css_classes }"
-                    ]${ e.data.sc_answer }[/sc_fs_faq]`
+                        sc_id="${'fs_faq' + Math.random().toString(36).substr(2, 9)}"
+						html="${e.data.giveHTML}" 
+                        headline="${e.data.sc_headline}" 
+                        img="${e.data.sc_img}" 
+                        question="${e.data.sc_question}" 
+                        img_alt="${e.data.sc_img_description}" 
+                        css_class="${e.data.sc_css_classes}"
+                    ]${e.data.sc_answer}[/sc_fs_faq]`
                     );
                 }
-                ,
-            } );
+            });
+            bindImageButtons();
         },
     }
 };

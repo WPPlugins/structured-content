@@ -1,6 +1,6 @@
 export default function (editor) {
-    let postfixDateLabel;
-    let minWidth = 500;
+    let postfixDateLabel = '',
+        minWidth         = 500;
     if (!datetimeLocalSupported()) {
         postfixDateLabel = '(Format: 2019-08-22T10:25)';
         minWidth = 800;
@@ -197,7 +197,7 @@ export default function (editor) {
                     {
                         type   : 'textbox',
                         name   : 'offerValidFrom',
-                        label  : 'Valid From (Format: 2019-08-22T10:25)',
+                        label  : `Valid From ${postfixDateLabel}`,
                         classes: 'sc_valid_from',
                     },
                     {
@@ -244,10 +244,11 @@ export default function (editor) {
                 ,
             });
             if (datetimeLocalSupported()) {
-                $('.mce-sc_start_date').prop('type', 'datetime-local');
-                $('.mce-sc_end_date').prop('type', 'datetime-local');
-                $('.mce-sc_valid_from').prop('type', 'datetime-local');
+                document.querySelector('.mce-sc_start_date').type = 'datetime-local';
+                document.querySelector('.mce-sc_end_date').type = 'datetime-local';
+                document.querySelector('.mce-sc_valid_from').type = 'datetime-local';
             }
+            bindImageButtons();
         },
     }
 };

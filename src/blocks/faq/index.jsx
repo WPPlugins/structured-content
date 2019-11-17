@@ -1,32 +1,32 @@
 /**
  /* Internal dependencies
  */
-import { icons, iconColor } from '../../utils/icons.jsx'
+import {icons, iconColor} from '../../utils/icons.jsx'
 import SC_Button from '../../components/scButtons/index.jsx'
 import InfoLabel from '../../components/infoLabel/index.jsx'
 import VisibleLabel from '../../components/visibleLabel/index.jsx'
-import { findNextFreeID, removeElement } from '../../utils/helper.jsx'
+import {findNextFreeID, removeElement} from '../../utils/helper.jsx'
 
 /**
  /* WordPress dependencies
  */
 
-const { __ } = wp.i18n // Import __() from wp.i18n
-const { Fragment } = wp.element
-const { RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls } = wp.editor
-const { PanelRow, PanelBody, SelectControl, TextControl } = wp.components
-const { registerBlockType } = wp.blocks
+const {__} = wp.i18n // Import __() from wp.i18n
+const {Fragment} = wp.element
+const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.blockEditor
+const {PanelRow, PanelBody, SelectControl, TextControl} = wp.components
+const {registerBlockType} = wp.blocks
 
 /* Block constants
 */
 const name = 'faq'
-const title = __( 'FAQ', 'structured-content' )
-const icon = { src: icons[name], foreground: iconColor }
+const title = __('FAQ', 'structured-content')
+const icon = {src: icons[name], foreground: iconColor}
 
 const keywords = [
-    __( 'faq question', 'structured-content' ),
-    __( 'faq answer', 'structured-content' ),
-    __( 'structured-content', 'structured-content' ),
+    __('faq question', 'structured-content'),
+    __('faq answer', 'structured-content'),
+    __('structured-content', 'structured-content'),
 ]
 
 const blockAttributes = {
@@ -60,7 +60,7 @@ const blockAttributes = {
  /* @return {?WPBlock}          The block, if it has been successfully
  /*                             registered otherwise `undefined`.
  */
-registerBlockType( `structured-content/${ name }`, {
+registerBlockType(`structured-content/${name}`, {
     title   : title,
     icon    : icon,
     category: 'structured-content',
@@ -69,7 +69,7 @@ registerBlockType( `structured-content/${ name }`, {
     attributes: blockAttributes,
 
     supports: {
-        align          : [ 'wide', 'full' ],
+        align          : ['wide', 'full'],
         stackedOnMobile: true,
     },
 
@@ -81,13 +81,13 @@ registerBlockType( `structured-content/${ name }`, {
      /*
      /* @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
      */
-    edit: ( {
-                attributes,
-                className,
-                align,
-                isSelected,
-                setAttributes,
-            } ) => {
+    edit: ({
+               attributes,
+               className,
+               align,
+               isSelected,
+               setAttributes,
+           }) => {
 
         const {
                   elements,
@@ -96,10 +96,10 @@ registerBlockType( `structured-content/${ name }`, {
                   css_class,
               } = attributes
 
-        function onImageSelect( imageObject, index ) {
+        function onImageSelect(imageObject, index) {
             setAttributes(
                 elements[index] = {
-                    ... elements[index],
+                    ...elements[index],
                     imageID          : imageObject.id,
                     imageAlt         : imageObject.alt,
                     thumbnailImageUrl: imageObject.sizes.thumbnail.url,
@@ -107,10 +107,10 @@ registerBlockType( `structured-content/${ name }`, {
             )
         }
 
-        function onRemoveImage( index ) {
+        function onRemoveImage(index) {
             setAttributes(
                 elements[index] = {
-                    ... elements[index],
+                    ...elements[index],
                     imageID          : '',
                     imageAlt         : '',
                     thumbnailImageUrl: '',
@@ -119,10 +119,10 @@ registerBlockType( `structured-content/${ name }`, {
         }
 
         function addQuestion() {
-            let id = findNextFreeID( elements )
-            setAttributes( {
+            let id = findNextFreeID(elements)
+            setAttributes({
                 elements: [
-                    ... elements,
+                    ...elements,
                     {
                         id               : id,
                         question         : '',
@@ -133,19 +133,19 @@ registerBlockType( `structured-content/${ name }`, {
                         visible          : true,
                     }
                 ]
-            } )
+            })
         }
 
         let questionRender =
                 elements
-                    .sort( function ( a, b ) {
+                    .sort(function (a, b) {
                         return a.index - b.index
-                    } ).map( ( data, index ) => {
+                    }).map((data, index) => {
                     return (
                         <section
                             className={
                                 className,
-                                align && `align${ align }`,
+                                align && `align${align}`,
                                 css_class ? css_class : `sc_card`
                             }
                             style={
@@ -154,126 +154,126 @@ registerBlockType( `structured-content/${ name }`, {
                                     margin   : '15px auto 0'
                                 }
                             }
-                            key={ index }
+                            key={`faq-${index}`}
                         >
                             <div className="sc_toggle-bar">
-                                <div onClick={ () => ( setAttributes( elements[index] = { ... elements[index], visible: !elements[index].visible } ) ) } style={ { float: 'left' } }>
-                                    <VisibleLabel visible={ data.visible }/>
+                                <div onClick={() => (setAttributes(elements[index] = {...elements[index], visible: !elements[index].visible}))} style={{float: 'left'}}>
+                                    <VisibleLabel visible={data.visible}/>
                                 </div>
-                                <div onClick={ () => setAttributes( { elements: removeElement( data.id, elements ) } ) }>
-                                    { icons.remove }
+                                <div onClick={() => setAttributes({elements: removeElement(data.id, elements)})}>
+                                    {icons.remove}
                                 </div>
                             </div>
                             <div>
-                                { wp.element.createElement( question_tag, { className: 'question' },
+                                {wp.element.createElement(question_tag, {className: 'question'},
                                     <PlainText
-                                        placeholder={ __( 'Enter Your Question here...', 'structured-content' ) }
-                                        value={ data.question }
+                                        placeholder={__('Enter Your Question here...', 'structured-content')}
+                                        value={data.question}
                                         className='wp-block-structured-content-faq__title question'
-                                        tag={ question_tag }
-                                        onChange={ ( value ) => ( setAttributes(
-                                            elements[index] = { ... elements[index], 'question': value }
-                                        ) ) }
+                                        tag={question_tag}
+                                        onChange={(value) => (setAttributes(
+                                            elements[index] = {...elements[index], 'question': value}
+                                        ))}
                                         keepplaceholderonfocus="true"
                                     />
-                                ) }
+                                )}
                                 <div>
-                                    { !data.thumbnailImageUrl ?
+                                    {!data.thumbnailImageUrl ?
                                         <MediaUpload
-                                            onSelect={ ( media ) => onImageSelect( media, index ) }
+                                            onSelect={(media) => onImageSelect(media, index)}
                                             type="image"
-                                            value={ data.imageID }
-                                            render={ ( { open } ) => (
-                                                <SC_Button action={ open } className="inline">
-                                                    { __( 'Add Image', 'structured-content' ) }
+                                            value={data.imageID}
+                                            render={({open}) => (
+                                                <SC_Button action={open} className="inline">
+                                                    {__('Add Image', 'structured-content')}
                                                 </SC_Button>
-                                            ) }
+                                            )}
                                         />
                                         :
-                                        <figure style={ { position: 'relative' } }>
-                                            <a href="#" title={ data.imageAlt }>
-                                                <img itemProp="image" src={ data.thumbnailImageUrl } alt={ data.imageAlt } style={ { marginRight: '-1em', marginTop: 0 } }/>
+                                        <figure style={{position: 'relative'}}>
+                                            <a href="#" title={data.imageAlt}>
+                                                <img itemProp="image" src={data.thumbnailImageUrl} alt={data.imageAlt} style={{marginRight: '-1em', marginTop: 0}}/>
                                             </a>
-                                            <SC_Button action={ onRemoveImage.bind( this, index ) } className="delete no-margin-top">
-                                                { icons.close }
+                                            <SC_Button action={onRemoveImage.bind(this, index)} className="delete no-margin-top">
+                                                {icons.close}
                                             </SC_Button>
                                         </figure>
                                     }
                                     <div className="answer" itemProp="text">
                                         <RichText
-                                            placeholder={ __( 'Enter your answer here...', 'structured-content' ) }
-                                            value={ data.answer }
+                                            placeholder={__('Enter your answer here...', 'structured-content')}
+                                            value={data.answer}
                                             keepplaceholderonfocus="true"
                                             className='wp-block-structured-content-faq__text'
-                                            onChange={ ( value ) => ( setAttributes(
-                                                elements[index] = { ... elements[index], 'answer': value }
-                                            ) ) }
+                                            onChange={(value) => (setAttributes(
+                                                elements[index] = {...elements[index], 'answer': value}
+                                            ))}
                                         />
                                     </div>
                                 </div>
                             </div>
                         </section>
                     )
-                } )
+                })
 
-        if ( elements.length === 0 ) {
+        if (elements.length === 0) {
             addQuestion()
         }
 
         return [
             <Fragment>
-                { isSelected && (
+                {isSelected && (
                     <Fragment>
                         <BlockControls>
                             <AlignmentToolbar
-                                value={ textAlign }
-                                onChange={ ( nextTextAlign ) => setAttributes( { textAlign: nextTextAlign } ) }
+                                value={textAlign}
+                                onChange={(nextTextAlign) => setAttributes({textAlign: nextTextAlign})}
                             />
                         </BlockControls>
                     </Fragment>
-                ) }
-                { isSelected && (
+                )}
+                {isSelected && (
                     <Fragment>
                         <InspectorControls>
                             <PanelBody>
                                 <PanelRow>
                                     <SelectControl
-                                        label={ __( 'Question tag', 'structured-content' ) }
-                                        value={ question_tag }
+                                        label={__('Question tag', 'structured-content')}
+                                        value={question_tag}
                                         className="w-100"
-                                        options={ [
-                                            { label: 'H2', value: 'h2' },
-                                            { label: 'H3', value: 'h3' },
-                                            { label: 'H4', value: 'h4' },
-                                            { label: 'H5', value: 'h5' },
-                                            { label: 'p', value: 'p' },
-                                        ] }
-                                        onChange={ ( question_tag ) => {
-                                            setAttributes( { question_tag: question_tag } )
-                                        } }
+                                        options={[
+                                            {label: 'H2', value: 'h2'},
+                                            {label: 'H3', value: 'h3'},
+                                            {label: 'H4', value: 'h4'},
+                                            {label: 'H5', value: 'h5'},
+                                            {label: 'p', value: 'p'},
+                                        ]}
+                                        onChange={(question_tag) => {
+                                            setAttributes({question_tag: question_tag})
+                                        }}
                                     />
                                 </PanelRow>
                                 <PanelRow>
                                     <TextControl
-                                        label={ __( 'CSS class', 'structured-content' ) }
+                                        label={__('CSS class', 'structured-content')}
                                         className="w-100"
-                                        value={ css_class }
-                                        placeholder={ __( 'additional css classes ...', 'structured-content' ) }
-                                        onChange={ ( css_class ) => setAttributes( { css_class: css_class } ) }
+                                        value={css_class}
+                                        placeholder={__('additional css classes ...', 'structured-content')}
+                                        onChange={(css_class) => setAttributes({css_class: css_class})}
                                     />
                                 </PanelRow>
                             </PanelBody>
                         </InspectorControls>
                     </Fragment>
-                ) }
+                )}
                 <div className="sc_multi-wrapper">
                     <div className="sc_toggle-bar single">
                         <InfoLabel url="https://developers.google.com/search/docs/data-types/faqpage"/>
                     </div>
-                    <div>{ questionRender }
+                    <div>{questionRender}
                     </div>
-                    <SC_Button action={ addQuestion } icon={ true }>
-                        { __( 'Add One', 'structured-content' ) }
+                    <SC_Button action={addQuestion} icon={true}>
+                        {__('Add One', 'structured-content')}
                     </SC_Button>
                 </div>
             </Fragment>
@@ -288,8 +288,7 @@ registerBlockType( `structured-content/${ name }`, {
      /*
      /* @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
      */
-    save: function ( props ) {
-        console.log( props )
+    save: function (props) {
         return null
     },
-} )
+})

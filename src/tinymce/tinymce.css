@@ -42,6 +42,11 @@ form#sc-start-point fieldset .mce-btn.long {
     width: 100%;
 }
 
+#fields + .mce-btn.long {
+    width: 100%;
+    margin-top: 15px;
+}
+
 form#sc-start-point fieldset .mce-btn.removeLast {
     display: none;
 }

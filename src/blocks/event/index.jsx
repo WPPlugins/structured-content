@@ -14,10 +14,11 @@ import _ from 'lodash'
 
 const {__} = wp.i18n // Import __() from wp.i18n
 const {Fragment} = wp.element
-const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.editor
+const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.blockEditor
 const {PanelRow, PanelBody, SelectControl, TextControl, TimePicker} = wp.components
 const {registerBlockType} = wp.blocks
 const {__experimentalGetSettings} = wp.date
+
 /* Block constants
 */
 const name = 'event'
@@ -140,7 +141,7 @@ registerBlockType(`structured-content/${name}`, {
                         id                : id,
                         title             : '',
                         description       : '',
-                        event_location     : '',
+                        event_location    : '',
                         start_date        : '',
                         end_date          : '',
                         street_address    : '',
@@ -273,6 +274,7 @@ registerBlockType(`structured-content/${name}`, {
                                             <div className="sc_input-label">
                                                 {__('Start Date', 'structured-content')}
                                             </div>
+
                                             <TimePicker
                                                 currentTime={data.start_date}
                                                 onChange={(value) => (setAttributes(
@@ -559,7 +561,6 @@ registerBlockType(`structured-content/${name}`, {
      /* @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
      */
     save: function (props) {
-        console.log(props)
         return null
     },
 

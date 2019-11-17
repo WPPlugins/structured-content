@@ -11,10 +11,11 @@ import VisibleLabel from '../../components/visibleLabel/index.jsx'
  /* WordPress dependencies
  */
 const {__} = wp.i18n // Import __() from wp.i18n
-const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.editor
 const {Fragment} = wp.element
+const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.blockEditor
 const {PanelRow, PanelBody, SelectControl, TextControl} = wp.components
 const {registerBlockType} = wp.blocks
+
 /* Block constants
 */
 const name = 'job'

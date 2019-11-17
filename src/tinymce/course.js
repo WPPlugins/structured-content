@@ -1,17 +1,11 @@
-export default function ( editor ) {
-    let postfixDateLabel;
-    let minWidth = 500;
-    if ( !datetimeLocalSupported() ) {
-        postfixDateLabel = '(Format: 2019-08-22T10:25)';
-        minWidth = 800;
-    }
+export default function (editor) {
     return {
         text   : 'Course',
         tooltip: 'Adds a Course block to the page.',
         onclick: () => {
-            editor.windowManager.open( {
+            editor.windowManager.open({
                 title     : 'Featured Snippet Course',
-                minWidth  : minWidth,
+                minWidth  : 500,
                 height    : 500,
                 autoScroll: true,
                 classes   : 'sc-panel',
@@ -27,12 +21,12 @@ export default function ( editor ) {
                         name  : 'titleTag',
                         label : 'Headline-Tag',
                         values: [
-                            { text: 'h2', value: 'h2' },
-                            { text: 'h3', value: 'h3' },
-                            { text: 'h4', value: 'h4' },
-                            { text: 'h5', value: 'h5' },
-                            { text: 'h6', value: 'h6' },
-                            { text: 'p', value: 'p' },
+                            {text: 'h2', value: 'h2'},
+                            {text: 'h3', value: 'h3'},
+                            {text: 'h4', value: 'h4'},
+                            {text: 'h5', value: 'h5'},
+                            {text: 'h6', value: 'h6'},
+                            {text: 'p', value: 'p'},
                         ],
                         value : 'h2', // Sets the default
                     },
@@ -91,19 +85,19 @@ export default function ( editor ) {
                 onsubmit  : e => {
                     editor.insertContent(
                         `[sc_fs_course 
-                            html="${ e.data.giveHTML }" 
-                            title="${ e.data.title }" 
-                            title_tag="${ e.data.titleTag }"
-                            provider_name="${ e.data.providerName }"
-                            provider_same_as="${ e.data.providerSameAs }"
-                            css_class="${ e.data.cssClass }"
+                            html="${e.data.giveHTML}" 
+                            title="${e.data.title}" 
+                            title_tag="${e.data.titleTag}"
+                            provider_name="${e.data.providerName}"
+                            provider_same_as="${e.data.providerSameAs}"
+                            css_class="${e.data.cssClass}"
                 ]
-                ${ e.data.description }
+                ${e.data.description}
                 [/sc_fs_course]`
                     );
                 }
                 ,
-            } );
+            });
         },
     }
 };

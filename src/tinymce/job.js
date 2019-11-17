@@ -1,12 +1,17 @@
 export default function (editor) {
+    let postfixDateLabel = '',
+        minWidth         = 500;
+    if (!dateSupported()) {
+        postfixDateLabel = '(Format: 2019-08-22)';
+        minWidth = 800;
+    }
     return {
         text   : 'Job',
         tooltip: 'Adds a JobPosting block to the page.',
         onclick: () => {
-
             editor.windowManager.open({
                 title     : 'Featured Snippet Job',
-                minWidth  : 500,
+                minWidth  : minWidth,
                 height    : 500,
                 autoScroll: true,
                 classes   : 'sc-panel',
@@ -181,7 +186,7 @@ export default function (editor) {
                     {
                         type   : 'textbox',
                         name   : 'validThrough',
-                        label  : 'Valid Through',
+                        label  : `Valid Through ${postfixDateLabel}`,
                         classes: 'sc_valid_through',
                     },
                     {
@@ -215,9 +220,10 @@ export default function (editor) {
                     );
                 },
             });
-            if (datetimeLocalSupported()) {
-                $('.mce-sc_valid_through').prop('type', 'date');
+            if (dateSupported()) {
+                document.querySelector('.mce-sc_valid_through').type = 'date';
             }
+            bindImageButtons();
         },
     }
 };

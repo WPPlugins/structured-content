@@ -18,7 +18,7 @@
 	}
   }
 
-  .sc_info-label {
+  a.sc_info-label {
 	background: $light-green;
 	border-radius: $border-radius;
 	padding: $main-unit * .25;
@@ -28,6 +28,7 @@
 	padding-left: $main-unit * 1.5;
 	display: table;
 	position: relative;
+	text-decoration: none;
 
 	svg {
 	  width: $main-unit;
@@ -94,6 +95,12 @@
 	}
   }
 
+  .sc_input-group fieldset {
+	padding: 0;
+	border: 0;
+	margin: 0;
+  }
+
   .sc_toggle-bar {
 	display: flex;
 	flex-direction: row;
@@ -126,6 +133,11 @@
 		max-width: 100%;
 		margin: 0;
 	  }
+	}
+  }
+  .sc_row {
+	.sc_row {
+	  align-items: end;
 	}
   }
 }

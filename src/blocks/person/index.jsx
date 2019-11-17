@@ -1,30 +1,30 @@
 /**
  * Internal dependencies
  */
-import { icons, iconColor } from '../../utils/icons.jsx'
+import {icons, iconColor} from '../../utils/icons.jsx'
 import SC_Button from '../../components/scButtons/index.jsx'
 import InfoLabel from '../../components/infoLabel/index.jsx'
 import VisibleLabel from '../../components/visibleLabel/index.jsx'
-import { findNextFreeID, removeElement } from '../../utils/helper.jsx'
+import {findNextFreeID, removeElement} from '../../utils/helper.jsx'
 
 /**
  /* WordPress dependencies
  */
-const { __ } = wp.i18n
-const { RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls } = wp.editor
-const { Fragment } = wp.element
-const { PanelRow, PanelBody, TextControl } = wp.components
-const { registerBlockType } = wp.blocks
+const {__} = wp.i18n
+const {Fragment} = wp.element
+const {AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.blockEditor
+const {PanelRow, PanelBody, TextControl} = wp.components
+const {registerBlockType} = wp.blocks
 /* Block constants
 */
 const name = 'person'
-const title = __( 'Person', 'structured-content' )
-const icon = { src: icons[name], foreground: iconColor }
+const title = __('Person', 'structured-content')
+const icon = {src: icons[name], foreground: iconColor}
 
 const keywords = [
-    __( 'person search', 'structured-content' ),
-    __( 'person offer', 'structured-content' ),
-    __( 'structured-content', 'structured-content' ),
+    __('person search', 'structured-content'),
+    __('person offer', 'structured-content'),
+    __('structured-content', 'structured-content'),
 ]
 
 const blockAttributes = {
@@ -111,7 +111,7 @@ const blockAttributes = {
 /* @return {?WPBlock}          The block, if it has been successfully
 /*                             registered otherwise `undefined`.
 */
-registerBlockType( `structured-content/${ name }`, {
+registerBlockType(`structured-content/${name}`, {
     title   : title, // Block title.
     icon    : icon,
     category: 'structured-content',
@@ -120,16 +120,16 @@ registerBlockType( `structured-content/${ name }`, {
     attributes: blockAttributes,
 
     supports: {
-        align          : [ 'wide', 'full' ],
+        align          : ['wide', 'full'],
         stackedOnMobile: true,
     },
 
-    edit: ( {
-                attributes,
-                className,
-                isSelected,
-                setAttributes,
-            } ) => {
+    edit: ({
+               attributes,
+               className,
+               isSelected,
+               setAttributes,
+           }) => {
 
         const {
                   align,
@@ -153,187 +153,187 @@ registerBlockType( `structured-content/${ name }`, {
                   html,
               } = attributes
 
-        function onImageSelect( imageObject ) {
-            setAttributes( {
+        function onImageSelect(imageObject) {
+            setAttributes({
                 image_id         : imageObject.id,
                 imageAlt         : imageObject.alt,
                 thumbnailImageUrl: imageObject.sizes.thumbnail.url,
-            } )
+            })
         }
 
         function onRemoveImage() {
-            setAttributes( {
+            setAttributes({
                 image_id         : null,
                 imageAlt         : null,
                 thumbnailImageUrl: '',
-            } )
+            })
         }
 
         function addToColleague() {
-            let id = findNextFreeID( colleagues );
-            setAttributes( {
+            let id = findNextFreeID(colleagues);
+            setAttributes({
                 colleagues: [
-                    ... colleagues,
-                    { id: id, url: '' }
+                    ...colleagues,
+                    {id: id, url: ''}
                 ]
-            } )
+            })
         }
 
-        function removeFromColleague( id ) {
-            setAttributes( { colleagues: removeElement(id, colleagues) } );
+        function removeFromColleague(id) {
+            setAttributes({colleagues: removeElement(id, colleagues)});
         }
 
 
         function colleaguesSave() {
             let list = ''
-            colleagues.map( function ( value, index ) {
-                if ( value.url !== '' )
-                    list += `${ value.url },`
-            } )
-            list = list.substr( 0, list.length - 1 )
-            setAttributes( { colleague: list } )
+            colleagues.map(function (value, index) {
+                if (value.url !== '')
+                    list += `${value.url},`
+            })
+            list = list.substr(0, list.length - 1)
+            setAttributes({colleague: list})
         }
 
         let colleaguesUrls =
                 colleagues
-                    .sort( function ( a, b ) {
+                    .sort(function (a, b) {
                         return a.index - b.index
-                    } ).map( ( data, index ) => {
+                    }).map((data, index) => {
                     return (
-                        <div style={ {
+                        <div style={{
                             display            : 'grid',
                             gridTemplateColumns: '3fr auto',
                             gridColumnGap      : 5,
                             lineHeight         : 1,
-                        } }
-                             key={ `url-${ index }` }
+                        }}
+                             key={`url-${index}`}
                         >
                             <TextControl
                                 type="text"
-                                value={ data.url }
-                                placeholder={ data.url !== '' ? data.url : __( 'http://www.xyz.edu/students/alicejones.html', 'structured-content' ) }
+                                value={data.url}
+                                placeholder={data.url !== '' ? data.url : __('http://www.xyz.edu/students/alicejones.html', 'structured-content')}
                                 keepplaceholderonfocus="true"
-                                className={ `wp-block-structured-content-person__repeater-${ data.id }` }
-                                onChange={ ( value ) => {
+                                className={`wp-block-structured-content-person__repeater-${data.id}`}
+                                onChange={(value) => {
                                     setAttributes(
-                                        colleagues[index] = { 'id': data.id, 'url': value }
+                                        colleagues[index] = {'id': data.id, 'url': value}
                                     )
                                     colleaguesSave()
-                                } }
+                                }}
                             />
                             <div>
                                 <SC_Button
-                                    action={ removeFromColleague.bind( this, data.id ) }
-                                    icon={ true }
+                                    action={removeFromColleague.bind(this, data.id)}
+                                    icon={true}
                                     className="inline"
-                                    differentIcon={ icons.minus }
+                                    differentIcon={icons.minus}
                                 />
                             </div>
                         </div>
                     )
-                } )
+                })
         return [
             <Fragment>
-                { isSelected && (
+                {isSelected && (
                     <Fragment>
                         <BlockControls>
                             <AlignmentToolbar
-                                value={ textAlign }
-                                onChange={ ( nextTextAlign ) => setAttributes( { textAlign: nextTextAlign } ) }
+                                value={textAlign}
+                                onChange={(nextTextAlign) => setAttributes({textAlign: nextTextAlign})}
                             />
                         </BlockControls>
                     </Fragment>
-                ) }
-                { isSelected && (
+                )}
+                {isSelected && (
                     <Fragment>
                         <InspectorControls>
                             <PanelBody>
                                 <PanelRow>
                                     <TextControl
-                                        label={ __( 'CSS class', 'structured-content' ) }
+                                        label={__('CSS class', 'structured-content')}
                                         className="w-100"
-                                        value={ css_class }
-                                        placeholder={ __( 'additional css classes ...', 'structured-content' ) }
-                                        onChange={ ( css_class ) => setAttributes( { css_class: css_class } ) }
+                                        value={css_class}
+                                        placeholder={__('additional css classes ...', 'structured-content')}
+                                        onChange={(css_class) => setAttributes({css_class: css_class})}
                                     />
                                 </PanelRow>
                             </PanelBody>
                         </InspectorControls>
                     </Fragment>
-                ) }
+                )}
                 <section
                     className={
                         className,
-                        align && `align${ align }`,
+                        align && `align${align}`,
                         css_class ? css_class : `sc_card`
                     }
-                    style={ {
+                    style={{
                         textAlign: textAlign,
-                    } }>
+                    }}>
                     <div className="sc_toggle-bar">
-                        <div onClick={ () => {
-                            setAttributes( { html: !html } )
-                        } }><VisibleLabel visible={ html }/>
+                        <div onClick={() => {
+                            setAttributes({html: !html})
+                        }}><VisibleLabel visible={html}/>
                         </div>
                         <InfoLabel url="https://developers.google.com/search/docs/data-types/person-posting"/>
                     </div>
                     <div>
-                        <div className="sc_row mt-4" style={ { marginTop: 15 } }>
+                        <div className="sc_row mt-4" style={{marginTop: 15}}>
                             <div className="sc_grey-box">
                                 <div className="sc_box-label">
-                                    { __( 'Personal', 'structured-content' ) }
+                                    {__('Personal', 'structured-content')}
                                 </div>
-                                <div style={ { display: 'grid', gridTemplateColumns: '2fr 1fr', gridColumnGap: 15 } }>
+                                <div style={{display: 'grid', gridTemplateColumns: '2fr 1fr', gridColumnGap: 15}}>
                                     <div className="sc_person-infos">
                                         <div className="sc_input-group">
                                             <div className="sc_input-label">
-                                                { __( 'Name', 'structured-content' ) }
+                                                {__('Name', 'structured-content')}
                                             </div>
                                             <TextControl
                                                 type="text"
-                                                value={ person_name }
-                                                placeholder={ __( 'Person Name', 'structured-content' ) }
+                                                value={person_name}
+                                                placeholder={__('Person Name', 'structured-content')}
                                                 className="wp-block-structured-content-person__person_name"
-                                                onChange={ ( person_name ) => setAttributes( { person_name: person_name } ) }
+                                                onChange={(person_name) => setAttributes({person_name: person_name})}
                                             />
                                         </div>
-                                        <div className="sc_input-group" style={ { marginTop: 15 } }>
+                                        <div className="sc_input-group" style={{marginTop: 15}}>
                                             <div className="sc_input-label">
-                                                { __( 'Job Title', 'structured-content' ) }
+                                                {__('Job Title', 'structured-content')}
                                             </div>
                                             <TextControl
                                                 type="text"
-                                                value={ job_title }
-                                                placeholder={ __( 'Professor', 'structured-content' ) }
+                                                value={job_title}
+                                                placeholder={__('Professor', 'structured-content')}
                                                 className="wp-block-structured-content-person__job_title"
-                                                onChange={ ( job_title ) => setAttributes( { job_title: job_title } ) }
+                                                onChange={(job_title) => setAttributes({job_title: job_title})}
                                             />
                                         </div>
                                     </div>
                                     <div className="sc_person-image">
                                         <div className="sc_input-group">
                                             <div className="sc_input-label">
-                                                { __( 'Image', 'structured-content' ) }
+                                                {__('Image', 'structured-content')}
                                             </div>
                                             <div>
-                                                { !thumbnailImageUrl ?
+                                                {!thumbnailImageUrl ?
                                                     <MediaUpload
-                                                        onSelect={ onImageSelect }
+                                                        onSelect={onImageSelect}
                                                         type="image"
-                                                        value={ image_id }
-                                                        render={ ( { open } ) => (
-                                                            <SC_Button action={ open } className="no-margin-top">
-                                                                { __( 'Add Image', 'structured-content' ) }
+                                                        value={image_id}
+                                                        render={({open}) => (
+                                                            <SC_Button action={open} className="no-margin-top">
+                                                                {__('Add Image', 'structured-content')}
                                                             </SC_Button>
-                                                        ) }
+                                                        )}
                                                     />
                                                     :
                                                     <div>
                                                         <div className="image-wrapper">
-                                                            <img itemProp="image" src={ thumbnailImageUrl }/>
+                                                            <img itemProp="image" src={thumbnailImageUrl}/>
                                                         </div>
-                                                        <SC_Button action={ onRemoveImage } className="no-margin-top">
-                                                            { __( 'Remove Image', 'structured-content' ) }
+                                                        <SC_Button action={onRemoveImage} className="no-margin-top">
+                                                            {__('Remove Image', 'structured-content')}
                                                         </SC_Button>
                                                     </div>
                                                 }
@@ -344,112 +344,112 @@ registerBlockType( `structured-content/${ name }`, {
                             </div>
                             <div className="sc_grey-box">
                                 <div className="sc_box-label">
-                                    { __( 'Contact', 'structured-content' ) }
+                                    {__('Contact', 'structured-content')}
                                 </div>
                                 <div className="sc_input-group">
                                     <div className="sc_input-label">
-                                        { __( 'E-Mail', 'structured-content' ) }
+                                        {__('E-Mail', 'structured-content')}
                                     </div>
                                     <TextControl
-                                        placeholder={ __( 'jane-doe@xyz.edu', 'structured-content' ) }
-                                        value={ email }
+                                        placeholder={__('jane-doe@xyz.edu', 'structured-content')}
+                                        value={email}
                                         type="email"
                                         className='wp-block-structured-content-person__email'
-                                        onChange={ ( email ) => setAttributes( { email: email } ) }
+                                        onChange={(email) => setAttributes({email: email})}
                                     />
                                 </div>
-                                <div className="sc_input-group" style={ { marginTop: 15 } }>
+                                <div className="sc_input-group" style={{marginTop: 15}}>
                                     <div className="sc_input-label">
-                                        { __( 'URL', 'structured-content' ) }
+                                        {__('URL', 'structured-content')}
                                     </div>
                                     <TextControl
-                                        placeholder={ __( 'http://www.janedoe.com', 'structured-content' ) }
-                                        value={ homepage }
+                                        placeholder={__('http://www.janedoe.com', 'structured-content')}
+                                        value={homepage}
                                         type="url"
                                         className='wp-block-structured-content-person__homepage'
-                                        onChange={ ( homepage ) => setAttributes( { homepage: homepage } ) }
+                                        onChange={(homepage) => setAttributes({homepage: homepage})}
                                     />
                                 </div>
-                                <div className="sc_input-group" style={ { marginTop: 15 } }>
+                                <div className="sc_input-group" style={{marginTop: 15}}>
                                     <div className="sc_input-label">
-                                        { __( 'Telephone', 'structured-content' ) }
+                                        {__('Telephone', 'structured-content')}
                                     </div>
                                     <TextControl
-                                        placeholder={ __( '(425) 123-4567', 'structured-content' ) }
-                                        value={ telephone }
+                                        placeholder={__('(425) 123-4567', 'structured-content')}
+                                        value={telephone}
                                         type="tel"
                                         className='wp-block-structured-content-person__telephone'
-                                        onChange={ ( telephone ) => setAttributes( { telephone: telephone } ) }
+                                        onChange={(telephone) => setAttributes({telephone: telephone})}
                                     />
                                 </div>
                             </div>
                         </div>
-                        <div className="sc_row" style={ { marginTop: 15 } }>
+                        <div className="sc_row" style={{marginTop: 15}}>
                             <div className="sc_grey-box">
                                 <div className="sc_box-label">
-                                    { __( 'Address', 'structured-content' ) }
+                                    {__('Address', 'structured-content')}
                                 </div>
                                 <div className="sc_input-group">
                                     <div className="sc_input-label">
-                                        { __( 'Street', 'structured-content' ) }
+                                        {__('Street', 'structured-content')}
                                     </div>
                                     <TextControl
-                                        placeholder={ __( 'Any Street 3A', 'structured-content' ) }
+                                        placeholder={__('Any Street 3A', 'structured-content')}
                                         type="text"
-                                        value={ street_address }
+                                        value={street_address}
                                         className="wp-block-structured-content-person__street_address"
-                                        onChange={ ( street_address ) => setAttributes( { street_address: street_address } ) }
+                                        onChange={(street_address) => setAttributes({street_address: street_address})}
                                     />
                                 </div>
                                 <div className="sc_row">
                                     <div className="sc_input-group">
                                         <div className="sc_input-label">
-                                            { __( 'Postal Code', 'structured-content' ) }
+                                            {__('Postal Code', 'structured-content')}
                                         </div>
                                         <TextControl
-                                            placeholder={ __( 'Any Postal Code', 'structured-content' ) }
+                                            placeholder={__('Any Postal Code', 'structured-content')}
                                             type="text"
-                                            value={ postal_code }
+                                            value={postal_code}
                                             className="wp-block-structured-content-person__postal_code"
-                                            onChange={ ( postal_code ) => setAttributes( { postal_code: postal_code } ) }
+                                            onChange={(postal_code) => setAttributes({postal_code: postal_code})}
                                         />
                                     </div>
                                     <div className="sc_input-group">
                                         <div className="sc_input-label">
-                                            { __( 'Locality', 'structured-content' ) }
+                                            {__('Locality', 'structured-content')}
                                         </div>
                                         <TextControl
-                                            placeholder={ __( 'Any City', 'structured-content' ) }
+                                            placeholder={__('Any City', 'structured-content')}
                                             type="text"
-                                            value={ address_locality }
+                                            value={address_locality}
                                             className="wp-block-structured-content-person__address_locality"
-                                            onChange={ ( address_locality ) => setAttributes( { address_locality: address_locality } ) }
+                                            onChange={(address_locality) => setAttributes({address_locality: address_locality})}
                                         />
                                     </div>
                                 </div>
                                 <div className="sc_row">
                                     <div className="sc_input-group">
                                         <div className="sc_input-label">
-                                            { __( 'Country ISO Code', 'structured-content' ) }
+                                            {__('Country ISO Code', 'structured-content')}
                                         </div>
                                         <TextControl
-                                            placeholder={ __( 'US', 'structured-content' ) }
+                                            placeholder={__('US', 'structured-content')}
                                             type="text"
-                                            value={ address_country }
+                                            value={address_country}
                                             className="wp-block-structured-content-person__address_country"
-                                            onChange={ ( address_country ) => setAttributes( { address_country: address_country } ) }
+                                            onChange={(address_country) => setAttributes({address_country: address_country})}
                                         />
                                     </div>
                                     <div className="sc_input-group">
                                         <div className="sc_input-label">
-                                            { __( 'Region ISO Code', 'structured-content' ) }
+                                            {__('Region ISO Code', 'structured-content')}
                                         </div>
                                         <TextControl
-                                            placeholder={ __( 'CA', 'structured-content' ) }
+                                            placeholder={__('CA', 'structured-content')}
                                             type="text"
-                                            value={ address_region }
+                                            value={address_region}
                                             className="wp-block-structured-content-person__address_region"
-                                            onChange={ ( address_region ) => setAttributes( { address_region: address_region } ) }
+                                            onChange={(address_region) => setAttributes({address_region: address_region})}
                                         />
                                     </div>
                                 </div>
@@ -457,16 +457,16 @@ registerBlockType( `structured-content/${ name }`, {
 
                             <div className="sc_grey-box">
                                 <div className="sc_box-label">
-                                    { __( 'Colleague', 'structured-content' ) }
+                                    {__('Colleague', 'structured-content')}
                                 </div>
-                                <div className="sc_input-group" style={ { marginTop: 15 } }>
+                                <div className="sc_input-group" style={{marginTop: 15}}>
                                     <div className="sc_input-label">
-                                        { __( 'URL', 'structured-content' ) }
+                                        {__('URL', 'structured-content')}
                                     </div>
                                     <div>
-                                        <div>{ colleaguesUrls }</div>
-                                        <SC_Button action={ addToColleague } icon={ true }>
-                                            { __( 'Add One', 'structured-content' ) }
+                                        <div>{colleaguesUrls}</div>
+                                        <SC_Button action={addToColleague} icon={true}>
+                                            {__('Add One', 'structured-content')}
                                         </SC_Button>
                                     </div>
                                 </div>
@@ -486,7 +486,7 @@ registerBlockType( `structured-content/${ name }`, {
      /*
      /* @link https://wordpress.org/gutenberg/handbook/block-api/block-edit-save/
      */
-    save: function ( props ) {
+    save: function (props) {
         return null
     }
-} )
+})
