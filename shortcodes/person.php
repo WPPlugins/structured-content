@@ -14,28 +14,28 @@
  */
 ?>
 <?php if ( ! isset( $atts['html'] ) || $atts['html'] === 'true' ) : ?>
-    <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_person sc_card' : $atts['css_class']; ?>">
+    <section class="<?= ( empty( $atts['css_class'] ) ) ? 'sc_fs_person sc_card' : $atts['css_class']; ?>">
         <div class="sc_row">
             <div class="sc_grey-box">
                 <div class="sc_box-label">
-					<?php echo __( 'Personal', 'structured-content' ) ?>
+					<?= __( 'Personal', 'structured-content' ) ?>
                 </div>
                 <div class="sc_company">
                     <div class="sc_person-infos">
                         <div class="sc_input-group">
                             <div class="sc_input-label">
-								<?php echo __( 'Name', 'structured-content' ) ?>
+								<?= __( 'Name', 'structured-content' ) ?>
                             </div>
                             <div class="wp-block-structured-content-person__personName">
-								<?php echo $atts['person_name'] ?>
+								<?= $atts['person_name'] ?>
                             </div>
                         </div>
                         <div class="sc_input-group">
                             <div class="sc_input-label">
-								<?php echo __( 'Job Title', 'structured-content' ) ?>
+								<?= __( 'Job Title', 'structured-content' ) ?>
                             </div>
                             <div class="wp-block-structured-content-person__jobTitle">
-								<?php echo $atts['job_title'] ?>
+								<?= $atts['job_title'] ?>
                             </div>
                         </div>
                     </div>
@@ -43,16 +43,16 @@
                         <div class="sc_person-image">
                             <div class="sc_input-group">
                                 <div class="sc_input-label">
-									<?php echo __( 'Image', 'structured-content' ) ?>
+									<?= __( 'Image', 'structured-content' ) ?>
                                 </div>
                                 <div>
                                     <figure class="sc_person-image-wrapper">
-                                        <a href="<?php echo $atts['image_url']; ?>" title="<?php echo $atts['image_alt']; ?>">
-                                            <img src="<?php echo $atts['thumbnail_url']; ?>" alt="<?php echo $atts['image_alt']; ?>"/>
+                                        <a href="<?= $atts['image_url']; ?>" title="<?= $atts['image_alt']; ?>">
+                                            <img src="<?= $atts['thumbnail_url']; ?>" alt="<?= $atts['image_alt']; ?>"/>
                                         </a>
-                                        <meta content="<?php echo $atts['image_url'] ?>">
-                                        <meta content="<?php echo $atts['image_size'][0]; ?>">
-                                        <meta content="<?php echo $atts['image_size'][1]; ?>">
+                                        <meta content="<?= $atts['image_url'] ?>">
+                                        <meta content="<?= $atts['image_size'][0]; ?>">
+                                        <meta content="<?= $atts['image_size'][1]; ?>">
                                     </figure>
                                 </div>
                             </div>
@@ -62,30 +62,30 @@
             </div>
             <div class="sc_grey-box">
                 <div class="sc_box-label">
-					<?php echo __( 'Contact', 'structured-content' ) ?>
+					<?= __( 'Contact', 'structured-content' ) ?>
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?php echo __( 'E-Mail', 'structured-content' ) ?>
+						<?= __( 'E-Mail', 'structured-content' ) ?>
                     </div>
                     <div class="wp-block-structured-content-person__email">
-                        <a href="mailto:<?php echo $atts['email'] ?>"><?php echo $atts['email'] ?></a>
+                        <a href="mailto:<?= $atts['email'] ?>"><?= $atts['email'] ?></a>
                     </div>
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?php echo __( 'URL', 'structured-content' ) ?>
+						<?= __( 'URL', 'structured-content' ) ?>
                     </div>
                     <div class="wp-block-structured-content-person__url">
-                        <a href="<?php echo $atts['url'] ?>"><?php echo $atts['url'] ?></a>
+                        <a href="<?= $atts['url'] ?>"><?= $atts['url'] ?></a>
                     </div>
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?php echo __( 'Telephone', 'structured-content' ) ?>
+						<?= __( 'Telephone', 'structured-content' ) ?>
                     </div>
                     <div class="wp-block-structured-content-person__telephone">
-                        <a href="tel:<?php echo $atts['telephone'] ?>"><?php echo $atts['telephone'] ?></a>
+                        <a href="tel:<?= $atts['telephone'] ?>"><?= $atts['telephone'] ?></a>
                     </div>
                 </div>
             </div>
@@ -93,66 +93,141 @@
         <div class="sc_row">
             <div class="sc_grey-box">
                 <div class="sc_box-label">
-					<?php echo __( 'Address', 'structured-content' ) ?>
+					<?= __( 'Address', 'structured-content' ) ?>
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?php echo __( 'Street', 'structured-content' ) ?>
+						<?= __( 'Street', 'structured-content' ) ?>
                     </div>
                     <div class="wp-block-structured-content-person__streetAddress">
-						<?php echo $atts['street_address'] ?>
+						<?= $atts['street_address'] ?>
                     </div>
                 </div>
                 <div class="sc_row">
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?php echo __( 'Postal Code', 'structured-content' ) ?>
+							<?= __( 'Postal Code', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-person__postalCode">
-							<?php echo $atts['postal_code'] ?>
+							<?= $atts['postal_code'] ?>
                         </div>
                     </div>
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?php echo __( 'Locality', 'structured-content' ) ?>
+							<?= __( 'Locality', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-person__addressLocality">
-							<?php echo $atts['address_locality'] ?>
+							<?= $atts['address_locality'] ?>
                         </div>
                     </div>
                 </div>
                 <div class="sc_row">
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?php echo __( 'Country ISO Code', 'structured-content' ) ?>
+							<?= __( 'Country ISO Code', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-person__addressCountry">
-							<?php echo $atts['address_country'] ?>
+							<?= $atts['address_country'] ?>
                         </div>
                     </div>
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?php echo __( 'Region ISO Code', 'structured-content' ) ?>
+							<?= __( 'Region ISO Code', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-person__addressRegion">
-							<?php echo $atts['address_region'] ?>
+							<?= $atts['address_region'] ?>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="sc_grey-box">
                 <div class="sc_box-label">
-					<?php echo __( 'Colleague', 'structured-content' ) ?>
+					<?= __( 'Colleague', 'structured-content' ) ?>
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?php echo __( 'URL', 'structured-content' ) ?>
+						<?= __( 'URL', 'structured-content' ) ?>
                     </div>
                     <div class="wp-block-structured-content-person__colleague_url">
                         <ul>
-							<?php if ( ! empty( $atts['links'] ) ) {
-								foreach ( $atts['links'] as $link => $url ) { ?>
-                                    <li><a href="<?php echo $url ?>"><?php echo $url ?></a></li>
+							<?php if ( isset( $atts['links'] ) && ! empty( $atts['links'] ) ) {
+								foreach ( $atts['links'] as $url ) { ?>
+                                    <li><a href="<?= $url ?>"><?= $url ?></a></li>
+								<?php }
+							} ?>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sc_row">
+			<?php if ( isset( $atts['works_for_name'] ) ) { ?>
+                <div class="sc_grey-box">
+                    <div class="sc_box-label">
+						<?= __( 'Work', 'structured-content' ) ?>
+                    </div>
+                    <div class="sc_input-group">
+                        <div class="sc_input-label">
+							<?= __( 'Organisation Name', 'structured-content' ) ?>
+                        </div>
+                        <div class="wp-block-structured-content-person__workName">
+							<?= $atts['works_for_name'] ?>
+                        </div>
+                    </div>
+					<?php if ( isset( $atts['works_for_alt'] ) ) { ?>
+                        <div class="sc_input-group">
+                            <div class="sc_input-label">
+								<?= __( 'Alternate Name', 'structured-content' ) ?>
+                            </div>
+                            <div class="wp-block-structured-content-person__workAlt">
+								<?= $atts['works_for_alt'] ?>
+                            </div>
+                        </div>
+					<?php } ?>
+					<?php if ( isset( $atts['works_for_url'] ) || $atts['works_for_logo'] ) { ?>
+                        <div class="sc_row">
+							<?php if ( isset( $atts['works_for_url'] ) ) { ?>
+                                <div class="sc_input-group">
+                                    <div class="sc_input-label">
+										<?= __( 'Url', 'structured-content' ) ?>
+                                    </div>
+                                    <div class="wp-block-structured-content-person__workURL">
+                                        <a href="<?= $atts['works_for_url'] ?>"><?= $atts['works_for_url'] ?></a>
+                                    </div>
+                                </div>
+							<?php } ?>
+							<?php if ( isset( $atts['works_for_logo'] ) ) { ?>
+                                <div class="sc_input-group">
+                                    <div class="sc_input-label">
+										<?= __( 'Logo', 'structured-content' ) ?>
+                                    </div>
+                                    <div class="wp-block-structured-content-person__workLogo">
+                                        <figure class="sc_person-image-wrapper">
+                                            <a href="<?= $atts['works_for_logo']; ?>" title="<?= $atts['works_for_name']; ?>">
+                                                <img src="<?= $atts['works_for_logo'] ?>" alt="<?= $atts['works_for_name'] ?>">
+                                            </a>
+                                        </figure>
+
+                                    </div>
+                                </div>
+							<?php } ?>
+                        </div>
+					<?php } ?>
+                </div>
+			<?php } ?>
+            <div class="sc_grey-box">
+                <div class="sc_box-label">
+					<?= __( 'Same as', 'structured-content' ) ?>
+                </div>
+                <div class="sc_input-group">
+                    <div class="sc_input-label">
+						<?= __( 'URL', 'structured-content' ) ?>
+                    </div>
+                    <div class="wp-block-structured-content-person__samAs_url">
+                        <ul>
+							<?php if ( isset( $atts['same_as'] ) && ! empty( $atts['same_as'] ) ) {
+								foreach ( $atts['same_as'] as $url ) { ?>
+                                    <li><a href="<?= $url ?>"><?= $url ?></a></li>
 								<?php }
 							} ?>
                         </ul>
@@ -168,27 +243,45 @@
         "@type": "Person",
         "address" : {
             "@type" : "PostalAddress",
-            "streetAddress" : "<?php echo $atts['street_address'] ?>",
-            "addressLocality" : "<?php echo $atts['address_locality'] ?>",
-            "addressRegion" : "<?php echo $atts['address_region'] ?>",
-            "postalCode" : "<?php echo $atts['postal_code'] ?>",
-            "addressCountry": "<?php echo $atts['address_country'] ?>"
+            "streetAddress" : "<?= $atts['street_address'] ?>",
+            "addressLocality" : "<?= $atts['address_locality'] ?>",
+            "addressRegion" : "<?= $atts['address_region'] ?>",
+            "postalCode" : "<?= $atts['postal_code'] ?>",
+            "addressCountry": "<?= $atts['address_country'] ?>"
         },
         "colleague": [
-            <?php
-	foreach ( $atts['links'] as $link => $url ) :
-		echo '"' . $url . '"';
-		echo $link !== count( $atts['links'] ) - 1 ? ", \n" : " \n";
-	endforeach;
-	?>
+            <?php if ( isset( $atts['links'] ) && ! empty( $atts['links'] ) ) {
+		foreach ( $atts['links'] as $link => $url ) :
+			echo '"' . $url . '"';
+			echo $link !== count( $atts['links'] ) - 1 ? ", \n" : " \n";
+		endforeach;
+	} ?>
         ],
-        "email": "mailto:<?php echo $atts['email']; ?>",
-        "image": "<?php echo wp_get_attachment_url( $atts['image_id'] ) ?>",
-        "jobTitle": "<?php echo $atts['job_title']; ?>",
-        "name": "<?php echo $atts['person_name']; ?>",
-        "telephone": "<?php echo $atts['telephone']; ?>",
-        "url": "<?php echo $atts['url']; ?>"
+        "email": "mailto:<?= $atts['email']; ?>",
+        "image": "<?= wp_get_attachment_url( $atts['image_id'] ) ?>",
+        "jobTitle": "<?= $atts['job_title']; ?>",
+        "name": "<?= $atts['person_name']; ?>",
+        "telephone": "<?= $atts['telephone']; ?>",
+        "url": "<?= $atts['url']; ?>"
+        <?php if ( isset( $atts['same_as'] ) && ! empty( $atts['same_as'] ) ) { ?>
+        ,"sameAs" : [
+            <?php foreach ( $atts['same_as'] as $link => $url ) :
+		echo '"' . $url . '"';
+		echo $link !== count( $atts['same_as'] ) - 1 ? ", \n" : " \n";
+	endforeach; ?>
+        ]
+        <?php } ?>
+        <?php if ( isset( $atts['works_for_name'] ) ) { ?>
+        ,"worksFor": {
+            "@type": "Organization",
+            "name": "<?= $atts['works_for_name'] ?>"
+            <?php if ( isset( $atts['works_for_alt'] ) ) { ?>,"alternateName": "<?= $atts['works_for_alt'] ?>"<?php } ?>
+		<?php if ( isset( $atts['works_for_url'] ) ) { ?>,"url": "<?= $atts['works_for_url'] ?>"<?php } ?>
+		<?php if ( isset( $atts['works_for_logo'] ) ) { ?>,"logo": "<?= $atts['works_for_logo'] ?>"<?php } ?>
+          }
+        <?php } ?>
     }
+
 
 
 

@@ -6,7 +6,7 @@ Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
 Tested up to: 5.4
 Requires PHP: 7.0
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,16 +60,16 @@ Alternatively use these shortcodes in your TinyMCE:
 > [sc_fs_job html="true" title="JobPosting Title" title_tag="h3" description="JobPosting Description" valid_through="2019-11-08" employment_type="FULL_TIME" company_name="Your Company" same_as="https://gorbo.de" logo_id="309" street_address="anystreet 4" address_locality="Any City" address_region="ST" postal_code="01234" address_country="US" currency_code="USD" quantitative_value="200" base_salary="HOUR" css_class="your-class" ]
 
 **Event**
-> [sc_fs_event html="true" title="Event title" title_tag="h2" event_location="Event location" start_date="2019-08-22T10:25" end_date="2019-08-22T11:25" street_address="Any Street" address_locality="Any City" address_region="CA" postal_code="Any Postal Code" address_country="US" image_id="" performer="PerformingGroup" performer_name="John Doe" offer_availability="InStock" offer_url="https://example.com" currency_code="EUR" price="40.00" offer_valid_from="2019-08-20T10:25" css_class="" ] Event description [/sc_fs_event]
+> [sc_fs_event html="true" title="Event title" title_tag="h2" event_location="Event location" status="EventScheduled" event_attendance_mode="OfflineEventAttendanceMode" start_date="2019-08-22T10:25" end_date="2019-08-22T11:25" street_address="Any Street" address_locality="Any City" address_region="CA" postal_code="Any Postal Code" address_country="US" image_id="" performer="PerformingGroup" performer_name="John Doe" offer_availability="InStock" offer_url="https://example.com" currency_code="EUR" price="40.00" offer_valid_from="2019-08-20T10:25" css_class="" ] Event description [/sc_fs_event]
 
 **Course**
 > [sc_fs_course html="true" title="Course title" title_tag="h3" provider_name="Provider Name" provider_same_as="https://example.com" css_class="your-class" ]Course-Description – you can format it as you want[/sc_fs_course]
 
 **Person**
-> [sc_fs_person html="true" person_name="John Doe" job_title="CEO of Something" image_id="" street_address="Aqny Street" address_locality="Any City" address_region="CS" postal_code="Any Potal Code" address_country="US" email="john-doe@example.com" url="https://example.com" telephone="(123) 45678" css_class="your-class" colleague="Jane Doe, Max Doe" ]
+> [sc_fs_person html="true" person_name="John Doe" job_title="CEO of Something" image_id="" street_address="Any Street" address_locality="Any City" address_region="CS" postal_code="06114" address_country="US" email="john-doe@example.com" url="https://example.com" telephone="(123) 45678" css_class="your-class" colleague="https://url.com/about-colleague.html" works_for_name="Company ABC" works_for_alt="Cool Company ABC" works_for_url="https://company-abc.xyz" works_for_logo="https://company-abc.xyz/logo.jpg" same_as="https://linkedin.com/profile/"]
 
 == Updates ==
-We will continuously offer new structured data elements and deliver them as updates. Please visit https://gitlab.com/webwirtschaft/structured-content to get the latest information.
+We will continuously offer new structured data elements and deliver them as updates. Please visit https://wpsc-plugin.com/changelog/ to get the latest information.
 
 [Follow us on twitter @wpsc_plugin](https://twitter.com/wpsc_plugin) to be informed about updates & get the latest news!
 
@@ -80,6 +80,10 @@ We will continuously offer new structured data elements and deliver them as upda
 4. Adding a FAQPage section in Gutenberg
 
 == Changelog ==
+= 1.4.3 =
+* [NEW] eventStatus, eventAttendanceMode for Event-Element (Tiny-MCE & Gutenberg)
+* [NEW] SameAs, WorksFor for Person-Element (Tiny-MCE & Gutenberg)
+
 = 1.4.2 =
 * [FIX] translation now works in lightboxmodal for tinyMCE
 * [FIX] output of incorrectly nested HTML within JSON-LD

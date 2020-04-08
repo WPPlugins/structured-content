@@ -102,7 +102,6 @@ class StructuredContent_Shortcodes {
 		return $content;
 	}
 
-
 	static public function multi_faq( $atts, $content = null ) {
 
 		$merged_atts = shortcode_atts(
@@ -148,7 +147,6 @@ class StructuredContent_Shortcodes {
 		return $output;
 
 	}
-
 
 	static public function faq( $atts, $content = null ) {
 		$merged_atts = shortcode_atts(
@@ -310,25 +308,29 @@ class StructuredContent_Shortcodes {
 		if ( $merged_atts['elements'] === '' ) {
 			$single_atts            = shortcode_atts(
 				[
-					'html'               => 'true',
-					'title'              => '',
-					'description'        => $content,
-					'start_date'         => '',
-					'end_date'           => '',
-					'event_location'     => '',
-					'street_address'     => '',
-					'address_locality'   => '',
-					'address_region'     => '',
-					'postal_code'        => '',
-					'address_country'    => '',
-					'currency_code'      => '',
-					'price'              => '',
-					'image_id'           => '',
-					'performer'          => '',
-					'performer_name'     => '',
-					'offer_availability' => '',
-					'offer_url'          => '',
-					'offer_valid_from'   => '',
+					'html'                  => 'true',
+					'title'                 => '',
+					'description'           => $content,
+					'event_location'        => '',
+					'status'                => 'EventScheduled',
+					'online_url'            => '',
+					'prev_start_date'       => '',
+					'event_attendance_mode' => '',
+					'start_date'            => '',
+					'end_date'              => '',
+					'street_address'        => '',
+					'address_locality'      => '',
+					'address_region'        => '',
+					'postal_code'           => '',
+					'address_country'       => '',
+					'currency_code'         => '',
+					'price'                 => '',
+					'image_id'              => '',
+					'performer'             => '',
+					'performer_name'        => '',
+					'offer_availability'    => '',
+					'offer_url'             => '',
+					'offer_valid_from'      => '',
 				], $atts
 			);
 			$single_atts['visible'] = $single_atts['html'] === 'true' ? true : false;
@@ -355,6 +357,10 @@ class StructuredContent_Shortcodes {
 		}
 
 		foreach ( $merged_atts['elements'] as $key => $element ) {
+
+			$merged_atts['elements'][ $key ]['status']                = isset($element['status']) && $element['status'] !== '' ? $element['status'] : __( 'EventScheduled' );
+			$merged_atts['elements'][ $key ]['event_attendance_mode'] = isset($element['event_attendance_mode']) && $element['event_attendance_mode'] != '' ? $element['event_attendance_mode'] : __( 'MixedEventAttendanceMode' );
+
 			if ( ! empty( $element['image_id'] ) ) {
 				$image_id       = intval( $element['image_id'] );
 				$image_url      = wp_get_attachment_url( $image_id );
@@ -377,6 +383,7 @@ class StructuredContent_Shortcodes {
 		$merged_atts['headline_close_tag'] = '</' . $merged_atts["title_tag"] . '>';
 
 		$atts = $merged_atts;
+
 
 		ob_start();
 		include STRUCTURED_CONTENT_PLUGIN_DIR . 'shortcodes/event.php';
@@ -404,6 +411,11 @@ class StructuredContent_Shortcodes {
 				'address_region'   => '',
 				'postal_code'      => '',
 				'address_country'  => '',
+				'same_as'          => '',
+				'works_for_name'   => '',
+				'works_for_alt'    => '',
+				'works_for_url'    => '',
+				'works_for_logo'   => '',
 			), $atts );
 
 		if ( ! empty( $merged_atts['image_id'] ) ) {
@@ -435,6 +447,24 @@ class StructuredContent_Shortcodes {
 			$merged_atts['links'] = explode( ",", $atts['colleague'] );
 		}
 
+		if ( isset( $atts['colleagues'] ) ) {
+			foreach ( $atts['colleagues'] as $colleague ) {
+				$merged_atts['links'][] = $colleague['url'];
+			}
+		}
+
+		if ( isset( $atts['same_as'] ) ) {
+			if ( is_array( $atts['same_as'] ) ) {
+				$same_as = [];
+				foreach ( $merged_atts['same_as'] as $same ) {
+					$same_as[] = $same['url'];
+				}
+				$merged_atts['same_as'] = $same_as;
+			} else {
+				$merged_atts['same_as'] = explode( ",", $atts['same_as'] );
+			}
+		}
+
 		$atts = $merged_atts;
 
 
@@ -445,7 +475,6 @@ class StructuredContent_Shortcodes {
 
 		return $output;
 	}
-
 
 	static public function course( $atts, $content = null ) {
 		$merged_atts = shortcode_atts(

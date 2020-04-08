@@ -36,7 +36,6 @@ export default function (editor) {
                         label      : editor.getLang('wpsc.course', 'Course Name'),
                         value      : '',
                         placeholder: editor.getLang('wpsc.coursePlaceholder', 'Enter Your Course Name here...'),
-                        multiline  : true,
                     },
                     {
                         type       : 'textbox',
@@ -82,17 +81,17 @@ export default function (editor) {
                         value: '',
                     },
                 ],
-                onsubmit  : e => {
+                onsubmit  : ({data}) => {
                     editor.insertContent(
                         `[sc_fs_course 
-                            html="${e.data.giveHTML}" 
-                            title="${e.data.title}" 
-                            title_tag="${e.data.titleTag}"
-                            provider_name="${e.data.providerName}"
-                            provider_same_as="${e.data.providerSameAs}"
-                            css_class="${e.data.cssClass}"
+                            html="${data.giveHTML}" 
+                            title="${data.title}" 
+                            title_tag="${data.titleTag}"
+                            provider_name="${data.providerName}"
+                            provider_same_as="${data.providerSameAs}"
+                            css_class="${data.cssClass}"
                 ]
-                ${e.data.description}
+                ${data.description}
                 [/sc_fs_course]`
                     );
                 }

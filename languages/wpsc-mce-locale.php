@@ -9,7 +9,7 @@
 $strings =
 	'tinyMCE.addI18n( 
 		"' . $mce_locale . '.wpsc", 
-			{
+		{
 			// Block based Strings
 			faqButtonText : "' . esc_js( __( 'Single FAQ', 'structured-content' ) ) . '",
 			faqTooltip : "' . esc_js( __( 'Adds a FAQ block to the page.', 'structured-content' ) ) . '",
@@ -67,7 +67,7 @@ $strings =
 			availability : "' . esc_js( __( 'Offer', 'structured-content' ) ) . '",
 			offer : "' . esc_js( __( 'Offer', 'structured-content' ) ) . '",
 
-			startDate : "' . esc_js( __( 'Availability', 'structured-content' ) ) . '",
+			availability : "' . esc_js( __( 'Availability', 'structured-content' ) ) . '",
 			inStock : "' . esc_js( __( 'In Stock', 'structured-content' ) ) . '",
 			soldOut : "' . esc_js( __( 'Sold Out', 'structured-content' ) ) . '",
 			preOrder : "' . esc_js( __( 'Pre Order', 'structured-content' ) ) . '",
@@ -96,10 +96,20 @@ $strings =
 			company : "' . esc_js( __( 'Company', 'structured-content' ) ) . '",
 			name : "' . esc_js( __( 'Name', 'structured-content' ) ) . '",
 			companyNamePlaceholder : "' . esc_js( __( 'Company Name', 'structured-content' ) ) . '",
+			sameAsHeadline : "' . esc_js( __( 'Same as', 'structured-content' ) ) . '",
+			
+			sameAsLabel : "' . esc_js( __( 'Website / Social Media', 'structured-content' ) ) . '",
+			
 			sameAs : "' . esc_js( __( 'Same as (Website / Social Media)', 'structured-content' ) ) . '",
+			
 			sameAsPlaceholder : "' . esc_js( __( 'https://your-website.com', 'structured-content' ) ) . '",
 			
 			jobLocation : "' . esc_js( __( 'Job Location', 'structured-content' ) ) . '",
+			
+			
+	
+			contactPhone : "' . esc_js( __( 'Telephone', 'structured-content' ) ) . '",
+			contactPhonePlaceholder : "' . esc_js( __( '(425) 123-4567', 'structured-content' ) ) . '",
 			
 			street : "' . esc_js( __( 'Street', 'structured-content' ) ) . '",
 			streetPlaceholder : "' . esc_js( __( 'Any Street 3A', 'structured-content' ) ) . '",
@@ -143,7 +153,10 @@ $strings =
 			personal : "' . esc_js( __( 'Personal', 'structured-content' ) ) . '",
 			contact : "' . esc_js( __( 'Contact', 'structured-content' ) ) . '",
 			address : "' . esc_js( __( 'Address', 'structured-content' ) ) . '",
-			colleague : "' . esc_js( __( 'Colleague', 'structured-content' ) ) . '",
+			
+			colleagues : "' . esc_js( __( 'Colleagues', 'structured-content' ) ) . '",
+			colleagueLabel : "' . esc_js( __( 'Colleague', 'structured-content' ) ) . '",
+			colleaguePlaceholder : "' . esc_js( __( 'Comma seperated URLs', 'structured-content' ) ) . '",
 			
 			course : "' . esc_js( __( 'Course Name', 'structured-content' ) ) . '",
 			coursePlaceholder : "' . esc_js( __( 'Enter your Course Name here...', 'structured-content' ) ) . '",
@@ -158,6 +171,31 @@ $strings =
 			addOne : "' . esc_js( __( 'Add One', 'structured-content' ) ) . '",
 			removeLastOne : "' . esc_js( __( 'Remove Last One', 'structured-content' ) ) . '",
 			
-			} 
-  		);
-  	';
+			works_for_name : "' . esc_js( __( 'Organisation Name', 'structured-content' ) ) . '",
+			works_for_namePlaceholder : "' . esc_js( __( 'Your Works Name', 'structured-content' ) ) . '",
+			works_for_alt : "' . esc_js( __( 'Alternate Name', 'structured-content' ) ) . '",
+			works_for_altPlaceholder : "' . esc_js( __( 'Your Works Alternate Name', 'structured-content' ) ) . '",
+			works_for_url : "' . esc_js( __( 'Url', 'structured-content' ) ) . '",
+			works_for_urlPlaceholder : "' . esc_js( __( 'Organisation Website', 'structured-content' ) ) . '",
+			works_for_logo : "' . esc_js( __( 'Logo', 'structured-content' ) ) . '",
+			works_for_logoPlaceholder : "' . esc_js( __( 'Organisation Logo', 'structured-content' ) ) . '",
+			
+			eventStatus : "' . esc_js( __( 'Event Status', 'structured-content' ) ) . '",
+			startDate : "' . esc_js( __( 'Start Date', 'structured-content' ) ) . '",
+			endDate : "' . esc_js( __( 'End Date', 'structured-content' ) ) . '",
+			eventScheduled : "' . esc_js( __( 'Scheduled', 'structured-content' ) ) . '",
+			eventCancelled : "' . esc_js( __( 'Cancelled', 'structured-content' ) ) . '",
+			eventMovedOnline : "' . esc_js( __( 'Moved Online', 'structured-content' ) ) . '",
+			eventPostponed : "' . esc_js( __( 'Postponed', 'structured-content' ) ) . '",
+			eventRescheduled : "' . esc_js( __( 'Rescheduled', 'structured-content' ) ) . '",	
+			prev_start_date : "' . esc_js( __( 'Previous Start Date', 'structured-content' ) ) . '",	
+			prev_start_datePlaceholder : "' . esc_js( __( 'optional', 'structured-content' ) ) . '",	
+			event_attendance_mode : "' . esc_js( __( 'Attendance Mode', 'structured-content' ) ) . '",	
+			offlineEventAttendanceMode: "' . esc_js(__('Offline','structured-content')). '",
+			onlineEventAttendanceMode: "' . esc_js(__('Online','structured-content')). '",
+			mixedEventAttendanceMode: "' . esc_js(__('Mixed','structured-content')). '",
+			online_url: "' . esc_js(__('URL','structured-content')). '",
+			online_urlPlaceholder: "' . esc_js(__('Online URL of Event','structured-content')). '",
+		} 
+    );
+';

@@ -15,22 +15,22 @@
 
 foreach ( $atts['elements'] as $element ) {
 	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) : ?>
-        <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_faq sc_card' : $atts['css_class']; ?>">
+        <section class="<?= ( empty( $atts['css_class'] ) ) ? 'sc_fs_faq sc_card' : $atts['css_class']; ?>">
             <div>
-				<?php echo '<' . $atts["question_tag"] . '>' . $element['question'] . '</' . $atts["question_tag"] . '>'; ?>
+				<?= '<' . $atts["question_tag"] . '>' . $element['question'] . '</' . $atts["question_tag"] . '>'; ?>
                 <div>
 					<?php if ( ! empty( $element['imageID'] ) ) : ?>
                         <figure>
-                            <a href="<?php echo $element['img_url']; ?>" title="<?php echo $element['img_alt']; ?>">
-                                <img src="<?php echo $element['thumbnail_url']; ?>" alt="<?php echo $element['img_alt']; ?>"/>
+                            <a href="<?= $element['img_url']; ?>" title="<?= $element['img_alt']; ?>">
+                                <img src="<?= $element['thumbnail_url']; ?>" alt="<?= $element['img_alt']; ?>"/>
                             </a>
-                            <meta content="<?php echo $element['img_url'] ?>">
-                            <meta content="<?php echo $element['img_size'][0]; ?>">
-                            <meta content="<?php echo $element['img_size'][1]; ?>">
+                            <meta content="<?= $element['img_url'] ?>">
+                            <meta content="<?= $element['img_size'][0]; ?>">
+                            <meta content="<?= $element['img_size'][1]; ?>">
                         </figure>
 					<?php endif; ?>
                     <p>
-						<?php echo htmlspecialchars_decode( do_shortcode( $element['answer'] ) ); ?>
+						<?= htmlspecialchars_decode( do_shortcode( $element['answer'] ) ); ?>
                     </p>
                 </div>
             </div>
@@ -47,15 +47,15 @@ foreach ( $atts['elements'] as $element ) {
         <?php foreach ( $atts['elements'] as $element ) { ?>
             {
                 "@type": "Question",
-                "name": "<?php echo esc_attr( $element['question'] ); ?>",
+                "name": "<?= esc_attr( $element['question'] ); ?>",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "<?php echo str_replace( '"', '\"', $element['answer'] ); ?>"
+                    "text": "<?= str_replace( '"', '\"', $element['answer'] ); ?>"
                     <?php if ( ! empty( $element['imageID'] ) ) : ?>
                     ,
                     "image" : {
                         "@type" : "ImageObject",
-                        "contentUrl" : "<?php echo $element['img_url']; ?>"
+                        "contentUrl" : "<?= $element['img_url']; ?>"
                     }
                     <?php endif; ?>
                 }

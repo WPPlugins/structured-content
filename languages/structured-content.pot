@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Structured Content plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Structured Content 1.4.2\n"
+"Project-Id-Version: Structured Content 1.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/structured-content\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-02-28T10:21:43+00:00\n"
+"POT-Creation-Date: 2020-04-08T17:05:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: structured-content\n"
@@ -92,7 +92,9 @@ msgstr ""
 
 #: languages/wpsc-mce-locale.php:30
 #: languages/wpsc-mce-locale.php:62
+#: shortcodes/event.php:201
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:26
 msgid "Person"
 msgstr ""
 
@@ -150,6 +152,7 @@ msgstr ""
 #: languages/wpsc-mce-locale.php:48
 #: languages/wpsc-mce-locale.php:82
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:411
 msgid "Please enter your job title here ..."
 msgstr ""
 
@@ -186,23 +189,26 @@ msgid "Event Location name"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:57
+#: shortcodes/event.php:107
 #: dist/blocks.build.js:1
 msgid "Event Location"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:58
 #: languages/wpsc-mce-locale.php:64
+#: shortcodes/event.php:189
 #: dist/blocks.build.js:1
 msgid "Performer"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:60
-#: shortcodes/event.php:129
+#: shortcodes/event.php:193
 #: dist/blocks.build.js:1
 msgid "Type"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:61
+#: shortcodes/event.php:198
 #: dist/blocks.build.js:1
 msgid "Performing Group"
 msgstr ""
@@ -214,46 +220,49 @@ msgstr ""
 
 #: languages/wpsc-mce-locale.php:67
 #: languages/wpsc-mce-locale.php:68
-#: shortcodes/event.php:148
+#: shortcodes/event.php:219
 #: dist/blocks.build.js:1
 msgid "Offer"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:70
-#: shortcodes/event.php:153
+#: shortcodes/event.php:224
 #: dist/blocks.build.js:1
 msgid "Availability"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:71
+#: shortcodes/event.php:229
 #: dist/blocks.build.js:1
 msgid "In Stock"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:72
+#: shortcodes/event.php:232
 #: dist/blocks.build.js:1
 msgid "Sold Out"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:73
+#: shortcodes/event.php:235
 #: dist/blocks.build.js:1
 msgid "Pre Order"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:75
-#: shortcodes/event.php:161
+#: shortcodes/event.php:242
 #: dist/blocks.build.js:1
 msgid "Ticket Website"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:76
-#: languages/wpsc-mce-locale.php:100
+#: languages/wpsc-mce-locale.php:105
 #: dist/blocks.build.js:1
 msgid "https://your-website.com"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:78
-#: shortcodes/event.php:180
+#: shortcodes/event.php:261
 #: dist/blocks.build.js:1
 msgid "Price"
 msgstr ""
@@ -265,40 +274,52 @@ msgstr ""
 #: languages/wpsc-mce-locale.php:81
 #: shortcodes/person.php:35
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:406
 msgid "Job Title"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:84
 #: shortcodes/person.php:69
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:466
 msgid "E-Mail"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:85
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:469
 msgid "jane-doe@xyz.edu"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:86
+#: languages/wpsc-mce-locale.php:192
+#: shortcodes/event.php:130
 #: shortcodes/person.php:77
 #: shortcodes/person.php:149
+#: shortcodes/person.php:224
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:478
+#: src/blocks/person/index.jsx:595
+#: src/blocks/person/index.jsx:685
 msgid "URL"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:87
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:481
 msgid "http://www.janedoe.com"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:89
 #: shortcodes/person.php:46
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:425
 msgid "Image"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:90
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:438
 msgid "Add Image"
 msgstr ""
 
@@ -308,11 +329,13 @@ msgstr ""
 
 #: languages/wpsc-mce-locale.php:93
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:337
 msgid "CSS class"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:94
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:340
 msgid "additional css classes ..."
 msgstr ""
 
@@ -324,10 +347,11 @@ msgstr ""
 
 #: languages/wpsc-mce-locale.php:97
 #: shortcodes/event.php:46
-#: shortcodes/event.php:137
+#: shortcodes/event.php:208
 #: shortcodes/job.php:35
 #: shortcodes/person.php:27
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:389
 msgid "Name"
 msgstr ""
 
@@ -336,302 +360,459 @@ msgid "Company Name"
 msgstr ""
 
 #: languages/wpsc-mce-locale.php:99
+#: shortcodes/person.php:220
+msgid "Same as"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:101
+msgid "Website / Social Media"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:103
 #: shortcodes/course.php:40
 #: shortcodes/job.php:43
 #: dist/blocks.build.js:1
 msgid "Same as (Website / Social Media)"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:102
+#: languages/wpsc-mce-locale.php:107
 #: shortcodes/job.php:73
 #: dist/blocks.build.js:1
 msgid "Job Location"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:104
-#: shortcodes/event.php:77
+#: languages/wpsc-mce-locale.php:109
+#: shortcodes/event.php:140
 #: shortcodes/job.php:77
 #: shortcodes/person.php:100
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:516
 msgid "Street"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:105
+#: languages/wpsc-mce-locale.php:110
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:519
 msgid "Any Street 3A"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:107
-#: shortcodes/event.php:86
+#: languages/wpsc-mce-locale.php:112
+#: shortcodes/event.php:149
 #: shortcodes/job.php:86
 #: shortcodes/person.php:109
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:531
 msgid "Postal Code"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:108
+#: languages/wpsc-mce-locale.php:113
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:534
 msgid "Any Postal Code"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:110
-#: shortcodes/event.php:94
+#: languages/wpsc-mce-locale.php:115
+#: shortcodes/event.php:157
 #: shortcodes/job.php:94
 #: shortcodes/person.php:117
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:545
 msgid "Locality"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:111
+#: languages/wpsc-mce-locale.php:116
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:548
 msgid "Any City"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:113
-#: shortcodes/event.php:104
+#: languages/wpsc-mce-locale.php:118
+#: shortcodes/event.php:167
 #: shortcodes/job.php:104
 #: shortcodes/person.php:127
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:561
 msgid "Country ISO Code"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:114
+#: languages/wpsc-mce-locale.php:119
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:564
 msgid "US"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:116
-#: shortcodes/event.php:112
+#: languages/wpsc-mce-locale.php:121
+#: shortcodes/event.php:175
 #: shortcodes/job.php:112
 #: shortcodes/person.php:135
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:575
 msgid "Region ISO Code"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:117
+#: languages/wpsc-mce-locale.php:122
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:578
 msgid "CA"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:119
-#: shortcodes/event.php:172
+#: languages/wpsc-mce-locale.php:124
+#: shortcodes/event.php:253
 #: shortcodes/job.php:155
 #: dist/blocks.build.js:1
 msgid "Currency ISO Code"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:120
+#: languages/wpsc-mce-locale.php:125
 #: dist/blocks.build.js:1
 msgid "USD"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:122
+#: languages/wpsc-mce-locale.php:127
 #: shortcodes/job.php:163
 #: dist/blocks.build.js:1
 msgid "Value"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:123
+#: languages/wpsc-mce-locale.php:128
 #: shortcodes/job.php:173
 #: dist/blocks.build.js:1
 msgid "Job Meta"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:125
+#: languages/wpsc-mce-locale.php:130
 #: shortcodes/job.php:124
 #: dist/blocks.build.js:1
 msgid "Salary"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:126
+#: languages/wpsc-mce-locale.php:131
 #: shortcodes/job.php:128
 #: dist/blocks.build.js:1
 msgid "Unit"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:127
+#: languages/wpsc-mce-locale.php:132
 #: shortcodes/job.php:134
 #: dist/blocks.build.js:1
 msgid "Hourly"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:128
+#: languages/wpsc-mce-locale.php:133
 #: shortcodes/job.php:137
 #: dist/blocks.build.js:1
 msgid "Daily"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:129
+#: languages/wpsc-mce-locale.php:134
 #: shortcodes/job.php:140
 #: dist/blocks.build.js:1
 msgid "Weekly"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:130
+#: languages/wpsc-mce-locale.php:135
 #: shortcodes/job.php:143
 #: dist/blocks.build.js:1
 msgid "Monthly"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:131
+#: languages/wpsc-mce-locale.php:136
 #: shortcodes/job.php:146
 #: dist/blocks.build.js:1
 msgid "Yearly"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:133
+#: languages/wpsc-mce-locale.php:138
 #: shortcodes/job.php:177
 #: dist/blocks.build.js:1
 msgid "Employment Type"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:134
+#: languages/wpsc-mce-locale.php:139
 #: shortcodes/job.php:183
 #: dist/blocks.build.js:1
 msgid "Full Time"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:135
+#: languages/wpsc-mce-locale.php:140
 #: shortcodes/job.php:186
 #: dist/blocks.build.js:1
 msgid "Part Time"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:136
+#: languages/wpsc-mce-locale.php:141
 #: shortcodes/job.php:189
 #: dist/blocks.build.js:1
 msgid "Contractor"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:137
+#: languages/wpsc-mce-locale.php:142
 #: shortcodes/job.php:192
 #: dist/blocks.build.js:1
 msgid "Temporary"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:138
+#: languages/wpsc-mce-locale.php:143
 #: shortcodes/job.php:195
 #: dist/blocks.build.js:1
 msgid "Intern"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:139
+#: languages/wpsc-mce-locale.php:144
 #: shortcodes/job.php:198
 #: dist/blocks.build.js:1
 msgid "Volunteer"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:140
+#: languages/wpsc-mce-locale.php:145
 #: shortcodes/job.php:201
 #: dist/blocks.build.js:1
 msgid "Per Diem"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:141
+#: languages/wpsc-mce-locale.php:146
 #: shortcodes/job.php:204
 #: dist/blocks.build.js:1
 msgid "Other"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:143
+#: languages/wpsc-mce-locale.php:148
 #: shortcodes/person.php:21
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:377
 msgid "Personal"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:144
+#: languages/wpsc-mce-locale.php:149
 #: shortcodes/person.php:65
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:462
 msgid "Contact"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:145
+#: languages/wpsc-mce-locale.php:150
 #: shortcodes/person.php:96
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:512
 msgid "Address"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:146
+#: languages/wpsc-mce-locale.php:152
+msgid "Colleagues"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:153
 #: shortcodes/person.php:145
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:591
 msgid "Colleague"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:148
+#: languages/wpsc-mce-locale.php:154
+msgid "Comma seperated URLs"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:156
 msgid "Course Name"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:149
+#: languages/wpsc-mce-locale.php:157
 msgid "Enter your Course Name here..."
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:150
+#: languages/wpsc-mce-locale.php:158
 msgid "Enter your Course Description here..."
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:151
+#: languages/wpsc-mce-locale.php:159
 #: shortcodes/course.php:27
 #: dist/blocks.build.js:1
 msgid "Provider Information"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:152
+#: languages/wpsc-mce-locale.php:160
 #: shortcodes/course.php:32
 #: dist/blocks.build.js:1
 msgid "Provider Name"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:154
+#: languages/wpsc-mce-locale.php:162
 #: shortcodes/job.php:212
 #: dist/blocks.build.js:1
 msgid "Valid Through"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:155
-#: shortcodes/event.php:189
+#: languages/wpsc-mce-locale.php:163
+#: shortcodes/event.php:270
 #: dist/blocks.build.js:1
 msgid "Valid From"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:156
+#: languages/wpsc-mce-locale.php:164
 msgid "Additional"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:158
+#: languages/wpsc-mce-locale.php:166
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:600
+#: src/blocks/person/index.jsx:690
 msgid "Add One"
 msgstr ""
 
-#: languages/wpsc-mce-locale.php:159
+#: languages/wpsc-mce-locale.php:167
 msgid "Remove Last One"
 msgstr ""
 
+#: languages/wpsc-mce-locale.php:169
+#: shortcodes/person.php:171
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:613
+msgid "Organisation Name"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:170
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:616
+msgid "Your Works Name"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:171
+#: shortcodes/person.php:180
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:627
+msgid "Alternate Name"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:172
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:630
+msgid "Your Works Alternate Name"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:173
+#: shortcodes/person.php:192
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:645
+msgid "Url"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:174
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:648
+msgid "Organisation Website"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:175
+#: shortcodes/job.php:54
+#: shortcodes/person.php:202
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:662
+msgid "Logo"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:176
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:665
+msgid "Organisation Logo"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:178
 #: shortcodes/event.php:54
+#: dist/blocks.build.js:1
+msgid "Event Status"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:179
+#: shortcodes/event.php:88
 #: dist/blocks.build.js:1
 msgid "Start Date"
 msgstr ""
 
-#: shortcodes/event.php:62
+#: languages/wpsc-mce-locale.php:180
+#: shortcodes/event.php:96
 #: dist/blocks.build.js:1
 msgid "End Date"
 msgstr ""
 
-#: shortcodes/event.php:73
-msgid "EVENT Location"
-msgstr ""
-
-#: shortcodes/event.php:125
-msgid "PERFORMER"
-msgstr ""
-
-#: shortcodes/job.php:54
+#: languages/wpsc-mce-locale.php:181
+#: shortcodes/event.php:59
 #: dist/blocks.build.js:1
-msgid "Logo"
+msgid "Scheduled"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:182
+#: shortcodes/event.php:62
+#: dist/blocks.build.js:1
+msgid "Cancelled"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:183
+#: shortcodes/event.php:65
+#: dist/blocks.build.js:1
+msgid "Moved Online"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:184
+#: shortcodes/event.php:68
+#: dist/blocks.build.js:1
+msgid "Postponed"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:185
+#: shortcodes/event.php:71
+#: dist/blocks.build.js:1
+msgid "Rescheduled"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:186
+#: shortcodes/event.php:79
+#: dist/blocks.build.js:1
+msgid "Previous Start Date"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:187
+msgid "optional"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:188
+#: shortcodes/event.php:111
+#: dist/blocks.build.js:1
+msgid "Attendance Mode"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:189
+#: shortcodes/event.php:116
+#: dist/blocks.build.js:1
+msgid "Offline"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:190
+#: shortcodes/event.php:119
+#: dist/blocks.build.js:1
+msgid "Online"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:191
+#: shortcodes/event.php:122
+#: dist/blocks.build.js:1
+msgid "Mixed"
+msgstr ""
+
+#: languages/wpsc-mce-locale.php:193
+#: dist/blocks.build.js:1
+msgid "Online URL of Event"
 msgstr ""
 
 #: shortcodes/person.php:85
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:495
 msgid "Telephone"
+msgstr ""
+
+#: shortcodes/person.php:167
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:609
+msgid "Work"
 msgstr ""
 
 #: dist/blocks.build.js:1
@@ -647,6 +828,7 @@ msgid "faq answer"
 msgstr ""
 
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:32
 msgid "structured-content"
 msgstr ""
 
@@ -671,6 +853,7 @@ msgid "Enter Your job title here..."
 msgstr ""
 
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:451
 msgid "Remove Image"
 msgstr ""
 
@@ -687,23 +870,38 @@ msgid "Event Location Name"
 msgstr ""
 
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:30
 msgid "person search"
 msgstr ""
 
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:31
 msgid "person offer"
 msgstr ""
 
 #: dist/blocks.build.js:1
-msgid "http://www.xyz.edu/students/alicejones.html"
+#: src/blocks/person/index.jsx:251
+msgid "https://xyz.edu/students/alicejones.html"
 msgstr ""
 
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:295
+msgid "https://xyz.com/me.html"
+msgstr ""
+
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:394
 msgid "Please enter your Name here ..."
 msgstr ""
 
 #: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:498
 msgid "(425) 123-4567"
+msgstr ""
+
+#: dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:681
+msgid "Same As"
 msgstr ""
 
 #: dist/blocks.build.js:1

@@ -72,6 +72,6 @@ form#sc-start-point #addOne {
 }
 
 form#sc-start-point .sc-hr {
-    border: 0.5px solid #ddd;
+    border: .5px solid #ddd;
     margin: 10px 0;
 }
