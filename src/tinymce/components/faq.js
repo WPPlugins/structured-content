@@ -66,6 +66,7 @@ export default function(editor) {
             name     : 'sc_img_description',
             label    : editor.getLang('wpsc.imageDescription', 'Image Description'),
             value    : '',
+            multiline: true,
           },
           {
             type       : 'textbox',

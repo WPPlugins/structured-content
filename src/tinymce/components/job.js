@@ -40,6 +40,7 @@ export default function(editor) {
             label      : editor.getLang('wpsc.job', 'Job title'),
             value      : '',
             placeholder: editor.getLang('wpsc.jobPlaceholder', 'Please enter your job title here ...'),
+            multiline  : true,
           },
           {
             type       : 'textbox',
@@ -62,6 +63,7 @@ export default function(editor) {
             label      : editor.getLang('wpsc.name', 'Name'),
             value      : '',
             placeholder: editor.getLang('wpsc.companyNamePlaceholder', 'Company Name'),
+            multiline  : true,
           },
           {
             type       : 'textbox',
@@ -117,7 +119,7 @@ export default function(editor) {
             name       : 'addressCountry',
             label      : editor.getLang('wpsc.countryCode', 'Country ISO Code'),
             value      : '',
-            placeholder: editor.getLang('wpsc.countryCodePlaceholder', 'US'),
+            placeholder: editor.getLang('wpsc.countryCode', 'US'),
           },
           {
             type       : 'textbox',

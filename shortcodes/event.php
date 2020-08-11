@@ -279,7 +279,8 @@ foreach ( $atts['elements'] as $element ) {
         </section>
 	<?php endif;
 }
-foreach ( $atts['elements'] as $element ) { ?>
+
+foreach ( $atts['elements'] as $element ) {	?>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -287,10 +288,10 @@ foreach ( $atts['elements'] as $element ) { ?>
         "eventStatus": "https://schema.org/<?= $element['status'] ?>",
         "eventAttendanceMode": "https://schema.org/<?= $element['event_attendance_mode'] ?>",
         "name": "<?= $element['title'] ?>",
-        "startDate": "<?= $element['start_date'] ?>",
-        "endDate": "<?= $element['end_date'] ?>",
+        "startDate": "<?= date_i18n( 'c', strtotime( $element['start_date'] ) ) ?>",
+        "endDate": "<?= date_i18n( 'c', strtotime( $element['end_date'] ) ) ?>",
         <?php if ( $element['event_attendance_mode'] === 'EventRescheduled' ) { ?>
-        "previousStartDate": "<?= $element['prev_start_date'] ?>",
+        "previousStartDate": "<?= date_i18n( 'c', strtotime( $element['prev_start_date'] ) ) ?>",
         <?php } ?>
         "location":
             <?= $element['event_attendance_mode'] === 'MixedEventAttendanceMode' ? '[' : '' ?>
@@ -320,14 +321,14 @@ foreach ( $atts['elements'] as $element ) { ?>
       <?php if ( ! empty( $element['image_id'] ) ): ?>
             "image" : ["<?= wp_get_attachment_url( $element['image_id'] ) ?>"],
     <?php endif; ?>
-    <?php if ( $element['currency_code'] && $element['price'] && $element['offer_valid_from'] && $element['offer_availability'] && $element['offer_url'] ) : ?>
+    <?php if ( $element['currency_code'] && $element['offer_valid_from'] && $element['offer_availability'] && $element['offer_url'] ) : ?>
         "offers": {
             "@type": "Offer",
             "url": "<?= $element['offer_url'] ?>",
             "price": "<?= number_format( $element['price'], 2, '.', '' ) ?>",
             "priceCurrency": "<?= $element['currency_code'] ?>",
             "availability": "https://schema.org/<?= $element['offer_availability'] ?>",
-            "validFrom": "<?= $element['offer_valid_from'] ?>"
+            "validFrom": "<?= date_i18n( 'c', strtotime( $element['offer_valid_from'] ) ) ?>"
         },
     <?php endif; ?>
     <?php if ( $element['performer_name'] && $element['performer'] ) : ?>
@@ -338,6 +339,5 @@ foreach ( $atts['elements'] as $element ) { ?>
     <?php endif; ?>
         "description": "<?= str_replace( '"', '\"', $element['description'] ); ?>"
     }
-
     </script>
 <?php } ?>

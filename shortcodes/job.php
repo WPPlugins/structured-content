@@ -225,8 +225,8 @@
 		"@type" : "JobPosting",
 		"title" : "<?= $atts['title'] ?>",
 		"description" : "<?= str_replace( '"', '\"', $content ); ?>",
-		"datePosted" : "<?= get_the_date( 'Y-m-d', get_the_ID() ); ?>",
-		"validThrough" : "<?= $atts['valid_through'] ?>",
+		"datePosted" : "<?= get_the_date( 'c', get_the_ID() ); ?>",
+		"validThrough" : "<?= date_i18n( 'c', strtotime( $atts['valid_through'] ) ) ?>",
 		"employmentType" : "<?= $atts['employment_type'] ?>",
 		"hiringOrganization" : {
 			"@type" : "Organization",
