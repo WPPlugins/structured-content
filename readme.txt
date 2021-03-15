@@ -4,9 +4,9 @@ Contributors: gorbo,antonioleutsch
 Tags: json-ld, FAQPage, JobPosting, Event, course, wpsc, structured content, micro data, structured data
 Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
-Tested up to: 5.5
+Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,16 @@ We will continuously offer new structured data elements and deliver them as upda
 4. Adding a FAQPage section in Gutenberg
 
 == Changelog ==
+= 1.4.5 =
+* [FEATURE] “InnerBlocks” instead of “RichText” in Gutenberg. Goal: already formatted text can be copied into the text
+  field and formatting is applied.
+* [FEATURE] offer list item for FAQ-Gutenberg block
+* [FEATURE] alternate name for person
+* [FIX] missing or wrong translations
+* [FIX] correct datetimes for some snippets
+* [FIX] removed mailto from mail links in person snippet
+* [FIX] border-box resizing in frontend
+
 = 1.4.4 =
 * [FIX] Timezone added for Event Dates
 * [FIX] Timezone added for Job Dates

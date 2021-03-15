@@ -1,28 +1,44 @@
 /**
  /* Internal dependencies
  */
-import {icons, iconColor} from '../../utils/icons.jsx';
-import {escapeQuotes, findNextFreeID, removeElement} from '../../utils/helper.jsx';
+import {iconColor, icons} from '../../util/icons.jsx';
+import {
+  escapeQuotes,
+  findNextFreeID,
+  removeElement,
+} from '../../util/helper.jsx';
 import SC_Button from '../../components/scButtons/index.jsx';
 import InfoLabel from '../../components/infoLabel/index.jsx';
 import VisibleLabel from '../../components/visibleLabel/index.jsx';
-import _ from 'lodash';
 
 /**
  /* WordPress dependencies
  */
 
-const {__} = wp.i18n; // Import __() from wp.i18n
+const {__, _x} = wp.i18n; // Import __() from wp.i18n
 const {Fragment} = wp.element;
-const {RichText, PlainText, AlignmentToolbar, MediaUpload, InspectorControls, BlockControls} = wp.blockEditor;
-const {PanelRow, PanelBody, SelectControl, TextControl, TimePicker} = wp.components;
+const {
+  RichText,
+  PlainText,
+  AlignmentToolbar,
+  MediaUpload,
+  InspectorControls,
+  BlockControls,
+} = wp.blockEditor;
+const {
+  PanelRow,
+  PanelBody,
+  SelectControl,
+  TextControl,
+  TimePicker,
+} = wp.components;
 const {registerBlockType} = wp.blocks;
 const {__experimentalGetSettings} = wp.date;
 
 /* Block constants
 */
 const name = 'event';
-const title = __('Event', 'structured-content');
+const title = _x('Event', 'Title of the event block', 'structured-content');
 const icon = {src: icons[name], foreground: iconColor};
 
 const keywords = [
@@ -31,16 +47,16 @@ const keywords = [
 ];
 
 const blockAttributes = {
-  elements : {
-    type   : 'array',
+  elements: {
+    type: 'array',
     default: [],
   },
   title_tag: {
-    type   : 'string',
+    type: 'string',
     default: 'h2',
   },
   css_class: {
-    type   : 'string',
+    type: 'string',
     default: '',
   },
   textAlign: {
@@ -62,15 +78,15 @@ const blockAttributes = {
  /*                             registered otherwise `undefined`.
  */
 registerBlockType(`structured-content/${name}`, {
-  title   : title,
-  icon    : icon,
+  title: title,
+  icon: icon,
   category: 'structured-content',
   keywords: keywords,
 
   attributes: blockAttributes,
 
   supports: {
-    align          : ['wide', 'full'],
+    align: ['wide', 'full'],
     stackedOnMobile: true,
   },
 
@@ -90,13 +106,13 @@ registerBlockType(`structured-content/${name}`, {
          }) => {
 
     const {
-            elements,
-            align,
-            textAlign,
-            title_tag,
-            css_class,
-            visible,
-          } = attributes;
+      elements,
+      align,
+      textAlign,
+      title_tag,
+      css_class,
+      visible,
+    } = attributes;
 
     const settings = __experimentalGetSettings();
 
@@ -104,16 +120,16 @@ registerBlockType(`structured-content/${name}`, {
     // We also make sure this a is not escaped by a "/".
     const is12HourTime = /a(?!\\)/i.test(
         settings.formats.time.toLowerCase() // Test only the lower case a
-                 .replace(/\\\\/g, '') // Replace "//" with empty strings
-                 .split('').reverse().join(''), // Reverse the string and test for "a" not followed by a slash
+            .replace(/\\\\/g, '') // Replace "//" with empty strings
+            .split('').reverse().join(''), // Reverse the string and test for "a" not followed by a slash
     );
 
     function onImageSelect(imageObject, index) {
       setAttributes(
           elements[index] = {
             ...elements[index],
-            image_id     : imageObject.id,
-            image_alt    : imageObject.alt,
+            image_id: imageObject.id,
+            image_alt: imageObject.alt,
             thumbnail_url: imageObject.sizes.thumbnail.url,
           },
       );
@@ -123,8 +139,8 @@ registerBlockType(`structured-content/${name}`, {
       setAttributes(
           elements[index] = {
             ...elements[index],
-            image_id     : '',
-            image_alt    : '',
+            image_id: '',
+            image_alt: '',
             thumbnail_url: '',
           },
       );
@@ -136,63 +152,123 @@ registerBlockType(`structured-content/${name}`, {
         elements: [
           ...elements,
           {
-            id                   : id,
-            title                : '',
-            description          : '',
-            event_location       : '',
-            status               : '',
-            online_url           : '',
-            prev_start_date      : '',
-            start_date           : '',
-            end_date             : '',
+            id: id,
+            title: '',
+            description: '',
+            event_location: '',
+            status: '',
+            online_url: '',
+            prev_start_date: '',
+            start_date: '',
+            end_date: '',
             event_attendance_mode: '',
-            street_address       : '',
-            address_locality     : '',
-            address_region       : '',
-            address_country      : '',
-            postal_code          : '',
-            imageID              : '',
-            imageAlt             : '',
-            thumbnailImageUrl    : '',
-            currency_code        : '',
-            price                : '',
-            performer            : '',
-            performer_name       : '',
-            offer_url            : '',
-            offer_availability   : '',
-            offer_valid_from     : '',
-            visible              : true,
+            street_address: '',
+            address_locality: '',
+            address_region: '',
+            address_country: '',
+            postal_code: '',
+            imageID: '',
+            imageAlt: '',
+            thumbnailImageUrl: '',
+            currency_code: '',
+            price: '',
+            performer: '',
+            performer_name: '',
+            offer_url: '',
+            offer_availability: '',
+            offer_valid_from: '',
+            visible: true,
           },
         ],
       });
     }
 
     const performerOptions = [
-      {label: __('Select a Type', 'structured-content'), value: null},
-      {label: __('Performing Group', 'structured-content'), value: 'PerformingGroup'},
-      {label: __('Person', 'structured-content'), value: 'Person'},
+      {
+        label: _x('Select a Type',
+            'Are you a group or a single person as event performer?',
+            'structured-content'), value: null,
+      },
+      {
+        label: _x('Performing Group',
+            'You choose that you are a group as event performer',
+            'structured-content'),
+        value: 'PerformingGroup',
+      },
+      {
+        label: _x('Person',
+            'You choose that you are a person as event performer',
+            'structured-content'), value: 'Person',
+      },
     ];
 
     const availabilityOptions = [
-      {label: __('Select a Type', 'structured-content'), value: null},
-      {label: __('In Stock', 'structured-content'), value: 'InStock'},
-      {label: __('Sold Out', 'structured-content'), value: 'SoldOut'},
-      {label: __('Pre Order', 'structured-content'), value: 'PreOrder'},
+      {
+        label: _x('Select a Type', 'Is the event offer available?',
+            'structured-content'), value: null,
+      },
+      {
+        label: _x('In Stock', 'You choose that the event offer is in stock.',
+            'structured-content'), value: 'InStock',
+      },
+      {
+        label: _x('Sold Out', 'You choose that the event offer is sold out.',
+            'structured-content'), value: 'SoldOut',
+      },
+      {
+        label: _x('Pre Order',
+            'You choose that you can pre order the event offer.',
+            'structured-content'), value: 'PreOrder',
+      },
     ];
 
     const eventStatusOptions = [
-      {label: __('Scheduled', 'structured-content'), value: 'EventScheduled'},
-      {label: __('Cancelled', 'structured-content'), value: 'EventCancelled'},
-      {label: __('Moved Online', 'structured-content'), value: 'EventMovedOnline'},
-      {label: __('Postponed', 'structured-content'), value: 'EventPostponed'},
-      {label: __('Rescheduled', 'structured-content'), value: 'EventRescheduled'},
+      {
+        label: _x('Scheduled', 'You choose whether the event is scheduled.',
+            'structured-content'), value: 'EventScheduled',
+      },
+      {
+        label: _x('Cancelled', 'You choose whether the event is cancelled.',
+            'structured-content'), value: 'EventCancelled',
+      },
+      {
+        label: _x('Moved Online', 'You choose if the event takes place online.',
+            'structured-content'),
+        value: 'EventMovedOnline',
+      },
+      {
+        label: _x('Postponed', 'You choose whether the event is postponed.',
+            'structured-content'), value: 'EventPostponed',
+      },
+      {
+        label: _x('Rescheduled', 'You choose whether the event is rescheduled.',
+            'structured-content'),
+        value: 'EventRescheduled',
+      },
     ];
 
     const eventAttendanceOptions = [
-      {label: __('Select a Type', 'structured-content'), value: null},
-      {label: __('Offline', 'structured-content'), value: 'OfflineEventAttendanceMode'},
-      {label: __('Online', 'structured-content'), value: 'OnlineEventAttendanceMode'},
-      {label: __('Mixed', 'structured-content'), value: 'MixedEventAttendanceMode'},
+      {
+        label: _x('Select a Type',
+            'Select which attendance mode the event has.',
+            'structured-content'), value: null,
+      },
+      {
+        label: _x('Offline', 'You specify that the event takes place offline.',
+            'structured-content'),
+        value: 'OfflineEventAttendanceMode',
+      },
+      {
+        label: _x('Online', 'You specify that the event takes place online.',
+            'structured-content'),
+        value: 'OnlineEventAttendanceMode',
+      },
+      {
+        label: _x('Mixed',
+            'You specify that the event takes place online and offline.',
+            'structured-content'),
+        value: 'MixedEventAttendanceMode',
+      },
     ];
 
     let eventRender = elements.sort(function(a, b) {
@@ -207,28 +283,37 @@ registerBlockType(`structured-content/${name}`, {
               }
               style={{
                 textAlign: textAlign,
-                margin   : '15px auto 0',
+                margin: '15px auto 0',
               }}
               key={`event-${index}`}
           >
             <div className="sc_toggle-bar">
-              <div onClick={() => (setAttributes(elements[index] = {...elements[index], visible: !elements[index].visible}))}>
+              <div onClick={() => (setAttributes(elements[index] = {
+                ...elements[index],
+                visible: !elements[index].visible,
+              }))}>
                 <VisibleLabel visible={data.visible}/>
               </div>
-              <div onClick={() => setAttributes({elements: removeElement(data.id, elements)})}>
+              <div onClick={() => setAttributes(
+                  {elements: removeElement(data.id, elements)})}>
                 {icons.remove}
               </div>
             </div>
             <div>
               {wp.element.createElement(title_tag, {class: 'title'},
                   <PlainText
-                      placeholder={__('Enter Your Event Title...', 'structured-content')}
+                      placeholder={_x('Enter Your Event Title...',
+                          'Give the event a name.',
+                          'structured-content')}
                       value={data.title}
                       className='wp-block-structured-content-event__title title'
                       tag={title_tag}
                       onChange={
                         (value) => (setAttributes(
-                            elements[index] = {...elements[index], title: value},
+                            elements[index] = {
+                              ...elements[index],
+                              title: value,
+                            },
                         ))}
                       keepplaceholderonfocus="true"
                   />,
@@ -240,27 +325,36 @@ registerBlockType(`structured-content/${name}`, {
                       value={data.image_id}
                       render={({open}) => (
                           <SC_Button action={open} className="inline">
-                            {__('Add Image', 'structured-content')}
+                            {_x('Add Image', 'Add an event image.',
+                                'structured-content')}
                           </SC_Button>
                       )}
                   />
                   :
                   <figure style={{position: 'relative'}}>
                     <a href="#" title={data.image_alt}>
-                      <img itemProp="image" src={data.thumbnail_url} alt={data.image_alt} style={{marginRight: '-1em', marginTop: 0}}/>
+                      <img itemProp="image" src={data.thumbnail_url}
+                           alt={data.image_alt}
+                           style={{marginRight: '-1em', marginTop: 0}}/>
                     </a>
-                    <SC_Button action={onRemoveImage.bind(this, index)} className="delete no-margin-top">
+                    <SC_Button action={onRemoveImage.bind(this, index)}
+                               className="delete no-margin-top">
                       {icons.close}
                     </SC_Button>
                   </figure>
               }
               <div className="description" itemProp="text">
                 <RichText
-                    placeholder={__('Enter your event description here...', 'structured-content')}
+                    placeholder={_x('Enter your event description here...',
+                        'Describe the event for the visitors',
+                        'structured-content')}
                     value={data.description}
                     className='wp-block-structured-content-event__text'
                     onChange={(value) => (setAttributes(
-                        elements[index] = {...elements[index], description: value},
+                        elements[index] = {
+                          ...elements[index],
+                          description: value,
+                        },
                     ))}
                     keepplaceholderonfocus="true"
                 />
@@ -268,44 +362,61 @@ registerBlockType(`structured-content/${name}`, {
               <div className="sc_row w-100" style={{marginTop: 15}}>
                 <div className="sc_grey-box">
                   <div className="sc_box-label">
-                    {__('Event Meta', 'structured-content')}
+                    {_x('Event Meta', 'Enter details of the event.',
+                        'structured-content')}
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Name', 'structured-content')}
+                      {_x('Name', 'Where does the event take place?',
+                          'structured-content')}
                     </div>
                     <TextControl
-                        placeholder={__('Event Location Name', 'structured-content')}
+                        placeholder={_x('Event Location Name',
+                            'What is the name of the venue?',
+                            'structured-content')}
                         value={data.event_location}
                         type="text"
                         className='wp-block-structured-content-event__location'
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], event_location: value},
+                            elements[index] = {
+                              ...elements[index],
+                              event_location: value,
+                            },
                         ))}
                     />
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Event Status', 'structured-content')}
+                      {_x('Event Status',
+                          'What is the current status of the event?',
+                          'structured-content')}
                     </div>
                     <SelectControl
                         value={data.status}
                         className="w-100"
                         options={eventStatusOptions}
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], status: value},
+                            elements[index] = {
+                              ...elements[index],
+                              status: value,
+                            },
                         ))}
                     />
                   </div>
                   {data.status === 'EventRescheduled' &&
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Previous Start Date', 'structured-content')}
+                      {_x('Previous Start Date',
+                          'When should the event originally take place?',
+                          'structured-content')}
                     </div>
                     <TimePicker
                         currentTime={data.prev_start_date}
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], prev_start_date: value},
+                            elements[index] = {
+                              ...elements[index],
+                              prev_start_date: value,
+                            },
                         ))}
                         is12Hour={is12HourTime}
                     />
@@ -313,25 +424,33 @@ registerBlockType(`structured-content/${name}`, {
                   }
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Start Date', 'structured-content')}
+                      {_x('Start Date', 'When does the event take place?',
+                          'structured-content')}
                     </div>
 
                     <TimePicker
                         currentTime={data.start_date}
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], start_date: value},
+                            elements[index] = {
+                              ...elements[index],
+                              start_date: value,
+                            },
                         ))}
                         is12Hour={is12HourTime}
                     />
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('End Date', 'structured-content')}
+                      {_x('End Date', 'When does the event end?',
+                          'structured-content')}
                     </div>
                     <TimePicker
                         currentTime={data.end_date}
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], end_date: value},
+                            elements[index] = {
+                              ...elements[index],
+                              end_date: value,
+                            },
                         ))}
                         is12Hour={is12HourTime}
                     />
@@ -339,33 +458,45 @@ registerBlockType(`structured-content/${name}`, {
                 </div>
                 <div className="sc_grey-box">
                   <div className="sc_box-label">
-                    {__('Event Location', 'structured-content')}
+                    {_x('Event Location', 'Details about the venue.',
+                        'structured-content')}
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Attendance Mode', 'structured-content')}
+                      {_x('Attendance Mode', 'How is the event held?',
+                          'structured-content')}
                     </div>
                     <SelectControl
                         value={data.event_attendance_mode}
                         className="w-100"
                         options={eventAttendanceOptions}
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], event_attendance_mode: value},
+                            elements[index] = {
+                              ...elements[index],
+                              event_attendance_mode: value,
+                            },
                         ))}
                     />
                   </div>
-                  {data.event_attendance_mode !== 'OfflineEventAttendanceMode' &&
+                  {data.event_attendance_mode !==
+                  'OfflineEventAttendanceMode' &&
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('URL', 'structured-content')}
+                      {_x('URL', 'How is the URL of the Event?',
+                          'structured-content')}
                     </div>
                     <TextControl
-                        placeholder={__('Online URL of Event', 'structured-content')}
+                        placeholder={_x('https://myevent.com',
+                            'Online URL of the event.',
+                            'structured-content')}
                         type="text"
                         value={data.online_url}
                         className="wp-block-structured-content-job__online_url"
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], online_url: value},
+                            elements[index] = {
+                              ...elements[index],
+                              online_url: value,
+                            },
                         ))}
                     />
                   </div>
@@ -374,44 +505,64 @@ registerBlockType(`structured-content/${name}`, {
                   <Fragment>
                     <div className="sc_input-group">
                       <div className="sc_input-label">
-                        {__('Street', 'structured-content')}
+                        {_x('Street',
+                            'Insert the street name of the event location.',
+                            'structured-content')}
                       </div>
                       <TextControl
-                          placeholder={__('Any Street 3A', 'structured-content')}
+                          placeholder={_x('Any Street 3A',
+                              'The concrete street name of the event location.',
+                              'structured-content')}
                           type="text"
                           value={data.street_address}
                           className="wp-block-structured-content-job__street_address"
                           onChange={(value) => (setAttributes(
-                              elements[index] = {...elements[index], street_address: value},
+                              elements[index] = {
+                                ...elements[index],
+                                street_address: value,
+                              },
                           ))}
                       />
                     </div>
                     <div className="sc_row">
                       <div className="sc_input-group">
                         <div className="sc_input-label">
-                          {__('Postal Code', 'structured-content')}
+                          {_x('Postal Code',
+                              'Insert postal code of the event location.',
+                              'structured-content')}
                         </div>
                         <TextControl
-                            placeholder={__('Any Postal Code', 'structured-content')}
+                            placeholder={_x('Any Postal Code',
+                                'The concrete postal code of the event location.',
+                                'structured-content')}
                             type="text"
                             value={data.postal_code}
                             className="wp-block-structured-content-job__postal_code"
                             onChange={(value) => (setAttributes(
-                                elements[index] = {...elements[index], postal_code: value},
+                                elements[index] = {
+                                  ...elements[index],
+                                  postal_code: value,
+                                },
                             ))}
                         />
                       </div>
                       <div className="sc_input-group">
                         <div className="sc_input-label">
-                          {__('Locality', 'structured-content')}
+                          {_x('Locality', 'Enter the place name of the event',
+                              'structured-content')}
                         </div>
                         <TextControl
-                            placeholder={__('Any City', 'structured-content')}
+                            placeholder={_x('Any city',
+                                'The concrete city name of the event location.',
+                                'structured-content')}
                             type="text"
                             value={data.address_locality}
                             className="wp-block-structured-content-job__address_locality"
                             onChange={(value) => (setAttributes(
-                                elements[index] = {...elements[index], address_locality: value},
+                                elements[index] = {
+                                  ...elements[index],
+                                  address_locality: value,
+                                },
                             ))}
                         />
                       </div>
@@ -419,7 +570,9 @@ registerBlockType(`structured-content/${name}`, {
                     <div className="sc_row">
                       <div className="sc_input-group">
                         <div className="sc_input-label">
-                          {__('Country ISO Code', 'structured-content')}
+                          {_x('Country ISO Code',
+                              'Enter the iso code of the country where the event takes place.',
+                              'structured-content')}
                         </div>
                         <TextControl
                             placeholder={__('US', 'structured-content')}
@@ -427,13 +580,18 @@ registerBlockType(`structured-content/${name}`, {
                             value={data.address_country}
                             className="wp-block-structured-content-job__address_country"
                             onChange={(value) => (setAttributes(
-                                elements[index] = {...elements[index], address_country: value},
+                                elements[index] = {
+                                  ...elements[index],
+                                  address_country: value,
+                                },
                             ))}
                         />
                       </div>
                       <div className="sc_input-group">
                         <div className="sc_input-label">
-                          {__('Region ISO Code', 'structured-content')}
+                          {_x('Region ISO Code',
+                              'Enter the iso code of the region where the event takes place',
+                              'structured-content')}
                         </div>
                         <TextControl
                             placeholder={__('CA', 'structured-content')}
@@ -441,7 +599,10 @@ registerBlockType(`structured-content/${name}`, {
                             value={data.address_region}
                             className="wp-block-structured-content-job__address_region"
                             onChange={(value) => (setAttributes(
-                                elements[index] = {...elements[index], address_region: value},
+                                elements[index] = {
+                                  ...elements[index],
+                                  address_region: value,
+                                },
                             ))}
                         />
                       </div>
@@ -453,65 +614,90 @@ registerBlockType(`structured-content/${name}`, {
               <div className="sc_row w-100">
                 <div className="sc_grey-box">
                   <div className="sc_box-label">
-                    {__('Performer', 'structured-content')}
+                    {_x('Performer', 'Details about the performer',
+                        'structured-content')}
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Type', 'structured-content')}
+                      {_x('Type',
+                          'Select which type of performer you are (group or person).',
+                          'structured-content')}
                     </div>
                     <SelectControl
                         value={data.performer}
                         className="w-100"
                         options={performerOptions}
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], performer: value},
+                            elements[index] = {
+                              ...elements[index],
+                              performer: value,
+                            },
                         ))}
                     />
                   </div>
 
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Name', 'structured-content')}
+                      {_x('Name', 'Enter the name of the performer.',
+                          'structured-content')}
                     </div>
                     <TextControl
-                        placeholder={__('John Doe', 'structured-content')}
+                        placeholder={_x('John Doe',
+                            'Concrete name of the performer.',
+                            'structured-content')}
                         type="text"
                         value={data.performer_name}
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], performer_name: value},
+                            elements[index] = {
+                              ...elements[index],
+                              performer_name: value,
+                            },
                         ))}
                     />
                   </div>
                 </div>
                 <div className="sc_grey-box">
                   <div className="sc_box-label">
-                    {__('Offer', 'structured-content')}
+                    {_x('Offer', 'Details of the event offer.',
+                        'structured-content')}
                   </div>
                   <div className="sc_row">
                     <div className="sc_input-group">
                       <div className="sc_input-label">
-                        {__('Availability', 'structured-content')}
+                        {_x('Availability',
+                            'Selsct the availability of the event offer.',
+                            'structured-content')}
                       </div>
                       <SelectControl
                           value={data.offer_availability}
                           className="w-100"
                           options={availabilityOptions}
                           onChange={(value) => (setAttributes(
-                              elements[index] = {...elements[index], offer_availability: value},
+                              elements[index] = {
+                                ...elements[index],
+                                offer_availability: value,
+                              },
                           ))}
                       />
                     </div>
 
                     <div className="sc_input-group">
                       <div className="sc_input-label">
-                        {__('Ticket Website', 'structured-content')}
+                        {_x('Ticket Website',
+                            'Where to buy tickets of the event?',
+                            'structured-content')}
                       </div>
                       <TextControl
-                          placeholder={__('https://your-website.com', 'structured-content')}
+                          placeholder={_x('https://your-website.com',
+                              'Concrete URL where to buy tickets of the event.',
+                              'structured-content')}
                           type="url"
                           value={data.offer_url}
                           onChange={(value) => (setAttributes(
-                              elements[index] = {...elements[index], offer_url: value},
+                              elements[index] = {
+                                ...elements[index],
+                                offer_url: value,
+                              },
                           ))}
                       />
                     </div>
@@ -519,39 +705,53 @@ registerBlockType(`structured-content/${name}`, {
                   <div className="sc_row">
                     <div className="sc_input-group">
                       <div className="sc_input-label">
-                        {__('Currency ISO Code', 'structured-content')}
+                        {_x('Currency ISO Code',
+                            'Select currency ISO code of the event price.',
+                            'structured-content')}
                       </div>
                       <TextControl
                           placeholder={__('USD', 'structured-content')}
                           value={data.currency_code}
                           type="text"
                           onChange={(value) => (setAttributes(
-                              elements[index] = {...elements[index], currency_code: value},
+                              elements[index] = {
+                                ...elements[index],
+                                currency_code: value,
+                              },
                           ))}
                       />
                     </div>
                     <div className="sc_input-group">
                       <div className="sc_input-label">
-                        {__('Price', 'structured-content')}
+                        {_x('Price', 'What is the ticket price of the event?',
+                            'structured-content')}
                       </div>
                       <TextControl
                           placeholder="40"
                           type="number"
                           value={data.price}
                           onChange={(value) => (setAttributes(
-                              elements[index] = {...elements[index], price: value},
+                              elements[index] = {
+                                ...elements[index],
+                                price: value,
+                              },
                           ))}
                       />
                     </div>
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Valid From', 'structured-content')}
+                      {_x('Valid From',
+                          'From when are the event tickets valid?',
+                          'structured-content')}
                     </div>
                     <TimePicker
                         currentTime={data.offer_valid_from}
                         onChange={(value) => (setAttributes(
-                            elements[index] = {...elements[index], offer_valid_from: value},
+                            elements[index] = {
+                              ...elements[index],
+                              offer_valid_from: value,
+                            },
                         ))}
                         is12Hour={is12HourTime}
                     />
@@ -574,7 +774,8 @@ registerBlockType(`structured-content/${name}`, {
               <BlockControls>
                 <AlignmentToolbar
                     value={textAlign}
-                    onChange={(nextTextAlign) => setAttributes({textAlign: nextTextAlign})}
+                    onChange={(nextTextAlign) => setAttributes(
+                        {textAlign: nextTextAlign})}
                 />
               </BlockControls>
             </Fragment>
@@ -585,7 +786,9 @@ registerBlockType(`structured-content/${name}`, {
                 <PanelBody>
                   <PanelRow>
                     <SelectControl
-                        label={__('Title tag', 'structured-content')}
+                        label={_x('Title tag',
+                            'Select the tag of the event title.',
+                            'structured-content')}
                         value={title_tag}
                         className="w-100"
                         options={[
@@ -602,11 +805,16 @@ registerBlockType(`structured-content/${name}`, {
                   </PanelRow>
                   <PanelRow>
                     <TextControl
-                        label={__('CSS class', 'structured-content')}
+                        label={_x('CSS class',
+                            'Assign an optional CSS class for the event block',
+                            'structured-content')}
                         className="w-100"
                         value={css_class}
-                        placeholder={__('additional css classes ...', 'structured-content')}
-                        onChange={(css_class) => setAttributes({css_class: css_class})}
+                        placeholder={_x('additional css classes ...',
+                            'Add the css class name of the event block.',
+                            'structured-content')}
+                        onChange={(css_class) => setAttributes(
+                            {css_class: css_class})}
                     />
                   </PanelRow>
                 </PanelBody>
@@ -615,7 +823,8 @@ registerBlockType(`structured-content/${name}`, {
         )}
         <div className="sc_multi-wrapper">
           <div className="sc_toggle-bar single">
-            <InfoLabel url="https://developers.google.com/search/docs/data-types/event"/>
+            <InfoLabel
+                url="https://developers.google.com/search/docs/data-types/event"/>
           </div>
           <div>{eventRender}</div>
           <SC_Button action={addEvent} icon={true}>
@@ -641,74 +850,74 @@ registerBlockType(`structured-content/${name}`, {
   deprecated: [
     {
       attributes: {
-        title           : {
-          type    : 'string',
+        title: {
+          type: 'string',
           selector: '.wp-block-structured-content-event__title',
         },
-        description     : {
-          type    : 'string',
+        description: {
+          type: 'string',
           selector: '.wp-block-structured-content-event__description',
-          default : '',
+          default: '',
         },
-        event_location  : {
-          type    : 'string',
+        event_location: {
+          type: 'string',
           selector: '.wp-block-structured-content-event__location',
         },
-        start_date      : {
-          type   : 'string',
+        start_date: {
+          type: 'string',
           default: '',
         },
-        end_date        : {
-          type   : 'string',
+        end_date: {
+          type: 'string',
           default: '',
         },
-        street_address  : {
-          type    : 'string',
+        street_address: {
+          type: 'string',
           selector: '.wp-block-structured-content-job__street_address',
-          default : '',
+          default: '',
         },
         address_locality: {
-          type    : 'string',
+          type: 'string',
           selector: '.wp-block-structured-content-job__address_locality',
-          default : '',
+          default: '',
         },
-        postal_code     : {
-          type    : 'string',
+        postal_code: {
+          type: 'string',
           selector: '.wp-block-structured-content-job__postal_code',
-          default : '',
+          default: '',
         },
-        address_region  : {
-          type    : 'string',
+        address_region: {
+          type: 'string',
           selector: '.wp-block-structured-content-job__address_region',
-          default : '',
+          default: '',
         },
-        address_country : {
-          type    : 'string',
+        address_country: {
+          type: 'string',
           selector: '.wp-block-structured-content-job__address_country',
-          default : '',
-        },
-        image_id        : {
-          type   : 'number',
           default: '',
         },
-        image_alt       : {
-          type   : 'string',
+        image_id: {
+          type: 'number',
           default: '',
         },
-        thumbnail_url   : {
-          type   : 'string',
+        image_alt: {
+          type: 'string',
           default: '',
         },
-        currency_code   : {
-          type   : 'string',
+        thumbnail_url: {
+          type: 'string',
           default: '',
         },
-        price           : {
-          type   : 'string',
+        currency_code: {
+          type: 'string',
           default: '',
         },
-        html            : {
-          type   : 'bool',
+        price: {
+          type: 'string',
+          default: '',
+        },
+        html: {
+          type: 'bool',
           default: true,
         },
         ...blockAttributes,
@@ -719,28 +928,27 @@ registerBlockType(`structured-content/${name}`, {
       },
 
       migrate: function(attributes) {
-        console.debug('migrated event');
         return {
           ...attributes,
           elements: [
             {
-              id               : 0,
-              title            : attributes.title,
-              description      : attributes.description,
-              event_location   : attributes.event_location,
-              start_date       : attributes.start_date,
-              end_date         : attributes.end_date,
-              street_address   : attributes.street_address,
-              address_locality : attributes.address_locality,
-              address_region   : attributes.address_region,
-              address_country  : attributes.address_country,
-              postal_code      : attributes.postal_code,
-              imageID          : attributes.imageID,
-              imageAlt         : attributes.imageAlt,
+              id: 0,
+              title: attributes.title,
+              description: attributes.description,
+              event_location: attributes.event_location,
+              start_date: attributes.start_date,
+              end_date: attributes.end_date,
+              street_address: attributes.street_address,
+              address_locality: attributes.address_locality,
+              address_region: attributes.address_region,
+              address_country: attributes.address_country,
+              postal_code: attributes.postal_code,
+              imageID: attributes.imageID,
+              imageAlt: attributes.imageAlt,
               thumbnailImageUrl: attributes.thumbnailImageUrl,
-              currency_code    : attributes.currency_code,
-              price            : attributes.price,
-              visible          : attributes.html,
+              currency_code: attributes.currency_code,
+              price: attributes.price,
+              visible: attributes.html,
             },
           ],
         };

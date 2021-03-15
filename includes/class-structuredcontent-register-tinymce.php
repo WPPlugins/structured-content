@@ -8,9 +8,6 @@
  * @author anl
  * @package  Default
  * @date     2019-05-27 01:00
- * @license  http://structured-content.com/license.txt structured-content License
- * @version  GIT: 1.0
- * @link     https://structured-content.com/
  */
 
 
@@ -33,16 +30,6 @@ class StructuredContent_Register_TinyMCE {
 	 * @var StructuredContent_Register_TinyMCE
 	 */
 	private static $instance;
-
-	/**
-	 * Registers the plugin.
-	 */
-	public static function register() {
-		if ( null === self::$instance ) {
-			self::$instance = new StructuredContent_Register_TinyMCE();
-		}
-	}
-
 	/**
 	 * The Plugin version.
 	 *
@@ -59,6 +46,15 @@ class StructuredContent_Register_TinyMCE {
 		add_action( 'init', [ $this, 'register_tinymce' ], 99 );
 		add_action( 'after_wp_tiny_mce', [ $this, 'tinymce_extra_vars' ] );
 		add_filter( 'mce_external_languages', [ $this, 'wpsc_tinymce_languages' ] );
+	}
+
+	/**
+	 * Registers the plugin.
+	 */
+	public static function register() {
+		if ( null === self::$instance ) {
+			self::$instance = new StructuredContent_Register_TinyMCE();
+		}
 	}
 
 	/**
@@ -92,19 +88,13 @@ class StructuredContent_Register_TinyMCE {
 		return $buttons;
 	}
 
-	public function tinymce_extra_vars() { ?>
-        <script type="text/javascript">
-            const structured_content_tinymce = <?php echo json_encode(
-					array(
-						'structured_content_dropdown_name' => esc_html__( 'Structured Content', 'structured-content' ),
-					)
-				);
-				?>;
-        </script><?php
+	public function tinymce_extra_vars() {
+	    $json = json_encode( [ 'structured_content_dropdown_name' => esc_html__( 'Structured Content', 'structured-content' ), ] );
+	    echo "<script>const structured_content_tinymce = $json</script>";
 	}
 
 	public function wpsc_tinymce_languages( $wpsc_locales ) {
-		$wpsc_locales['wpsc'] = STRUCTURED_CONTENT_PLUGIN_DIR . '/languages/wpsc-mce-locale.php';
+		$wpsc_locales['wpsc'] = STRUCTURED_CONTENT_PLUGIN_DIR . '/languages/structured-content-js.php';
 
 		return $wpsc_locales;
 	}

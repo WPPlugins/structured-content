@@ -8,9 +8,6 @@
  * @author anl
  * @package  Default
  * @date     2019-05-26 17:39
- * @license  http://structured-content.com/license.txt structured-content License
- * @version  GIT: 1.0
- * @link     https://structured-content.com/
  */
 
 
@@ -30,56 +27,15 @@ class StructuredContent_Body_Classes {
 	 * The Constructor.
 	 */
 	public function __construct() {
-		add_filter( 'body_class', array( $this, 'body_class' ) );
-		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
-	}
-
-	/**
-	 * See if theme is activate or not.
-	 *
-	 * @since 1.1.0
-	 * @param string|array $theme Theme name or array of theme names to check.
-	 * @return boolean
-	 */
-	public function is_active_theme( $theme ) {
-		return is_array( $theme ) ? in_array( get_template(), $theme, true ) : get_template() === $theme;
-	}
-
-	/**
-	 * Themes to check for.
-	 *
-	 * @since 1.1.0
-	 * @return array
-	 */
-	public function themes() {
-		$themes = array(
-			'twentynineteen',
-			'twentyseventeen',
-			'twentysixteen',
-			'twentyfifteen',
-			'twentyfourteen',
-			'twentythirteen',
-			'twentyeleven',
-			'twentytwelve',
-		);
-
-		return apply_filters( 'structuredcontent_theme_body_classes', $themes );
-	}
-
-	/**
-	 * Theme slug.
-	 *
-	 * @since 1.1.0
-	 * @return string
-	 */
-	public function theme_slug() {
-		return esc_attr( wp_get_theme( get_template() )->get( 'TextDomain' ) );
+		add_filter( 'body_class', [ $this, 'body_class' ] );
+		add_filter( 'admin_body_class', [ $this, 'admin_body_class' ] );
 	}
 
 	/**
 	 * Add .is-{theme} class to the frontend for select themes.
 	 *
 	 * @param array $classes Classes for the body element.
+	 *
 	 * @return array (Maybe) filtered body classes.
 	 *
 	 * @access public
@@ -94,9 +50,53 @@ class StructuredContent_Body_Classes {
 	}
 
 	/**
+	 * See if theme is activate or not.
+	 *
+	 * @param string|array $theme Theme name or array of theme names to check.
+	 *
+	 * @return boolean
+	 * @since 1.1.0
+	 */
+	public function is_active_theme( $theme ) {
+		return is_array( $theme ) ? in_array( get_template(), $theme, true ) : get_template() === $theme;
+	}
+
+	/**
+	 * Themes to check for.
+	 *
+	 * @return array
+	 * @since 1.1.0
+	 */
+	public function themes() {
+		$themes = [
+			'twentynineteen',
+			'twentyseventeen',
+			'twentysixteen',
+			'twentyfifteen',
+			'twentyfourteen',
+			'twentythirteen',
+			'twentyeleven',
+			'twentytwelve',
+		];
+
+		return apply_filters( 'structuredcontent_theme_body_classes', $themes );
+	}
+
+	/**
+	 * Theme slug.
+	 *
+	 * @return string
+	 * @since 1.1.0
+	 */
+	public function theme_slug() {
+		return esc_attr( wp_get_theme( get_template() )->get( 'TextDomain' ) );
+	}
+
+	/**
 	 * Add .is-{theme} class to the admin editor for select themes.
 	 *
 	 * @param array $classes Classes for the admin editor body element.
+	 *
 	 * @return array (Maybe) filtered body classes.
 	 *
 	 * @access public
@@ -105,7 +105,7 @@ class StructuredContent_Body_Classes {
 		global $pagenow;
 
 		// Return if not on viewing the editor.
-		if ( ! in_array( $pagenow, array( 'post.php' ), true ) ) {
+		if ( ! in_array( $pagenow, [ 'post.php' ], true ) ) {
 			return $classes;
 		}
 

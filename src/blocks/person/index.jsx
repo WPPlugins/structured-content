@@ -1,119 +1,129 @@
 /**
  * Internal dependencies
  */
-import {icons, iconColor} from '../../utils/icons.jsx';
+import {iconColor, icons} from '../../util/icons.jsx';
 import SC_Button from '../../components/scButtons/index.jsx';
 import InfoLabel from '../../components/infoLabel/index.jsx';
 import VisibleLabel from '../../components/visibleLabel/index.jsx';
-import {findNextFreeID, removeElement} from '../../utils/helper.jsx';
+import {findNextFreeID, removeElement} from '../../util/helper.jsx';
 
 /**
  /* WordPress dependencies
  */
-const {__} = wp.i18n;
+const {__, _x} = wp.i18n;
 const {Fragment} = wp.element;
 const {
-        AlignmentToolbar,
-        MediaUpload,
-        InspectorControls,
-        BlockControls,
-      } = wp.blockEditor;
+  AlignmentToolbar,
+  MediaUpload,
+  InspectorControls,
+  BlockControls,
+} = wp.blockEditor;
 const {PanelRow, PanelBody, TextControl} = wp.components;
 const {registerBlockType} = wp.blocks;
+
 /* Block constants
  */
 const name = 'person';
-const title = __('Person', 'structured-content');
+const title = _x('Person', 'Person block title', 'structured-content');
 const icon = {src: icons[name], foreground: iconColor};
 
 const keywords = [
-  __('person search', 'structured-content'),
-  __('person offer', 'structured-content'),
-  __('structured-content', 'structured-content'),
+  _x('person search', 'person search', 'structured-content'),
+  _x('person offer', 'person offer', 'structured-content'),
+  _x('structured-content', 'structured content element person',
+      'structured-content'),
 ];
 
 const blockAttributes = {
-  person_name      : {
-    type   : 'string',
+  person_name: {
+    type: 'string',
     default: '',
   },
-  job_title        : {
-    type   : 'string',
+  alternate_name: {
+    type: 'string',
     default: '',
   },
-  street_address   : {
-    type   : 'string',
+  job_title: {
+    type: 'string',
     default: '',
   },
-  address_locality : {
-    type   : 'string',
+  birthdate: {
+    type: 'string',
     default: '',
   },
-  postal_code      : {
-    type   : 'string',
+  street_address: {
+    type: 'string',
     default: '',
   },
-  address_region   : {
-    type   : 'string',
+  address_locality: {
+    type: 'string',
     default: '',
   },
-  address_country  : {
-    type   : 'string',
+  postal_code: {
+    type: 'string',
     default: '',
   },
-  email            : {
-    type   : 'string',
+  address_region: {
+    type: 'string',
     default: '',
   },
-  homepage         : {
-    type   : 'string',
+  address_country: {
+    type: 'string',
     default: '',
   },
-  telephone        : {
-    type   : 'string',
+  email: {
+    type: 'string',
     default: '',
   },
-  image_id         : {
-    type   : 'number',
+  homepage: {
+    type: 'string',
     default: '',
   },
-  imageAlt         : {
-    type   : 'string',
+  telephone: {
+    type: 'string',
+    default: '',
+  },
+  image_id: {
+    type: 'number',
+    default: '',
+  },
+  imageAlt: {
+    type: 'string',
     default: '',
   },
   thumbnailImageUrl: {
-    type   : 'string',
+    type: 'string',
     default: '',
   },
-  colleagues       : {
-    type   : 'array',
+  colleagues: {
+    type: 'array',
     default: [],
   },
-  same_as          : {
-    type   : 'array',
+  same_as: {
+    type: 'array',
     default: [],
   },
-  works_for_name   : {
+  works_for_name: {
     type: 'string',
   },
-  works_for_alt    : {
+  works_for_alt: {
     type: 'string',
   },
-  works_for_url    : {
+  works_for_url: {
     type: 'string',
   },
-  works_for_logo   : {
+  works_for_logo: {
     type: 'string',
   },
-  css_class        : {
-    type   : 'string',
+  css_class: {
+    type: 'string',
     default: '',
   },
-  textAlign        : {
+  textAlign: {
     type: 'string',
   },
-  html             : {
-    type   : 'bool',
+  html: {
+    type: 'bool',
     default: true,
   },
 };
@@ -130,56 +140,58 @@ const blockAttributes = {
 /*                             registered otherwise `undefined`.
 */
 registerBlockType(`structured-content/${name}`, {
-  title   : title, // Block title.
-  icon    : icon,
+  title: title, // Block title.
+  icon: icon,
   category: 'structured-content',
   keywords: keywords,
 
   attributes: blockAttributes,
 
   supports: {
-    align          : ['wide', 'full'],
+    align: ['wide', 'full'],
     stackedOnMobile: true,
   },
 
   edit: ({attributes, className, isSelected, setAttributes}) => {
     const {
-            align,
-            textAlign,
-            css_class,
-            job_title,
-            person_name,
-            street_address,
-            address_locality,
-            postal_code,
-            address_region,
-            address_country,
-            email,
-            homepage,
-            telephone,
-            colleagues,
-            image_id,
-            thumbnailImageUrl,
-            html,
-            same_as,
-            works_for_name,
-            works_for_alt,
-            works_for_url,
-            works_for_logo,
-          } = attributes;
+      align,
+      textAlign,
+      css_class,
+      job_title,
+      person_name,
+      birthdate,
+      alternate_name,
+      street_address,
+      address_locality,
+      postal_code,
+      address_region,
+      address_country,
+      email,
+      homepage,
+      telephone,
+      colleagues,
+      image_id,
+      thumbnailImageUrl,
+      html,
+      same_as,
+      works_for_name,
+      works_for_alt,
+      works_for_url,
+      works_for_logo,
+    } = attributes;
 
     function onImageSelect(imageObject) {
       setAttributes({
-        image_id         : imageObject.id,
-        imageAlt         : imageObject.alt,
+        image_id: imageObject.id,
+        imageAlt: imageObject.alt,
         thumbnailImageUrl: imageObject.sizes.thumbnail.url,
       });
     }
 
     function onRemoveImage() {
       setAttributes({
-        image_id         : null,
-        imageAlt         : null,
+        image_id: null,
+        imageAlt: null,
         thumbnailImageUrl: '',
       });
     }
@@ -235,10 +247,10 @@ registerBlockType(`structured-content/${name}`, {
       return (
           <div
               style={{
-                display            : 'grid',
+                display: 'grid',
                 gridTemplateColumns: '3fr auto',
-                gridColumnGap      : 5,
-                lineHeight         : 1,
+                gridColumnGap: 5,
+                lineHeight: 1,
               }}
               key={`url-${index}`}
           >
@@ -248,8 +260,9 @@ registerBlockType(`structured-content/${name}`, {
                 placeholder={
                   data.url !== ''
                       ? data.url
-                      : __(
+                      : _x(
                       'https://xyz.edu/students/alicejones.html',
+                      'URL to a profile to one of your colleagues.',
                       'structured-content',
                       )
                 }
@@ -279,10 +292,10 @@ registerBlockType(`structured-content/${name}`, {
       return (
           <div
               style={{
-                display            : 'grid',
+                display: 'grid',
                 gridTemplateColumns: '3fr auto',
-                gridColumnGap      : 5,
-                lineHeight         : 1,
+                gridColumnGap: 5,
+                lineHeight: 1,
               }}
               key={`url-${index}`}
           >
@@ -291,8 +304,12 @@ registerBlockType(`structured-content/${name}`, {
                 value={data.url}
                 placeholder={
                   data.url !== ''
-                      ? data.url
-                      : __('https://xyz.com/me.html', 'structured-content')
+                      ?
+                      data.url
+                      :
+                      _x('https://xyz.com/me.html',
+                          'Enter a additional profile URL to the person.',
+                          'structured-content')
                 }
                 keepplaceholderonfocus="true"
                 className={`wp-block-structured-content-person__repeater-${data.id}`}
@@ -334,11 +351,14 @@ registerBlockType(`structured-content/${name}`, {
                 <PanelBody>
                   <PanelRow>
                     <TextControl
-                        label={__('CSS class', 'structured-content')}
+                        label={_x('CSS class',
+                            'Assign an optional CSS class for the person block',
+                            'structured-content')}
                         className="w-100"
                         value={css_class}
-                        placeholder={__(
-                            'additional css classes ...',
+                        placeholder={_x(
+                            'Additional CSS classes.',
+                            'Add the CSS class for the person block.',
                             'structured-content',
                         )}
                         onChange={(css_class) =>
@@ -368,31 +388,35 @@ registerBlockType(`structured-content/${name}`, {
             >
               <VisibleLabel visible={html}/>
             </div>
-            <InfoLabel url="https://developers.google.com/search/docs/data-types/person-posting"/>
+            <InfoLabel
+                url="https://developers.google.com/search/docs/data-types/person-posting"/>
           </div>
           <div>
             <div className="sc_row mt-4" style={{marginTop: 15}}>
               <div className="sc_grey-box">
                 <div className="sc_box-label">
-                  {__('Personal', 'structured-content')}
+                  {_x('Personal', 'Some details about the person.',
+                      'structured-content')}
                 </div>
                 <div
                     style={{
-                      display            : 'grid',
+                      display: 'grid',
                       gridTemplateColumns: '2fr 1fr',
-                      gridColumnGap      : 15,
+                      gridColumnGap: 15,
                     }}
                 >
                   <div className="sc_person-infos">
                     <div className="sc_input-group">
                       <div className="sc_input-label">
-                        {__('Name', 'structured-content')}
+                        {_x('Name', 'Name of the person.',
+                            'structured-content')}
                       </div>
                       <TextControl
                           type="text"
                           value={person_name}
-                          placeholder={__(
-                              'Please enter your Name here ...',
+                          placeholder={_x(
+                              'Please enter your name here.',
+                              'Enter the name of the person.',
                               'structured-content',
                           )}
                           className="wp-block-structured-content-person__person_name"
@@ -401,15 +425,37 @@ registerBlockType(`structured-content/${name}`, {
                           }
                       />
                     </div>
+                    <div className="sc_input-group">
+                      <div className="sc_input-label">
+                        {_x('Alternate Name',
+                            'Enter the alternate name of the person.',
+                            'structured-content')}
+                      </div>
+                      <TextControl
+                          type="text"
+                          value={alternate_name}
+                          placeholder={_x(
+                              'Alternate name.',
+                              'Concrete alternate name of the person.',
+                              'structured-content',
+                          )}
+                          className="wp-block-structured-content-person__alternate_name"
+                          onChange={(alternate_name) =>
+                              setAttributes({alternate_name: alternate_name})
+                          }
+                      />
+                    </div>
                     <div className="sc_input-group" style={{marginTop: 15}}>
                       <div className="sc_input-label">
-                        {__('Job Title', 'structured-content')}
+                        {_x('Job Title', 'Actual job title of the person',
+                            'structured-content')}
                       </div>
                       <TextControl
                           type="text"
                           value={job_title}
-                          placeholder={__(
-                              'Please enter your job title here ...',
+                          placeholder={_x(
+                              'Please enter your job title here.',
+                              'Concrete job title of the person.',
                               'structured-content',
                           )}
                           className="wp-block-structured-content-person__job_title"
@@ -418,11 +464,24 @@ registerBlockType(`structured-content/${name}`, {
                           }
                       />
                     </div>
+                    <div className="sc_input-group">
+                      <div className="sc_input-label">
+                        {_x('Birthdate', 'Birthdate of the person.',
+                            'structured-content')}
+                      </div>
+                      <TextControl
+                          type="date"
+                          value={birthdate}
+                          onChange={(birthdate) => setAttributes(
+                              {birthdate: birthdate})}
+                      />
+                    </div>
                   </div>
                   <div className="sc_person-image">
                     <div className="sc_input-group">
                       <div className="sc_input-label">
-                        {__('Image', 'structured-content')}
+                        {_x('Image', 'Image of the person.',
+                            'structured-content')}
                       </div>
                       <div>
                         {!thumbnailImageUrl ? (
@@ -435,7 +494,9 @@ registerBlockType(`structured-content/${name}`, {
                                         action={open}
                                         className="no-margin-top"
                                     >
-                                      {__('Add Image', 'structured-content')}
+                                      {_x('Add Image',
+                                          'Select image of the person now.',
+                                          'structured-content')}
                                     </SC_Button>
                                 )}
                             />
@@ -448,7 +509,9 @@ registerBlockType(`structured-content/${name}`, {
                                   action={onRemoveImage}
                                   className="no-margin-top"
                               >
-                                {__('Remove Image', 'structured-content')}
+                                {_x('Remove Image',
+                                    'Remove the image of the person.',
+                                    'structured-content')}
                               </SC_Button>
                             </div>
                         )}
@@ -459,14 +522,18 @@ registerBlockType(`structured-content/${name}`, {
               </div>
               <div className="sc_grey-box">
                 <div className="sc_box-label">
-                  {__('Contact', 'structured-content')}
+                  {_x('Contact', 'How to get in touch with the person?',
+                      'structured-content')}
                 </div>
                 <div className="sc_input-group">
                   <div className="sc_input-label">
-                    {__('E-Mail', 'structured-content')}
+                    {_x('E-Mail', 'E-Mail of the person.',
+                        'structured-content')}
                   </div>
                   <TextControl
-                      placeholder={__('jane-doe@xyz.edu', 'structured-content')}
+                      placeholder={_x('jane-doe@xyz.edu',
+                          'Concrete email of the person.',
+                          'structured-content')}
                       value={email}
                       type="email"
                       className="wp-block-structured-content-person__email"
@@ -475,11 +542,13 @@ registerBlockType(`structured-content/${name}`, {
                 </div>
                 <div className="sc_input-group" style={{marginTop: 15}}>
                   <div className="sc_input-label">
-                    {__('URL', 'structured-content')}
+                    {_x('URL', 'URL to a profile of the person.',
+                        'structured-content')}
                   </div>
                   <TextControl
-                      placeholder={__(
+                      placeholder={_x(
                           'http://www.janedoe.com',
+                          'Concrete URL of the person.',
                           'structured-content',
                       )}
                       value={homepage}
@@ -492,10 +561,13 @@ registerBlockType(`structured-content/${name}`, {
                 </div>
                 <div className="sc_input-group" style={{marginTop: 15}}>
                   <div className="sc_input-label">
-                    {__('Telephone', 'structured-content')}
+                    {_x('Telephone', 'Telephone number of the person.',
+                        'structured-content')}
                   </div>
                   <TextControl
-                      placeholder={__('(425) 123-4567', 'structured-content')}
+                      placeholder={_x('(425) 123-4567',
+                          'Enter concrete telephone number of the person.',
+                          'structured-content')}
                       value={telephone}
                       type="tel"
                       className="wp-block-structured-content-person__telephone"
@@ -509,14 +581,19 @@ registerBlockType(`structured-content/${name}`, {
             <div className="sc_row" style={{marginTop: 15}}>
               <div className="sc_grey-box">
                 <div className="sc_box-label">
-                  {__('Address', 'structured-content')}
+                  {_x('Address', 'Address of the person.',
+                      'structured-content')}
                 </div>
                 <div className="sc_input-group">
                   <div className="sc_input-label">
-                    {__('Street', 'structured-content')}
+                    {_x('Street',
+                        'Insert the street name where the person live.',
+                        'structured-content')}
                   </div>
                   <TextControl
-                      placeholder={__('Any Street 3A', 'structured-content')}
+                      placeholder={_x('Any Street 3A',
+                          'The concrete street name where the person live.',
+                          'structured-content')}
                       type="text"
                       value={street_address}
                       className="wp-block-structured-content-person__street_address"
@@ -528,10 +605,14 @@ registerBlockType(`structured-content/${name}`, {
                 <div className="sc_row">
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Postal Code', 'structured-content')}
+                      {_x('Postal Code',
+                          'Insert postal code where the person live.',
+                          'structured-content')}
                     </div>
                     <TextControl
-                        placeholder={__('Any Postal Code', 'structured-content')}
+                        placeholder={_x('Any postal code',
+                            'The concrete postal code where the person live.',
+                            'structured-content')}
                         type="text"
                         value={postal_code}
                         className="wp-block-structured-content-person__postal_code"
@@ -542,10 +623,14 @@ registerBlockType(`structured-content/${name}`, {
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Locality', 'structured-content')}
+                      {_x('Locality',
+                          'Enter the place name where the person live.',
+                          'structured-content')}
                     </div>
                     <TextControl
-                        placeholder={__('Any City', 'structured-content')}
+                        placeholder={_x('Any city',
+                            'The concrete city name where the person live.',
+                            'structured-content')}
                         type="text"
                         value={address_locality}
                         className="wp-block-structured-content-person__address_locality"
@@ -558,7 +643,9 @@ registerBlockType(`structured-content/${name}`, {
                 <div className="sc_row">
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Country ISO Code', 'structured-content')}
+                      {_x('Country ISO Code',
+                          'Enter the iso code of the country where the person live.',
+                          'structured-content')}
                     </div>
                     <TextControl
                         placeholder={__('US', 'structured-content')}
@@ -572,7 +659,9 @@ registerBlockType(`structured-content/${name}`, {
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Region ISO Code', 'structured-content')}
+                      {_x('Region ISO Code',
+                          'Enter the iso code of the region where the person live.',
+                          'structured-content')}
                     </div>
                     <TextControl
                         placeholder={__('CA', 'structured-content')}
@@ -588,16 +677,21 @@ registerBlockType(`structured-content/${name}`, {
               </div>
               <div className="sc_grey-box">
                 <div className="sc_box-label">
-                  {__('Colleague', 'structured-content')}
+                  {_x('Colleague',
+                      'URL to a profile to one of your colleagues.',
+                      'structured-content')}
                 </div>
                 <div className="sc_input-group" style={{marginTop: 15}}>
                   <div className="sc_input-label">
-                    {__('URL', 'structured-content')}
+                    {_x('URL',
+                        'Enter the URL to a profile to one of your colleagues.',
+                        'structured-content')}
                   </div>
                   <div>
                     <div>{colleaguesUrls}</div>
                     <SC_Button action={addToColleague} icon={true}>
-                      {__('Add One', 'structured-content')}
+                      {_x('Add One', 'Add another colleague.',
+                          'structured-content')}
                     </SC_Button>
                   </div>
                 </div>
@@ -606,14 +700,19 @@ registerBlockType(`structured-content/${name}`, {
             <div className="sc_row" style={{marginTop: 15}}>
               <div className="sc_grey-box">
                 <div className="sc_box-label">
-                  {__('Work', 'structured-content')}
+                  {_x('Work', 'Details about the workplace of the person.',
+                      'structured-content')}
                 </div>
                 <div className="sc_input-group">
                   <div className="sc_input-label">
-                    {__('Organisation Name', 'structured-content')}
+                    {_x('Company Name',
+                        'Name of the company the person works for.',
+                        'structured-content')}
                   </div>
                   <TextControl
-                      placeholder={__('Your Works Name', 'structured-content')}
+                      placeholder={_x('Enter company name.',
+                          'Enter the name of the company the person works for.',
+                          'structured-content')}
                       type="text"
                       value={works_for_name}
                       className="wp-block-structured-content-person__works_for_name"
@@ -624,11 +723,14 @@ registerBlockType(`structured-content/${name}`, {
                 </div>
                 <div className="sc_input-group">
                   <div className="sc_input-label">
-                    {__('Alternate Name', 'structured-content')}
+                    {_x('Alternate Company Name',
+                        'Alternate name of the company the person works for.',
+                        'structured-content')}
                   </div>
                   <TextControl
                       placeholder={__(
-                          'Your Works Alternate Name',
+                          'Alternate name',
+                          'Enter the alternate name of the company the person works for.',
                           'structured-content',
                       )}
                       type="text"
@@ -642,11 +744,14 @@ registerBlockType(`structured-content/${name}`, {
                 <div className="sc_row">
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Url', 'structured-content')}
+                      {_x('URL',
+                          'URL of the company website the person works for.',
+                          'structured-content')}
                     </div>
                     <TextControl
-                        placeholder={__(
-                            'Organisation Website',
+                        placeholder={_x(
+                            'https://xyz.com',
+                            'Enter URL of the company website the person works for.',
                             'structured-content',
                         )}
                         type="url"
@@ -659,11 +764,14 @@ registerBlockType(`structured-content/${name}`, {
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
-                      {__('Logo', 'structured-content')}
+                      {_x('Logo',
+                          'URL to the logo of the company the person works for.',
+                          'structured-content')}
                     </div>
                     <TextControl
-                        placeholder={__(
-                            'Organisation Logo',
+                        placeholder={_x(
+                            'https://xyz.com/logo.jpg',
+                            'Enter the URL to the logo of the company the person works for.',
                             'structured-content',
                         )}
                         type="url"
@@ -678,16 +786,20 @@ registerBlockType(`structured-content/${name}`, {
               </div>
               <div className="sc_grey-box">
                 <div className="sc_box-label">
-                  {__('Same As', 'structured-content')}
+                  {_x('Same As', 'Profile URL of the person.',
+                      'structured-content')}
                 </div>
                 <div className="sc_input-group" style={{marginTop: 15}}>
                   <div className="sc_input-label">
-                    {__('URL', 'structured-content')}
+                    {_x('URL', 'URL to a profile of the person.',
+                        'structured-content')}
                   </div>
                   <div>
                     <div>{sameAsUrls}</div>
                     <SC_Button action={addToSameAs} icon={true}>
-                      {__('Add One', 'structured-content')}
+                      {_x('Add One',
+                          'Add another URL to a profile of the person.',
+                          'structured-content')}
                     </SC_Button>
                   </div>
                 </div>

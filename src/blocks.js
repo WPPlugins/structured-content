@@ -9,8 +9,9 @@
  * Webpack is compiling as the input file.
  */
 
-import './utils/block-category.jsx';
+import './util/block-category.jsx';
 
+import './blocks/faq/faq-item/index.jsx';
 import './blocks/faq/index.jsx';
 import './blocks/job/index.jsx';
 import './blocks/event/index.jsx';

@@ -12,26 +12,26 @@
 
 ?>
 <?php if ( $atts['html'] === 'true' ) : ?>
-    <section class="<?= ( empty( $atts['css_class'] ) ) ? 'sc_fs_faq sc_card' : $atts['css_class']; ?>">
+    <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_faq sc_card' : $atts['css_class']; ?>">
         <div>
-				<?php
-				echo $atts['headline_open_tag'];
-				echo esc_attr( $atts['question'] );
-				echo $atts['headline_close_tag'];
-				?>
+			<?php
+			echo $atts['headline_open_tag'];
+			echo esc_attr( $atts['question'] );
+			echo $atts['headline_close_tag'];
+			?>
             <div>
 				<?php if ( ! empty( $atts['img'] ) ) : ?>
                     <figure>
-                        <a href="<?= $atts['img_url']; ?>" title="<?= $atts['img_alt']; ?>">
-                            <img src="<?= $atts['thumbnail_url']; ?>" alt="<?= $atts['img_alt']; ?>"/>
+                        <a href="<?php echo $atts['img_url']; ?>" title="<?php echo $atts['img_alt']; ?>">
+                            <img src="<?php echo $atts['thumbnail_url']; ?>" alt="<?php echo $atts['img_alt']; ?>"/>
                         </a>
-                        <meta content="<?= $atts['img_url'] ?>">
-                        <meta content="<?= $atts['img_size'][0]; ?>">
-                        <meta content="<?= $atts['img_size'][1]; ?>">
+                        <meta content="<?php echo $atts['img_url'] ?>">
+                        <meta content="<?php echo $atts['img_size'][0]; ?>">
+                        <meta content="<?php echo $atts['img_size'][1]; ?>">
                     </figure>
 				<?php endif; ?>
                 <p>
-					<?= htmlspecialchars_decode( do_shortcode( $content ) ); ?>
+					<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
                 </p>
             </div>
         </div>
@@ -45,15 +45,15 @@
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "<?= esc_attr( $atts['question'] ); ?>",
+                "name": "<?php echo esc_attr( $atts['question'] ); ?>",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "<?= str_replace( '"', '\"', $content ); ?>"
+                    "text": "<?php echo str_replace( '"', '\"', $content ); ?>"
                     <?php if ( ! empty( $atts['img'] ) ) : ?>
                     ,
                     "image" : {
                         "@type" : "ImageObject",
-                        "contentUrl" : "<?= $atts['img_url']; ?>"
+                        "contentUrl" : "<?php echo $atts['img_url']; ?>"
                     }
                     <?php endif; ?>
                 }

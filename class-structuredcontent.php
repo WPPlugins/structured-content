@@ -5,7 +5,7 @@
  * Description: Pimp your content with some feature boxes, which labels the output with micro formats http://schema.org/
  * Author: Gordon Böhme, Antonio Leutsch
  * Author URI: https://wpsc-plugin.com
- * Version: 1.4.4
+ * Version: 1.4.5
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: structured-content
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STRUCTURED_CONTENT_VERSION', '1.4.4' );
+define( 'STRUCTURED_CONTENT_VERSION', '1.4.5' );
 define( 'STRUCTURED_CONTENT_HAS_PRO', false );
 define( 'STRUCTURED_CONTENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STRUCTURED_CONTENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -114,15 +114,15 @@ if ( ! class_exists( 'StructuredContent' ) ) :
 		 * @return void
 		 */
 		private function init() {
-			add_action( 'plugins_loaded', array( $this, 'load_textdomain' ), 99 );
-			add_action( 'enqueue_block_editor_assets', array( $this, 'block_localization' ) );
+			add_action( 'plugins_loaded', [ $this, 'load_textdomain' ], 99 );
+			add_action( 'enqueue_block_editor_assets', [ $this, 'block_localization' ] );
 		}
 
 		/**
 		 * If debug is on, serve unminified source assets.
 		 *
-		 * @param  string|string  $type  The type of resource.
-		 * @param  string|string  $directory  Any extra directories needed.
+		 * @param string|string $type The type of resource.
+		 * @param string|string $directory Any extra directories needed.
 		 *
 		 * @since 1.0.0
 		 */

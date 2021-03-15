@@ -27,124 +27,125 @@ $light-green: #DAF1E8;
   width: 100%;
   overflow: hidden;
   padding: 1em;
+  box-sizing: border-box;
 
   h1, h2, h3, h4, h5, h6 {
-	font-size: 1em;
-	line-height: 1.2em;
-	margin: 0 0 1em;
-	font-weight: 700;
+    font-size: 1em;
+    line-height: 1.2em;
+    margin: 0 0 1em;
+    font-weight: 700;
   }
 
   p {
-	font-size: 1em;
+    font-size: 1em;
 
-	&:last-child {
-	  margin-bottom: 0;
-	}
+    &:last-child {
+      margin-bottom: 0;
+    }
 
-	&:empty {
-	  display: none;
-	  margin-bottom: 0;
-	}
+    &:empty {
+      display: none;
+      margin-bottom: 0;
+    }
   }
 
   img {
-	margin-bottom: 1em;
-	margin-top: -1em;
+    margin-bottom: 1em;
+    margin-top: -1em;
   }
 
   .sc_row {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-column-gap: 15px;
-	margin-top: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column-gap: 15px;
+    margin-top: 15px;
   }
 
   .sc_company {
-	display: grid;
-	grid-template-columns: 2fr 1fr;
-	grid-column-gap: 15px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-column-gap: 15px;
   }
 
   .sc_company-logo-wrapper,
   .sc_person-image-wrapper {
-	height: auto;
-	margin-top: 15px;
-	background: #fff;
-	box-shadow: 0 2px 2px rgba(0, 0, 0, 0.16), 0 0 1px rgba(0, 0, 0, 0.08);
-	border-radius: $border-radius;
-	max-width: 100%;
-	width: auto;
-	overflow: hidden;
-	margin-bottom: $main-unit * .75;
+    height: auto;
+    margin-top: 15px;
+    background: #fff;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.16), 0 0 1px rgba(0, 0, 0, 0.08);
+    border-radius: $border-radius;
+    max-width: 100%;
+    width: auto;
+    overflow: hidden;
+    margin-bottom: $main-unit * .75;
 
-	img {
-	  width: auto;
-	  height: auto;
-	  max-width: 100%;
-	  margin: 0;
-	}
+    img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      margin: 0;
+    }
   }
 
   .sc_grey-box {
-	background: #f2f2f2;
-	border-radius: $border-radius;
-	padding: $main-unit;
+    background: #f2f2f2;
+    border-radius: $border-radius;
+    padding: $main-unit;
 
-	.sc_box-label {
-	  font-style: normal;
-	  font-weight: 600;
-	  font-size: 14px;
-	  line-height: 150%;
-	  text-transform: uppercase;
-	  color: #000;
-	  margin-bottom: $main-unit * .75;
-	}
+    .sc_box-label {
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 150%;
+      text-transform: uppercase;
+      color: #000;
+      margin-bottom: $main-unit * .75;
+    }
   }
 
   .sc_input-group {
-	.sc_input-label {
-	  font-style: normal;
-	  font-weight: 700;
-	  font-size: 12px;
-	  line-height: 150%;
-	  color: #000;
-	}
+    .sc_input-label {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 150%;
+      color: #000;
+    }
   }
 
   .wp-block-structured-content-person__colleague_url {
-	font-size: .875em;
-	word-break: break-word;
+    font-size: .875em;
+    word-break: break-word;
   }
 }
 
 @media (max-width: 468px) {
   .sc_card p {
-	padding: 0 1em 1em;
+    padding: 0 1em 1em;
   }
 }
 
 @media (min-width: 469px) {
   .sc_card img {
-	float: right;
-	margin-left: 1em;
+    float: right;
+    margin-left: 1em;
   }
 }
 
 @media (max-width: 640px) {
   .sc_card {
-	.sc_row {
-	  grid-template-columns: 1fr;
-	  margin-top: 0;
-	}
+    .sc_row {
+      grid-template-columns: 1fr;
+      margin-top: 0;
+    }
 
-	.sc_company {
-	  grid-template-columns: 1fr;
-	}
+    .sc_company {
+      grid-template-columns: 1fr;
+    }
 
-	.sc_grey-box {
-	  margin-top: 15px;
-	}
+    .sc_grey-box {
+      margin-top: 15px;
+    }
   }
 }
 
@@ -169,4 +170,21 @@ i.mce-ico.mce-i-structured-content {
 
 .mce-window.mce-container.mce-sc_panel .mce-container-body.mce-abs-layout {
   overflow: hidden;
+}
+
+/**
+ FAQ Summary
+ */
+
+.entry-content .sc_fs_faq summary,
+.sc_fs_faq summary {
+  &:focus {
+    outline: none;
+  }
+
+  * {
+    margin: 0;
+    display: inline-block;
+    padding: 0;
+  }
 }

@@ -8,42 +8,39 @@
  * @author anl
  * @package  Default
  * @date     2019-05-27 01:49
- * @license  http://structured-content.com/license.txt structured-content License
- * @version  GIT: 1.0
- * @link     https://structured-content.com/
  */
 ?>
 <?php if ( ! isset( $atts['html'] ) || $atts['html'] === 'true' ) : ?>
-    <section class="<?= ( empty( $atts['css_class'] ) ) ? 'sc_fs_job sc_card' : $atts['css_class']; ?>">
+    <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_job sc_card' : $atts['css_class']; ?>">
 		<?php
 		echo $atts['headline_open_tag'];
 		echo esc_attr( $atts['title'] );
 		echo $atts['headline_close_tag'];
 		?>
         <p>
-			<?= htmlspecialchars_decode( do_shortcode( $content ) ); ?>
+			<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
         </p>
         <div class="sc_row">
             <div class="sc_grey-box">
                 <div class="sc_box-label">
-					<?= __( 'Company', 'structured-content' ) ?>
+					<?php echo __( 'Company', 'structured-content' ) ?>
                 </div>
                 <div class="sc_company">
                     <div class="sc_company-infos">
                         <div class="sc_input-group">
                             <div class="sc_input-label">
-								<?= __( 'Name', 'structured-content' ) ?>
+								<?php echo __( 'Name', 'structured-content' ) ?>
                             </div>
                             <div class="wp-block-structured-content-job__companyName">
-								<?= $atts['company_name'] ?>
+								<?php echo $atts['company_name'] ?>
                             </div>
                         </div>
                         <div class="sc_input-group">
                             <div class="sc_input-label">
-								<?= __( 'Same as (Website / Social Media)', 'structured-content' ) ?>
+								<?php echo __( 'Same as (Website / Social Media)', 'structured-content' ) ?>
                             </div>
                             <div class="wp-block-structured-content-job__sameAs">
-                                <a href="<?= $atts['same_as'] ?>"><?= $atts['same_as'] ?></a>
+                                <a href="<?php echo $atts['same_as'] ?>"><?php echo $atts['same_as'] ?></a>
                             </div>
                         </div>
                     </div>
@@ -51,16 +48,18 @@
                         <div class="sc_company-logo">
                             <div class="sc_input-group">
                                 <div class="sc_input-label">
-									<?= __( 'Logo', 'structured-content' ) ?>
+									<?php echo __( 'Logo', 'structured-content' ) ?>
                                 </div>
                                 <div>
                                     <figure class="sc_company-logo-wrapper">
-                                        <a href="<?= $atts['logo_url']; ?>" title="<?= $atts['logo_alt']; ?>">
-                                            <img src="<?= $atts['thumbnail_url']; ?>" alt="<?= $atts['logo_alt']; ?>"/>
+                                        <a href="<?php echo $atts['logo_url']; ?>"
+                                           title="<?php echo $atts['logo_alt']; ?>">
+                                            <img src="<?php echo $atts['thumbnail_url']; ?>"
+                                                 alt="<?php echo $atts['logo_alt']; ?>"/>
                                         </a>
-                                        <meta content="<?= $atts['logo_url'] ?>">
-                                        <meta content="<?= $atts['logo_size'][0]; ?>">
-                                        <meta content="<?= $atts['logo_size'][1]; ?>">
+                                        <meta content="<?php echo $atts['logo_url'] ?>">
+                                        <meta content="<?php echo $atts['logo_size'][0]; ?>">
+                                        <meta content="<?php echo $atts['logo_size'][1]; ?>">
                                     </figure>
                                 </div>
                             </div>
@@ -70,49 +69,49 @@
             </div>
             <div class="sc_grey-box">
                 <div class="sc_box-label">
-					<?= __( 'Job Location', 'structured-content' ) ?>
+					<?php echo __( 'Job Location', 'structured-content' ) ?>
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?= __( 'Street', 'structured-content' ) ?>
+						<?php echo __( 'Street', 'structured-content' ) ?>
                     </div>
                     <div class="wp-block-structured-content-job__streetAddress">
-						<?= $atts['street_address'] ?>
+						<?php echo $atts['street_address'] ?>
                     </div>
                 </div>
                 <div class="sc_row">
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?= __( 'Postal Code', 'structured-content' ) ?>
+							<?php echo __( 'Postal Code', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-job__postalCode">
-							<?= $atts['postal_code'] ?>
+							<?php echo $atts['postal_code'] ?>
                         </div>
                     </div>
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?= __( 'Locality', 'structured-content' ) ?>
+							<?php echo __( 'Locality', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-job__addressLocality">
-							<?= $atts['address_locality'] ?>
+							<?php echo $atts['address_locality'] ?>
                         </div>
                     </div>
                 </div>
                 <div class="sc_row">
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?= __( 'Country ISO Code', 'structured-content' ) ?>
+							<?php echo __( 'Country ISO Code', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-job__addressCountry">
-							<?= $atts['address_country'] ?>
+							<?php echo $atts['address_country'] ?>
                         </div>
                     </div>
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?= __( 'Region ISO Code', 'structured-content' ) ?>
+							<?php echo __( 'Region ISO Code', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-job__addressRegion">
-							<?= $atts['address_region'] ?>
+							<?php echo $atts['address_region'] ?>
                         </div>
                     </div>
                 </div>
@@ -121,11 +120,11 @@
         <div class="sc_row">
             <div class="sc_grey-box">
                 <div class="sc_box-label">
-					<?= __( 'Salary', 'structured-content' ) ?>
+					<?php echo __( 'Salary', 'structured-content' ) ?>
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?= __( 'Unit', 'structured-content' ); ?>
+						<?php echo __( 'Unit', 'structured-content' ); ?>
                     </div>
                     <div class="wp-block-structured-content-job__baseSalary">
 						<?php
@@ -152,29 +151,29 @@
                 <div class="sc_row">
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?= __( 'Currency ISO Code', 'structured-content' ) ?>
+							<?php echo __( 'Currency ISO Code', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-job__currency">
-							<?= $atts['currency_code'] ?>
+							<?php echo $atts['currency_code'] ?>
                         </div>
                     </div>
                     <div class="sc_input-group">
                         <div class="sc_input-label">
-							<?= __( 'Value', 'structured-content' ) ?>
+							<?php echo __( 'Value', 'structured-content' ) ?>
                         </div>
                         <div class="wp-block-structured-content-job__currency">
-							<?= number_format_i18n( $atts['quantitative_value'] ?: 0, 2 ); ?>
+							<?php echo number_format_i18n( $atts['quantitative_value'] ?: 0, 2 ); ?>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="sc_grey-box">
                 <div class="sc_box-label">
-					<?= __( 'Job Meta', 'structured-content' ) ?>
+					<?php echo __( 'Job Meta', 'structured-content' ) ?>
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?= __( 'Employment Type', 'structured-content' ) ?>
+						<?php echo __( 'Employment Type', 'structured-content' ) ?>
                     </div>
                     <div class="wp-block-structured-content-job__employmentType">
 						<?php
@@ -209,10 +208,10 @@
                 </div>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
-						<?= __( 'Valid Through', 'structured-content' ) ?>
+						<?php echo __( 'Valid Through', 'structured-content' ) ?>
                     </div>
                     <div class="wp-block-structured-content-job__validThrough">
-						<?= date( 'd.m.Y', strtotime( $atts['valid_through'] ) ); ?>
+						<?php echo date_i18n( get_option( 'date_format' ), strtotime( $atts['valid_through'] ) ) ?>
                     </div>
                 </div>
             </div>
@@ -223,40 +222,39 @@
   {
 		"@context" : "http://schema.org/",
 		"@type" : "JobPosting",
-		"title" : "<?= $atts['title'] ?>",
-		"description" : "<?= str_replace( '"', '\"', $content ); ?>",
-		"datePosted" : "<?= get_the_date( 'c', get_the_ID() ); ?>",
-		"validThrough" : "<?= date_i18n( 'c', strtotime( $atts['valid_through'] ) ) ?>",
-		"employmentType" : "<?= $atts['employment_type'] ?>",
+		"title" : "<?php echo $atts['title'] ?>",
+		"description" : "<?php echo str_replace( '"', '\"', $content ); ?>",
+		"datePosted" : "<?php echo get_the_date( 'c', get_the_ID() ); ?>",
+		"validThrough" : "<?php echo date_i18n( 'c', strtotime( $atts['valid_through'] ) ) ?>",
+		"employmentType" : "<?php echo $atts['employment_type'] ?>",
 		"hiringOrganization" : {
 			"@type" : "Organization",
-			"name" : "<?= $atts['company_name'] ?>",
-			"sameAs" : "<?= $atts['same_as'] ?>"
+			"name" : "<?php echo $atts['company_name'] ?>",
+			"sameAs" : "<?php echo $atts['same_as'] ?>"
             <?php if ( $atts['logo_id'] ) : ?>
-            ,"logo" : "<?= wp_get_attachment_url( $atts['logo_id'] ) ?>"
+            ,"logo" : "<?php echo wp_get_attachment_url( $atts['logo_id'] ) ?>"
             <?php endif; ?>
 		},
 		"jobLocation" : { "@type" : "Place",
 			"address" : {
 				"@type" : "PostalAddress",
-				"streetAddress" : "<?= $atts['street_address'] ?>",
-				"addressLocality" : "<?= $atts['address_locality'] ?>",
-				"addressRegion" : "<?= $atts['address_region'] ?>",
-				"postalCode" : "<?= $atts['postal_code'] ?>",
-				"addressCountry": "<?= $atts['address_country'] ?>"
+				"streetAddress" : "<?php echo $atts['street_address'] ?>",
+				"addressLocality" : "<?php echo $atts['address_locality'] ?>",
+				"addressRegion" : "<?php echo $atts['address_region'] ?>",
+				"postalCode" : "<?php echo $atts['postal_code'] ?>",
+				"addressCountry": "<?php echo $atts['address_country'] ?>"
 			}
 		}
         <?php if ( $atts['currency_code'] && $atts['quantitative_value'] && $atts['base_salary'] ) : ?>
 		,"baseSalary": {
 			"@type": "MonetaryAmount",
-			"currency": "<?= $atts['currency_code'] ?>",
+			"currency": "<?php echo $atts['currency_code'] ?>",
 			"value": {
 				"@type": "QuantitativeValue",
-				"value": <?= number_format( $atts['quantitative_value'], 2, '.', '' ) ?>,
-				"unitText": "<?= $atts['base_salary'] ?>"
+				"value": <?php echo number_format( $atts['quantitative_value'], 2, '.', '' ) ?>,
+				"unitText": "<?php echo $atts['base_salary'] ?>"
 			}
 		}
         <?php endif; ?>
 	}
-
 </script>

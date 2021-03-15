@@ -8,9 +8,6 @@
  * @author anl
  * @package  Default
  * @date     2019-05-27 01:17
- * @license  http://structured-content.com/license.txt structured-content License
- * @version  GIT: 1.0
- * @link     https://structured-content.com/
  */
 
 
@@ -34,30 +31,18 @@ class StructuredContent_Shortcodes {
 	 * @var StructuredContent_Shortcodes
 	 */
 	private static $instance;
-
-	/**
-	 * Registers the plugin.
-	 */
-	public static function register() {
-		if ( null === self::$instance ) {
-			self::$instance = new StructuredContent_Shortcodes();
-		}
-	}
-
 	/**
 	 * The base URL path (without trailing slash).
 	 *
 	 * @var string $_url
 	 */
 	private $_url;
-
 	/**
 	 * The plugin version.
 	 *
 	 * @var string $_version
 	 */
 	private $_version;
-
 	/**
 	 * The plugin version.
 	 *
@@ -69,6 +54,7 @@ class StructuredContent_Shortcodes {
 	 * The Constructor.
 	 */
 	private function __construct() {
+
 		$this->_version = STRUCTURED_CONTENT_VERSION;
 		$this->_slug    = 'structured-content';
 		$this->_url     = untrailingslashit( plugins_url( '/', dirname( __FILE__ ) ) );
@@ -85,35 +71,27 @@ class StructuredContent_Shortcodes {
 	}
 
 	/**
-	 * Fixes empty Tags in Content of Shortcodes without using wp_autotop
-	 *
-	 * @param $content
-	 *
-	 * @return string
+	 * Registers the plugin.
 	 */
-	public function fix_shortcodes( $content ) {
-		$array   = [
-			'<p>['    => '[',
-			']</p>'   => ']',
-			']<br />' => ']',
-		];
-		$content = strtr( $content, $array );
-
-		return $content;
+	public static function register() {
+		if ( null === self::$instance ) {
+			self::$instance = new StructuredContent_Shortcodes();
+		}
 	}
 
 	static public function multi_faq( $atts, $content = null ) {
 
 		$merged_atts = shortcode_atts(
-			array(
+			[
 				'css_class' => '',
 				'count'     => '1',
 				'html'      => true,
 				'elements'  => [],
-			), $atts );
+			], $atts );
 
 		foreach ( $atts as $key => $merged_att ) {
-			if ( strpos( $key, 'headline' ) !== false || strpos( $key, 'question' ) !== false || strpos( $key, 'answer' ) !== false || strpos( $key, 'image' ) !== false ) {
+			if ( strpos( $key, 'headline' ) !== false || strpos( $key, 'question' ) !== false || strpos( $key,
+					'answer' ) !== false || strpos( $key, 'image' ) !== false ) {
 				$merged_atts['elements'][ explode( '-', $key )[1] ][ substr( $key, 0, strpos( $key, '-' ) ) ] = $merged_att;
 			}
 		}
@@ -122,14 +100,18 @@ class StructuredContent_Shortcodes {
 			if ( ! empty( $element['image'] ) ) {
 				$image_id       = intval( $element['image'] );
 				$image_url      = wp_get_attachment_url( $image_id );
-				$image_thumburl = wp_get_attachment_image_url( $image_id, array( 150, 150 ) );
+				$image_thumburl = wp_get_attachment_image_url( $image_id, [ 150, 150 ] );
 				$image_meta     = wp_get_attachment_metadata( $image_id );
 				if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
 					$merged_atts['elements'][ $key ]['img_url']       = $image_url;
 					$merged_atts['elements'][ $key ]['thumbnail_url'] = $image_thumburl;
-					$merged_atts['elements'][ $key ]['img_size']      = array( $image_meta['width'], $image_meta['height'] );
+					$merged_atts['elements'][ $key ]['img_size']      = [
+						$image_meta['width'],
+						$image_meta['height']
+					];
 					if ( empty( $merged_atts['elements'][ $key ]['img_alt'] ) ) {
-						$merged_atts['elements'][ $key ]['img_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
+						$merged_atts['elements'][ $key ]['img_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt',
+							true );
 					}
 				} else {
 					$merged_atts['elements'][ $key ]['image'] = 0;
@@ -140,7 +122,7 @@ class StructuredContent_Shortcodes {
 		$atts = $merged_atts;
 
 		ob_start();
-		include STRUCTURED_CONTENT_PLUGIN_DIR . 'shortcodes/multi-faq.php';
+		include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/shortcodes/multi-faq.php';
 		$output = ob_get_contents();
 		ob_end_clean();
 
@@ -148,101 +130,175 @@ class StructuredContent_Shortcodes {
 
 	}
 
-	static public function faq( $atts, $content = null ) {
-		$merged_atts = shortcode_atts(
-			array(
-				'css_class'    => '',
-				'question_tag' => 'h2',
-				'elements'     => '',
-			), $atts );
+	static public function shortcode_faq( $atts, $content = null ) {
+	}
 
-		if ( $merged_atts['elements'] === '' ) {
+	static public function faq_item( $atts, $content ) {
+		$atts = shortcode_atts( [
+			'className'         => '',
+			'question'          => '',
+			'imageID'           => 'h2',
+			'imageAlt'          => '',
+			'thumbnailImageUrl' => '',
+			'visible'           => true,
+			'open'              => false,
+		], $atts );
+
+		$json = json_encode( [ 'atts' => $atts, 'content' => $content ] );
+
+		return $json;
+	}
+
+	static public function faq( $atts, $content = null ) {
+
+		if ( ! array_key_exists( 'version', $atts ) ) {
+
 
 			$merged_atts = shortcode_atts(
 				[
-					'css_class' => '',
-					'headline'  => 'h2',
-					'img'       => 0,
-					'img_alt'   => '',
-					'question'  => '',
-					'answer'    => '',
-					'html'      => 'true',
-					'elements'  => '',
+					'css_class'    => '',
+					'question_tag' => 'h2',
+					'elements'     => '',
 				], $atts );
 
-			if ( ! empty( $merged_atts['img'] ) ) {
-				$image_id       = intval( $merged_atts['img'] );
-				$image_url      = wp_get_attachment_url( $image_id );
-				$image_thumburl = wp_get_attachment_image_url( $image_id, array( 150, 150 ) );
-				$image_meta     = wp_get_attachment_metadata( $image_id );
-				if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
-					$merged_atts['img_url']       = $image_url;
-					$merged_atts['thumbnail_url'] = $image_thumburl;
-					$merged_atts['img_size']      = array( $image_meta['width'], $image_meta['height'] );
-					if ( empty( $merged_atts['img_alt'] ) ) {
-						$merged_atts['img_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
-					}
-				} else {
-					$merged_atts['img'] = 0;
-				}
-			}
-			$merged_atts['headline_open_tag']  = '<' . $merged_atts["headline"] . '>';
-			$merged_atts['headline_close_tag'] = '</' . $merged_atts["headline"] . '>';
 
-			$atts = $merged_atts;
+			if ( $merged_atts['elements'] === '' ) {
 
-			if ( isset( $atts['description'] ) && $atts['description'] !== '' ) {
-				$content = $atts['description'];
-			}
+				$merged_atts = shortcode_atts(
+					[
+						'css_class' => '',
+						'headline'  => 'h2',
+						'img'       => 0,
+						'img_alt'   => '',
+						'question'  => '',
+						'answer'    => '',
+						'html'      => 'true',
+						'elements'  => '',
+					], $atts );
 
-			ob_start();
-			include STRUCTURED_CONTENT_PLUGIN_DIR . 'shortcodes/faq-deprecated.php';
-			$output = ob_get_contents();
-			ob_end_clean();
-
-			return $output;
-
-		} else {
-
-			if ( ! is_array( $merged_atts['elements'] ) ) {
-				$a                       = str_replace( "'", '"', $merged_atts['elements'] );
-				$a                       = unserialize( $a );
-				$merged_atts['elements'] = $a;
-			}
-
-			foreach ( $merged_atts['elements'] as $key => $element ) {
-				if ( ! empty( $element['imageID'] ) ) {
-					$image_id       = intval( $element['imageID'] );
+				if ( ! empty( $merged_atts['img'] ) ) {
+					$image_id       = intval( $merged_atts['img'] );
 					$image_url      = wp_get_attachment_url( $image_id );
-					$image_thumburl = wp_get_attachment_image_url( $image_id, array( 150, 150 ) );
+					$image_thumburl = wp_get_attachment_image_url( $image_id, [ 150, 150 ] );
 					$image_meta     = wp_get_attachment_metadata( $image_id );
 					if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
-						$merged_atts['elements'][ $key ]['img_url']       = $image_url;
-						$merged_atts['elements'][ $key ]['thumbnail_url'] = $image_thumburl;
-						$merged_atts['elements'][ $key ]['img_size']      = array( $image_meta['width'], $image_meta['height'] );
-						if ( empty( $merged_atts['elements'][ $key ]['img_alt'] ) ) {
-							$merged_atts['elements'][ $key ]['img_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
+						$merged_atts['img_url']       = $image_url;
+						$merged_atts['thumbnail_url'] = $image_thumburl;
+						$merged_atts['img_size']      = [ $image_meta['width'], $image_meta['height'] ];
+						if ( empty( $merged_atts['img_alt'] ) ) {
+							$merged_atts['img_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 						}
 					} else {
-						$merged_atts['elements'][ $key ]['img'] = 0;
+						$merged_atts['img'] = 0;
 					}
 				}
+				$merged_atts['headline_open_tag']  = '<' . $merged_atts["headline"] . '>';
+				$merged_atts['headline_close_tag'] = '</' . $merged_atts["headline"] . '>';
+
+				$atts = $merged_atts;
+
+				if ( isset( $atts['description'] ) && $atts['description'] !== '' ) {
+					$content = $atts['description'];
+				}
+
+				ob_start();
+				include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/shortcodes/faq-deprecated.php';
+				$output = ob_get_contents();
+				ob_end_clean();
+
+				return $output;
+
+			} else {
+
+				if ( ! is_array( $merged_atts['elements'] ) ) {
+					$a                       = str_replace( "'", '"', $merged_atts['elements'] );
+					$a                       = unserialize( $a );
+					$merged_atts['elements'] = $a;
+				}
+
+				foreach ( $merged_atts['elements'] as $key => $element ) {
+					if ( ! empty( $element['imageID'] ) ) {
+						$image_id       = intval( $element['imageID'] );
+						$image_url      = wp_get_attachment_url( $image_id );
+						$image_thumburl = wp_get_attachment_image_url( $image_id, [ 150, 150 ] );
+						$image_meta     = wp_get_attachment_metadata( $image_id );
+						if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
+							$merged_atts['elements'][ $key ]['img_url']       = $image_url;
+							$merged_atts['elements'][ $key ]['thumbnail_url'] = $image_thumburl;
+							$merged_atts['elements'][ $key ]['img_size']      = [
+								$image_meta['width'],
+								$image_meta['height']
+							];
+							if ( empty( $merged_atts['elements'][ $key ]['img_alt'] ) ) {
+								$merged_atts['elements'][ $key ]['img_alt'] = get_post_meta( $image_id,
+									'_wp_attachment_image_alt', true );
+							}
+						} else {
+							$merged_atts['elements'][ $key ]['img'] = 0;
+						}
+					}
+				}
+
+				$atts = $merged_atts;
+
+				ob_start();
+				include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/shortcodes/faq.php';
+				$output = ob_get_contents();
+				ob_end_clean();
+
+				return $output;
+			}
+		} else {
+
+			$temp_content = preg_split( "/(\r\n|\r|\n)/", $content, - 1, PREG_SPLIT_NO_EMPTY );
+			$elements     = [];
+
+			foreach ( $temp_content as $key => $value ) {
+				$elements[] = json_decode( $value );
 			}
 
-			$atts = $merged_atts;
+			$atts = shortcode_atts( [
+				'css_class' => '',
+				'title_tag' => 'h2',
+				'summary'   => false,
+				'elements'  => $elements
+			], $atts );
+
+			$allowedTags = [
+				'h1',
+				'h2',
+				'h3',
+				'h4',
+				'h5',
+				'h6',
+				'br',
+				'ol',
+				'ul',
+				'li',
+				'a',
+				'p',
+				'p',
+				'div',
+				'b',
+				'strong',
+				'i',
+				'em'
+			];
+
 
 			ob_start();
-			include STRUCTURED_CONTENT_PLUGIN_DIR . 'shortcodes/faq.php';
+			include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/blocks/faq.php';
 			$output = ob_get_contents();
 			ob_end_clean();
 
 			return $output;
 		}
+
 	}
 
 	static public function job( $atts, $content = null ) {
 		$merged_atts = shortcode_atts(
-			array(
+			[
 				'css_class'          => '',
 				'title_tag'          => 'h2',
 				'html'               => 'true',
@@ -261,17 +317,17 @@ class StructuredContent_Shortcodes {
 				'currency_code'      => '',
 				'quantitative_value' => '',
 				'base_salary'        => '',
-			), $atts );
+			], $atts );
 
 		if ( ! empty( $merged_atts['logo_id'] ) ) {
 			$image_id       = intval( $merged_atts['logo_id'] );
 			$image_url      = wp_get_attachment_url( $image_id );
-			$image_thumburl = wp_get_attachment_image_url( $image_id, array( 150, 150 ) );
+			$image_thumburl = wp_get_attachment_image_url( $image_id, [ 150, 150 ] );
 			$image_meta     = wp_get_attachment_metadata( $image_id );
 			if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
 				$merged_atts['logo_url']      = $image_url;
 				$merged_atts['thumbnail_url'] = $image_thumburl;
-				$merged_atts['logo_size']     = array( $image_meta['width'], $image_meta['height'] );
+				$merged_atts['logo_size']     = [ $image_meta['width'], $image_meta['height'] ];
 				if ( empty( $merged_atts['logo_alt'] ) ) {
 					$merged_atts['logo_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 				}
@@ -289,7 +345,7 @@ class StructuredContent_Shortcodes {
 		}
 
 		ob_start();
-		include STRUCTURED_CONTENT_PLUGIN_DIR . 'shortcodes/job.php';
+		include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/shortcodes/job.php';
 		$output = ob_get_contents();
 		ob_end_clean();
 
@@ -299,11 +355,11 @@ class StructuredContent_Shortcodes {
 	static public function event( $atts, $content = null ) {
 
 		$merged_atts = shortcode_atts(
-			array(
+			[
 				'css_class' => '',
 				'title_tag' => 'h2',
 				'elements'  => '',
-			), $atts );
+			], $atts );
 
 		if ( $merged_atts['elements'] === '' ) {
 			$single_atts            = shortcode_atts(
@@ -342,12 +398,12 @@ class StructuredContent_Shortcodes {
 		if ( ! empty( $merged_atts['image_id'] ) ) {
 			$image_id       = intval( $merged_atts['image_id'] );
 			$image_url      = wp_get_attachment_url( $image_id );
-			$image_thumburl = wp_get_attachment_image_url( $image_id, array( 150, 150 ) );
+			$image_thumburl = wp_get_attachment_image_url( $image_id, [ 150, 150 ] );
 			$image_meta     = wp_get_attachment_metadata( $image_id );
 			if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
 				$merged_atts['img_url']       = $image_url;
 				$merged_atts['thumbnail_url'] = $image_thumburl;
-				$merged_atts['img_size']      = array( $image_meta['width'], $image_meta['height'] );
+				$merged_atts['img_size']      = [ $image_meta['width'], $image_meta['height'] ];
 				if ( empty( $merged_atts['img_alt'] ) ) {
 					$merged_atts['img_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 				}
@@ -358,20 +414,24 @@ class StructuredContent_Shortcodes {
 
 		foreach ( $merged_atts['elements'] as $key => $element ) {
 
-			$merged_atts['elements'][ $key ]['status']                = isset($element['status']) && $element['status'] !== '' ? $element['status'] : __( 'EventScheduled' );
-			$merged_atts['elements'][ $key ]['event_attendance_mode'] = isset($element['event_attendance_mode']) && $element['event_attendance_mode'] != '' ? $element['event_attendance_mode'] : __( 'MixedEventAttendanceMode' );
+			$merged_atts['elements'][ $key ]['status']                = isset( $element['status'] ) && $element['status'] !== '' ? $element['status'] : __( 'EventScheduled' );
+			$merged_atts['elements'][ $key ]['event_attendance_mode'] = isset( $element['event_attendance_mode'] ) && $element['event_attendance_mode'] != '' ? $element['event_attendance_mode'] : __( 'MixedEventAttendanceMode' );
 
 			if ( ! empty( $element['image_id'] ) ) {
 				$image_id       = intval( $element['image_id'] );
 				$image_url      = wp_get_attachment_url( $image_id );
-				$image_thumburl = wp_get_attachment_image_url( $image_id, array( 150, 150 ) );
+				$image_thumburl = wp_get_attachment_image_url( $image_id, [ 150, 150 ] );
 				$image_meta     = wp_get_attachment_metadata( $image_id );
 				if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
 					$merged_atts['elements'][ $key ]['img_url']       = $image_url;
 					$merged_atts['elements'][ $key ]['thumbnail_url'] = $image_thumburl;
-					$merged_atts['elements'][ $key ]['img_size']      = array( $image_meta['width'], $image_meta['height'] );
+					$merged_atts['elements'][ $key ]['img_size']      = [
+						$image_meta['width'],
+						$image_meta['height']
+					];
 					if ( empty( $merged_atts['elements'][ $key ]['img_alt'] ) ) {
-						$merged_atts['elements'][ $key ]['img_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
+						$merged_atts['elements'][ $key ]['img_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt',
+							true );
 					}
 				} else {
 					$merged_atts['elements'][ $key ]['img'] = 0;
@@ -386,7 +446,7 @@ class StructuredContent_Shortcodes {
 
 
 		ob_start();
-		include STRUCTURED_CONTENT_PLUGIN_DIR . 'shortcodes/event.php';
+		include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/shortcodes/event.php';
 		$output = ob_get_contents();
 		ob_end_clean();
 
@@ -396,12 +456,14 @@ class StructuredContent_Shortcodes {
 	static public function person( $atts, $content = null ) {
 
 		$merged_atts = shortcode_atts(
-			array(
+			[
 				'css_class'        => '',
 				'html'             => 'true',
 				'person_name'      => '',
+				'alternate_name'   => '',
 				'job_title'        => '',
 				'image_id'         => '',
+				'birthdate'        => '',
 				'email'            => '',
 				'telephone'        => '',
 				'url'              => '',
@@ -416,18 +478,18 @@ class StructuredContent_Shortcodes {
 				'works_for_alt'    => '',
 				'works_for_url'    => '',
 				'works_for_logo'   => '',
-			), $atts );
+			], $atts );
 
 		if ( ! empty( $merged_atts['image_id'] ) ) {
 			$image_id       = intval( $merged_atts['image_id'] );
 			$image_url      = wp_get_attachment_url( $image_id );
-			$image_thumburl = wp_get_attachment_image_url( $image_id, array( 150, 150 ) );
+			$image_thumburl = wp_get_attachment_image_url( $image_id, [ 150, 150 ] );
 			$image_meta     = wp_get_attachment_metadata( $image_id );
 
 			if ( $image_thumburl !== false && $image_meta !== false && $image_url !== false ) {
 				$merged_atts['image_url']     = $image_url;
 				$merged_atts['thumbnail_url'] = $image_thumburl;
-				$merged_atts['image_size']    = array( $image_meta['width'], $image_meta['height'] );
+				$merged_atts['image_size']    = [ $image_meta['width'], $image_meta['height'] ];
 				if ( empty( $merged_atts['image_alt'] ) ) {
 					$merged_atts['image_alt'] = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 				}
@@ -463,13 +525,14 @@ class StructuredContent_Shortcodes {
 			} else {
 				$merged_atts['same_as'] = explode( ",", $atts['same_as'] );
 			}
+		} else {
+			$merged_atts['same_as'] = [];
 		}
 
 		$atts = $merged_atts;
 
-
 		ob_start();
-		include STRUCTURED_CONTENT_PLUGIN_DIR . 'shortcodes/person.php';
+		include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/shortcodes/person.php';
 		$output = ob_get_contents();
 		ob_end_clean();
 
@@ -478,11 +541,11 @@ class StructuredContent_Shortcodes {
 
 	static public function course( $atts, $content = null ) {
 		$merged_atts = shortcode_atts(
-			array(
+			[
 				'css_class' => '',
 				'title_tag' => 'h2',
 				'elements'  => '',
-			), $atts );
+			], $atts );
 
 		if ( $merged_atts['elements'] === '' ) {
 			$single_atts            = shortcode_atts(
@@ -505,12 +568,30 @@ class StructuredContent_Shortcodes {
 		$atts = $merged_atts;
 
 		ob_start();
-		include STRUCTURED_CONTENT_PLUGIN_DIR . 'shortcodes/course.php';
+		include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/shortcodes/course.php';
 		$output = ob_get_contents();
 		ob_end_clean();
 
 		return $output;
 
+	}
+
+	/**
+	 * Fixes empty Tags in Content of Shortcodes without using wp_autotop
+	 *
+	 * @param $content
+	 *
+	 * @return string
+	 */
+	public function fix_shortcodes( $content ) {
+		$array   = [
+			'<p>['    => '[',
+			']</p>'   => ']',
+			']<br />' => ']',
+		];
+		$content = strtr( $content, $array );
+
+		return $content;
 	}
 
 }
