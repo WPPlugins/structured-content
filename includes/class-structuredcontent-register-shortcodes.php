@@ -130,9 +130,6 @@ class StructuredContent_Shortcodes {
 
 	}
 
-	static public function shortcode_faq( $atts, $content = null ) {
-	}
-
 	static public function faq_item( $atts, $content ) {
 		$atts = shortcode_atts( [
 			'className'         => '',
@@ -297,6 +294,7 @@ class StructuredContent_Shortcodes {
 	}
 
 	static public function job( $atts, $content = null ) {
+
 		$merged_atts = shortcode_atts(
 			[
 				'css_class'          => '',

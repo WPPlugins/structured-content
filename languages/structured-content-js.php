@@ -141,7 +141,9 @@ $strings =
 			
 			altName : "' . esc_js( __( 'Alternate Name', 'structured-content' ) ) . '",
 			
-			companyNamePlaceholder : "' . esc_js( __( 'Company Name', 'structured-content' ) ) . '",
+			companyName : "' . esc_js( __( 'Company Name', 'structured-content' ) ) . '",
+			
+			companyNamePlaceholder : "' . esc_js( __( 'Enter the name of the company', 'structured-content' ) ) . '",
 			
 			sameAsHeadline : "' . esc_js( __( 'Same as', 'structured-content' ) ) . '",
 			

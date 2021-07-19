@@ -7,16 +7,20 @@ import {
   findNextFreeID,
   removeElement,
 } from '../../util/helper.jsx';
-import SC_Button from '../../components/scButtons/index.jsx';
-import InfoLabel from '../../components/infoLabel/index.jsx';
-import VisibleLabel from '../../components/visibleLabel/index.jsx';
+
+import SC_Button from '../../components/sc-buttons/index.jsx';
+import InfoLabel from '../../components/info-label/index.jsx';
+import VisibleLabel from '../../components/visible-label/index.jsx';
+import DatetimeDropdown from '../../components/datetime-dropdown/index.jsx';
 
 /**
  /* WordPress dependencies
  */
 
-const {__, _x} = wp.i18n; // Import __() from wp.i18n
+const {__, _x} = wp.i18n;
+
 const {Fragment} = wp.element;
+
 const {
   RichText,
   PlainText,
@@ -25,15 +29,15 @@ const {
   InspectorControls,
   BlockControls,
 } = wp.blockEditor;
+
 const {
   PanelRow,
   PanelBody,
   SelectControl,
   TextControl,
-  TimePicker,
 } = wp.components;
+
 const {registerBlockType} = wp.blocks;
-const {__experimentalGetSettings} = wp.date;
 
 /* Block constants
 */
@@ -113,16 +117,6 @@ registerBlockType(`structured-content/${name}`, {
       css_class,
       visible,
     } = attributes;
-
-    const settings = __experimentalGetSettings();
-
-    // To know if the current timezone is a 12 hour time with look for an "a" in the time format.
-    // We also make sure this a is not escaped by a "/".
-    const is12HourTime = /a(?!\\)/i.test(
-        settings.formats.time.toLowerCase() // Test only the lower case a
-            .replace(/\\\\/g, '') // Replace "//" with empty strings
-            .split('').reverse().join(''), // Reverse the string and test for "a" not followed by a slash
-    );
 
     function onImageSelect(imageObject, index) {
       setAttributes(
@@ -306,7 +300,7 @@ registerBlockType(`structured-content/${name}`, {
                           'Give the event a name.',
                           'structured-content')}
                       value={data.title}
-                      className='wp-block-structured-content-event__title title'
+                      className="wp-block-structured-content-event__title title"
                       tag={title_tag}
                       onChange={
                         (value) => (setAttributes(
@@ -349,7 +343,7 @@ registerBlockType(`structured-content/${name}`, {
                         'Describe the event for the visitors',
                         'structured-content')}
                     value={data.description}
-                    className='wp-block-structured-content-event__text'
+                    className="wp-block-structured-content-event__text"
                     onChange={(value) => (setAttributes(
                         elements[index] = {
                           ...elements[index],
@@ -376,7 +370,7 @@ registerBlockType(`structured-content/${name}`, {
                             'structured-content')}
                         value={data.event_location}
                         type="text"
-                        className='wp-block-structured-content-event__location'
+                        className="wp-block-structured-content-event__location"
                         onChange={(value) => (setAttributes(
                             elements[index] = {
                               ...elements[index],
@@ -410,16 +404,22 @@ registerBlockType(`structured-content/${name}`, {
                           'When should the event originally take place?',
                           'structured-content')}
                     </div>
-                    <TimePicker
-                        currentTime={data.prev_start_date}
-                        onChange={(value) => (setAttributes(
-                            elements[index] = {
-                              ...elements[index],
-                              prev_start_date: value,
-                            },
-                        ))}
-                        is12Hour={is12HourTime}
-                    />
+                    <DatetimeDropdown
+                        value={data.prev_start_date}
+                        placeholder={
+                          _x('Select Previous Start Date',
+                              'When does the event take place?',
+                              'structured-content',
+                          )
+                        }
+                        onChange={
+                          (value) => (setAttributes(
+                              elements[index] = {
+                                ...elements[index],
+                                prev_start_date: value,
+                              },
+                          ))
+                        }/>
                   </div>
                   }
                   <div className="sc_input-group">
@@ -427,33 +427,44 @@ registerBlockType(`structured-content/${name}`, {
                       {_x('Start Date', 'When does the event take place?',
                           'structured-content')}
                     </div>
-
-                    <TimePicker
-                        currentTime={data.start_date}
-                        onChange={(value) => (setAttributes(
-                            elements[index] = {
-                              ...elements[index],
-                              start_date: value,
-                            },
-                        ))}
-                        is12Hour={is12HourTime}
-                    />
+                    <DatetimeDropdown
+                        value={data.start_date}
+                        placeholder={
+                          _x('Select Start Date',
+                              'When does the event take place?',
+                              'structured-content',
+                          )
+                        }
+                        onChange={
+                          (value) => (setAttributes(
+                              elements[index] = {
+                                ...elements[index],
+                                start_date: value,
+                              },
+                          ))
+                        }/>
                   </div>
                   <div className="sc_input-group">
                     <div className="sc_input-label">
                       {_x('End Date', 'When does the event end?',
                           'structured-content')}
                     </div>
-                    <TimePicker
-                        currentTime={data.end_date}
-                        onChange={(value) => (setAttributes(
-                            elements[index] = {
-                              ...elements[index],
-                              end_date: value,
-                            },
-                        ))}
-                        is12Hour={is12HourTime}
-                    />
+                    <DatetimeDropdown
+                        value={data.end_date}
+                        placeholder={
+                          _x('Select End Date',
+                              'When does the event take place?',
+                              'structured-content',
+                          )
+                        }
+                        onChange={
+                          (value) => (setAttributes(
+                              elements[index] = {
+                                ...elements[index],
+                                end_date: value,
+                              },
+                          ))
+                        }/>
                   </div>
                 </div>
                 <div className="sc_grey-box">
@@ -594,7 +605,7 @@ registerBlockType(`structured-content/${name}`, {
                               'structured-content')}
                         </div>
                         <TextControl
-                            placeholder={__('CA', 'structured-content')}
+                            placeholder={__('US-CA', 'structured-content')}
                             type="text"
                             value={data.address_region}
                             className="wp-block-structured-content-job__address_region"
@@ -745,16 +756,22 @@ registerBlockType(`structured-content/${name}`, {
                           'From when are the event tickets valid?',
                           'structured-content')}
                     </div>
-                    <TimePicker
-                        currentTime={data.offer_valid_from}
-                        onChange={(value) => (setAttributes(
-                            elements[index] = {
-                              ...elements[index],
-                              offer_valid_from: value,
-                            },
-                        ))}
-                        is12Hour={is12HourTime}
-                    />
+                    <DatetimeDropdown
+                        value={data.offer_valid_from}
+                        placeholder={
+                          _x('Select Valid From',
+                              'When does the event take place?',
+                              'structured-content',
+                          )
+                        }
+                        onChange={
+                          (value) => (setAttributes(
+                              elements[index] = {
+                                ...elements[index],
+                                offer_valid_from: value,
+                              },
+                          ))
+                        }/>
                   </div>
                 </div>
               </div>
@@ -784,25 +801,22 @@ registerBlockType(`structured-content/${name}`, {
             <Fragment>
               <InspectorControls>
                 <PanelBody>
-                  <PanelRow>
-                    <SelectControl
-                        label={_x('Title tag',
-                            'Select the tag of the event title.',
-                            'structured-content')}
-                        value={title_tag}
-                        className="w-100"
-                        options={[
-                          {label: 'H2', value: 'h2'},
-                          {label: 'H3', value: 'h3'},
-                          {label: 'H4', value: 'h4'},
-                          {label: 'H5', value: 'h5'},
-                          {label: 'p', value: 'p'},
-                        ]}
-                        onChange={(title_tag) => {
-                          setAttributes({title_tag: title_tag});
-                        }}
-                    />
-                  </PanelRow>
+                  <SelectControl
+                      label={_x('Title tag',
+                          'Select the tag of the event title.',
+                          'structured-content')}
+                      value={title_tag}
+                      options={[
+                        {label: 'H2', value: 'h2'},
+                        {label: 'H3', value: 'h3'},
+                        {label: 'H4', value: 'h4'},
+                        {label: 'H5', value: 'h5'},
+                        {label: 'p', value: 'p'},
+                      ]}
+                      onChange={(title_tag) => {
+                        setAttributes({title_tag: title_tag});
+                      }}
+                  />
                   <PanelRow>
                     <TextControl
                         label={_x('CSS class',

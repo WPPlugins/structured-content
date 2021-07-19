@@ -2,9 +2,9 @@
  * Internal dependencies
  */
 import {iconColor, icons} from '../../../util/icons.jsx';
-import SC_Button from '../../../components/scButtons/index.jsx';
-import VisibleLabel from '../../../components/visibleLabel/index.jsx';
-import OpenLabel from '../../../components/openLabel/index.jsx';
+import SC_Button from '../../../components/sc-buttons/index.jsx';
+import VisibleLabel from '../../../components/visible-label/index.jsx';
+import OpenLabel from '../../../components/open-label/index.jsx';
 
 /**
  * WordPress dependencies
@@ -170,7 +170,7 @@ registerBlockType(`structured-content/${name}`, {
                     placeholder={_x('Enter Your Question here',
                         'Research a meaningful question', 'structured-content')}
                     value={question}
-                    className='wp-block-structured-content-faq__title question'
+                    className="wp-block-structured-content-faq__title question"
                     tag={title_tag}
                     onChange={(question) => setAttributes(
                         {'question': question})}
@@ -192,11 +192,17 @@ registerBlockType(`structured-content/${name}`, {
                       )}
                   />
                   :
-                  <figure style={{position: 'relative'}}>
+                  <figure className="sc_fs_faq__figure" style={{
+                    position: 'relative',
+                    marginRight: 0,
+                    marginTop: 0,
+                  }}>
                     <a href="#" title={imageAlt}>
-                      <img itemProp="image" src={thumbnailImageUrl}
-                           alt={imageAlt}
-                           style={{marginRight: '-1em', marginTop: 0}}/>
+                      <img
+                          itemProp="image"
+                          src={thumbnailImageUrl}
+                          alt={imageAlt}
+                      />
                     </a>
                     <SC_Button action={onRemoveImage}
                                className="delete no-margin-top">

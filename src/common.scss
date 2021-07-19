@@ -51,7 +51,6 @@ $light-green: #DAF1E8;
 
   img {
     margin-bottom: 1em;
-    margin-top: -1em;
   }
 
   .sc_row {
@@ -126,9 +125,19 @@ $light-green: #DAF1E8;
 }
 
 @media (min-width: 469px) {
-  .sc_card img {
+  .sc_fs_faq__figure {
     float: right;
     margin-left: 1em;
+    margin-bottom: 1em;
+
+    a {
+      display: block;
+
+      img {
+        margin-bottom: 0;
+      }
+
+    }
   }
 }
 
@@ -178,13 +187,28 @@ i.mce-ico.mce-i-structured-content {
 
 .entry-content .sc_fs_faq summary,
 .sc_fs_faq summary {
+
   &:focus {
     outline: none;
   }
 
   * {
     margin: 0;
-    display: inline-block;
+    display: inline;
     padding: 0;
   }
+
+  + div {
+
+    // TODO: Fix Overflow stop float
+
+    margin-top: 1em;
+    overflow: hidden;
+
+    img {
+      margin-top: 0;
+    }
+
+  }
+
 }

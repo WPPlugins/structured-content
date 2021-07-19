@@ -24,7 +24,7 @@ foreach ( $atts['elements'] as $element ) {
 		<?php } ?>
         <div>
 			<?php if ( $element->atts->thumbnailImageUrl ) { ?>
-                <figure>
+                <figure class="sc_fs_faq__figure">
                     <a
                             href="<?php echo $element->atts->thumbnailImageUrl ?>"
                             title="<?php echo $element->atts->imageAlt ?>"

@@ -340,13 +340,12 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === 'true' ) : ?>
         <?php if ( isset( $atts['same_as'] ) && count( $atts['same_as'] ) > 0 ) { ?>
         "sameAs" : [
             <?php foreach ( $atts['same_as'] as $link => $url ) :
-		echo '"' . $url . '"';
-		echo $link !== count( $atts['same_as'] ) - 1 ? ", \n" : " \n";
-	endforeach; ?>
-        ]
+                echo '"' . $url . '"';
+                echo $link !== count( $atts['same_as'] ) - 1 ? ", \n" : " \n";
+            endforeach; ?>
+            ],
         <?php } ?>
         <?php if ( isset( $atts['works_for_name'] ) && ! empty( $atts['works_for_name'] ) ) { ?>
-        ,
         "worksFor": {
             "@type": "Organization",
             "name": "<?php echo $atts['works_for_name'] ?>"

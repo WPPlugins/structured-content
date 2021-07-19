@@ -3,9 +3,9 @@
  */
 import {iconColor, icons} from '../../util/icons.jsx';
 import {findNextFreeID, removeElement} from '../../util/helper.jsx';
-import SC_Button from '../../components/scButtons/index.jsx';
-import InfoLabel from '../../components/infoLabel/index.jsx';
-import VisibleLabel from '../../components/visibleLabel/index.jsx';
+import SC_Button from '../../components/sc-buttons/index.jsx';
+import InfoLabel from '../../components/info-label/index.jsx';
+import VisibleLabel from '../../components/visible-label/index.jsx';
 
 /* WordPress dependencies
 /*/
@@ -150,7 +150,7 @@ registerBlockType(`structured-content/${name}`, {
                           'Give the course a name.',
                           'structured-content')}
                       value={data.title}
-                      className='wp-block-structured-content-course__title'
+                      className="wp-block-structured-content-course__title"
                       tag={title_tag}
                       keepplaceholderonfocus="true"
                       onChange={(value) => (setAttributes(
@@ -165,7 +165,7 @@ registerBlockType(`structured-content/${name}`, {
                         'structured-content')}
                     value={data.description}
                     keepplaceholderonfocus="true"
-                    className='wp-block-structured-content-course__description'
+                    className="wp-block-structured-content-course__description"
                     onChange={(value) => (setAttributes(
                         elements[index] = {
                           ...elements[index],
@@ -247,25 +247,22 @@ registerBlockType(`structured-content/${name}`, {
             <Fragment>
               <InspectorControls>
                 <PanelBody>
-                  <PanelRow>
-                    <SelectControl
-                        label={_x('Title tag',
-                            'Select a tag of the course title.',
-                            'structured-content')}
-                        value={title_tag}
-                        className="w-100"
-                        options={[
-                          {label: 'H2', value: 'h2'},
-                          {label: 'H3', value: 'h3'},
-                          {label: 'H4', value: 'h4'},
-                          {label: 'H5', value: 'h5'},
-                          {label: 'p', value: 'p'},
-                        ]}
-                        onChange={(title_tag) => {
-                          setAttributes({title_tag: title_tag});
-                        }}
-                    />
-                  </PanelRow>
+                  <SelectControl
+                      label={_x('Title tag',
+                          'Select a tag of the course title.',
+                          'structured-content')}
+                      value={title_tag}
+                      options={[
+                        {label: 'H2', value: 'h2'},
+                        {label: 'H3', value: 'h3'},
+                        {label: 'H4', value: 'h4'},
+                        {label: 'H5', value: 'h5'},
+                        {label: 'p', value: 'p'},
+                      ]}
+                      onChange={(title_tag) => {
+                        setAttributes({title_tag: title_tag});
+                      }}
+                  />
                   <PanelRow>
                     <TextControl
                         label={_x('CSS class',

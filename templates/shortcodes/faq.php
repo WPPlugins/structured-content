@@ -17,7 +17,7 @@ foreach ( $atts['elements'] as $element ) {
 				<?php echo '<' . $atts["question_tag"] . '>' . $element['question'] . '</' . $atts["question_tag"] . '>'; ?>
                 <div>
 					<?php if ( ! empty( $element['imageID'] ) ) : ?>
-                        <figure>
+                        <figure class="sc_fs_faq__figure">
                             <a href="<?php echo $element['img_url']; ?>" title="<?php echo $element['img_alt']; ?>">
                                 <img src="<?php echo $element['thumbnail_url']; ?>"
                                      alt="<?php echo $element['img_alt']; ?>"/>

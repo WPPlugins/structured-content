@@ -1,7 +1,9 @@
 import {$, datetimeLocalSupported} from '../util';
 
 export default function(editor) {
-  let postfixDateLabel = datetimeLocalSupported() ? '' : '(Format: 2019-08-22)',
+  let postfixDateLabel = datetimeLocalSupported() ?
+      '' :
+      '(Format: 2019-08-22, 12:45)',
       minWidth = datetimeLocalSupported() ? 500 : 800;
   return {
     text: editor.getLang('wpsc.eventButtonText', 'Event'),
@@ -206,7 +208,7 @@ export default function(editor) {
             name: 'addressRegion',
             label: editor.getLang('wpsc.regionCode', 'Region ISO Code'),
             value: '',
-            placeholder: editor.getLang('wpsc.regionCodePlaceholder', 'CA'),
+            placeholder: editor.getLang('wpsc.regionCodePlaceholder', 'US-CA'),
           },
           {
             type: 'container',

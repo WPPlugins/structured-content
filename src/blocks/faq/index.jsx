@@ -2,8 +2,8 @@
  * Internal dependencies
  */
 import {iconColor, icons} from '../../util/icons.jsx';
-import SC_Button from '../../components/scButtons/index.jsx';
-import InfoLabel from '../../components/infoLabel/index.jsx';
+import SC_Button from '../../components/sc-buttons/index.jsx';
+import InfoLabel from '../../components/info-label/index.jsx';
 
 /**
  * WordPress dependencies
@@ -144,24 +144,21 @@ registerBlockType(`structured-content/${name}`, {
             <Fragment>
               <InspectorControls>
                 <PanelBody>
-                  <PanelRow>
-                    <SelectControl
-                        label={_x('Title tag', 'Select a tag of the FAQ title.',
-                            'structured-content')}
-                        value={title_tag}
-                        className="w-100"
-                        options={[
-                          {label: 'H2', value: 'h2'},
-                          {label: 'H3', value: 'h3'},
-                          {label: 'H4', value: 'h4'},
-                          {label: 'H5', value: 'h5'},
-                          {label: 'p', value: 'p'},
-                        ]}
-                        onChange={(title_tag) => {
-                          setAttributes({title_tag: title_tag});
-                        }}
-                    />
-                  </PanelRow>
+                  <SelectControl
+                      label={_x('Title tag', 'Select a tag of the FAQ title.',
+                          'structured-content')}
+                      value={title_tag}
+                      options={[
+                        {label: 'H2', value: 'h2'},
+                        {label: 'H3', value: 'h3'},
+                        {label: 'H4', value: 'h4'},
+                        {label: 'H5', value: 'h5'},
+                        {label: 'p', value: 'p'},
+                      ]}
+                      onChange={(title_tag) => {
+                        setAttributes({title_tag: title_tag});
+                      }}
+                  />
                   <PanelRow>
                     <TextControl
                         label={_x('CSS class',

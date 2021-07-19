@@ -21,7 +21,7 @@
 			?>
             <div>
 				<?php if ( ! empty( $atts['img'] ) ) : ?>
-                    <figure>
+                    <figure class="sc_fs_faq__figure">
                         <a href="<?php echo $atts['img_url']; ?>" title="<?php echo $atts['img_alt']; ?>">
                             <img src="<?php echo $atts['thumbnail_url']; ?>" alt="<?php echo $atts['img_alt']; ?>"/>
                         </a>

@@ -2,10 +2,11 @@
  * Internal dependencies
  */
 import {iconColor, icons} from '../../util/icons.jsx';
-import SC_Button from '../../components/scButtons/index.jsx';
-import InfoLabel from '../../components/infoLabel/index.jsx';
-import VisibleLabel from '../../components/visibleLabel/index.jsx';
+import SC_Button from '../../components/sc-buttons/index.jsx';
+import InfoLabel from '../../components/info-label/index.jsx';
+import VisibleLabel from '../../components/visible-label/index.jsx';
 import {findNextFreeID, removeElement} from '../../util/helper.jsx';
+import DateDropdown from '../../components/date-dropdown/index.jsx';
 
 /**
  /* WordPress dependencies
@@ -435,7 +436,7 @@ registerBlockType(`structured-content/${name}`, {
                           type="text"
                           value={alternate_name}
                           placeholder={_x(
-                              'Alternate name.',
+                              'Alternate name',
                               'Concrete alternate name of the person.',
                               'structured-content',
                           )}
@@ -469,8 +470,13 @@ registerBlockType(`structured-content/${name}`, {
                         {_x('Birthdate', 'Birthdate of the person.',
                             'structured-content')}
                       </div>
-                      <TextControl
-                          type="date"
+                      <DateDropdown
+                          placeholder={
+                            _x('Select Birthdate',
+                                'Select Birthdate of the person',
+                                'structured-content',
+                            )
+                          }
                           value={birthdate}
                           onChange={(birthdate) => setAttributes(
                               {birthdate: birthdate})}
@@ -664,7 +670,7 @@ registerBlockType(`structured-content/${name}`, {
                           'structured-content')}
                     </div>
                     <TextControl
-                        placeholder={__('CA', 'structured-content')}
+                        placeholder={__('US-CA', 'structured-content')}
                         type="text"
                         value={address_region}
                         className="wp-block-structured-content-person__address_region"
@@ -728,7 +734,7 @@ registerBlockType(`structured-content/${name}`, {
                         'structured-content')}
                   </div>
                   <TextControl
-                      placeholder={__(
+                      placeholder={_x(
                           'Alternate name',
                           'Enter the alternate name of the company the person works for.',
                           'structured-content',

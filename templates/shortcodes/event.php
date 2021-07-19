@@ -130,7 +130,7 @@ foreach ( $atts['elements'] as $element ) {
 								<?php echo __( 'URL', 'structured-content' ) ?>
                             </div>
                             <div class="wp-block-structured-content-event__online_url">
-								<?php echo $element['online_url'] ?>
+                                <a target="_blank" href="<?php echo $element['online_url'] ?>"><?php echo $element['online_url'] ?></a>
                             </div>
                         </div>
 					<?php } ?>

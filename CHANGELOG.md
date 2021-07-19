@@ -2,6 +2,10 @@
 
 Here we document the development of the plugin and give an outlook on the upcoming version.
 
+## 1.4.6 - 00.00.2021
+
+- 
+
 ## 1.4.5 - 19.02.2020
 
 - [FEATURE] “InnerBlocks” instead of “RichText” in Gutenberg. Goal: already formatted text can be copied into the text

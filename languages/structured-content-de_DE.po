@@ -5,17 +5,15 @@ msgstr ""
 "Project-Id-Version: Structured Content 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/structured-"
 "content\n"
-"POT-Creation-Date: 2021-02-21T12:16:46+00:00\n"
-"PO-Revision-Date: 2021-02-21 13:18+0100\n"
+"POT-Creation-Date: 2021-07-18T19:33:12+00:00\n"
+"PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4.2\n"
-"X-Domain: structured-content\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.0\n"
 
 #. Plugin Name of the plugin
 #: includes/class-structuredcontent-register-tinymce.php:92
@@ -40,7 +38,7 @@ msgstr "Gordon Böhme, Antonio Leutsch"
 msgid "https://wpsc-plugin.com"
 msgstr "https://wpsc-plugin.de"
 
-#: class-structuredcontent.php:79 class-structuredcontent.php:91
+#: class-structuredcontent.php:73 class-structuredcontent.php:85
 msgid "Ahh not so funny Dude?"
 msgstr "Aaah, nicht lustig?"
 
@@ -193,7 +191,7 @@ msgstr "Typ"
 
 #: languages/structured-content-js.php:84 templates/shortcodes/event.php:198
 msgid "Performing Group"
-msgstr "Künstlergruppe"
+msgstr "Gruppe"
 
 #: languages/structured-content-js.php:90
 msgid "John Doe"
@@ -225,7 +223,7 @@ msgid "Ticket Website"
 msgstr "Ticket Website"
 
 #: languages/structured-content-js.php:106
-#: languages/structured-content-js.php:152
+#: languages/structured-content-js.php:154
 msgid "https://your-website.com"
 msgstr "https://domain.de"
 
@@ -288,12 +286,12 @@ msgstr "CSS Klasse"
 msgid "additional css classes ..."
 msgstr "Zusätzliche CSS-Klasse."
 
-#: languages/structured-content-js.php:138 templates/shortcodes/job.php:26
+#: languages/structured-content-js.php:138 templates/shortcodes/job.php:28
 msgid "Company"
-msgstr "Firma"
+msgstr "Arbeitgeber"
 
 #: languages/structured-content-js.php:140 templates/shortcodes/event.php:46
-#: templates/shortcodes/event.php:208 templates/shortcodes/job.php:32
+#: templates/shortcodes/event.php:208 templates/shortcodes/job.php:34
 #: templates/shortcodes/person.php:29
 msgid "Name"
 msgstr "Name"
@@ -308,164 +306,161 @@ msgstr "Alternativer Name"
 msgid "Company Name"
 msgstr "Firmenname"
 
-#: languages/structured-content-js.php:146 templates/shortcodes/person.php:262
-msgid "Same as"
-msgstr "SameAs"
+#: languages/structured-content-js.php:146
+msgid "Enter the name of the company"
+msgstr "Firmennamen eingeben"
 
-#: languages/structured-content-js.php:148
+#: languages/structured-content-js.php:148 templates/shortcodes/person.php:262
+msgid "Same as"
+msgstr "Zugehörige (Profil)Websites"
+
+#: languages/structured-content-js.php:150
 msgid "Website / Social Media"
 msgstr "Website / Social Media"
 
-#: languages/structured-content-js.php:150 templates/shortcodes/course.php:40
-#: templates/shortcodes/job.php:40
+#: languages/structured-content-js.php:152 templates/shortcodes/course.php:40
+#: templates/shortcodes/job.php:42
 msgid "Same as (Website / Social Media)"
-msgstr "SameAs"
+msgstr "Zugehörige (Profil)Websites"
 
-#: languages/structured-content-js.php:154 templates/shortcodes/job.php:72
+#: languages/structured-content-js.php:156 templates/shortcodes/job.php:74
 msgid "Job Location"
 msgstr "Arbeitsort"
 
-#: languages/structured-content-js.php:156 templates/shortcodes/person.php:113
+#: languages/structured-content-js.php:158 templates/shortcodes/person.php:113
 msgid "Telephone"
 msgstr "Telefon"
 
-#: languages/structured-content-js.php:158
+#: languages/structured-content-js.php:160
 msgid "(425) 123-4567"
 msgstr "0345-12345-67"
 
-#: languages/structured-content-js.php:160 templates/shortcodes/event.php:140
-#: templates/shortcodes/job.php:76 templates/shortcodes/person.php:128
+#: languages/structured-content-js.php:162 templates/shortcodes/event.php:140
+#: templates/shortcodes/job.php:78 templates/shortcodes/person.php:128
 msgid "Street"
 msgstr "Straße"
 
-#: languages/structured-content-js.php:162
+#: languages/structured-content-js.php:164
 msgid "Any Street 3A"
 msgstr "Beispielstrasse 3A"
 
-#: languages/structured-content-js.php:164 templates/shortcodes/event.php:149
-#: templates/shortcodes/job.php:85 templates/shortcodes/person.php:137
+#: languages/structured-content-js.php:166 templates/shortcodes/event.php:149
+#: templates/shortcodes/job.php:87 templates/shortcodes/person.php:137
 msgid "Postal Code"
 msgstr "Postleitzahl"
 
-#: languages/structured-content-js.php:166
+#: languages/structured-content-js.php:168
 msgid "Any Postal Code"
 msgstr "06114"
 
-#: languages/structured-content-js.php:168 templates/shortcodes/event.php:157
-#: templates/shortcodes/job.php:93 templates/shortcodes/person.php:145
+#: languages/structured-content-js.php:170 templates/shortcodes/event.php:157
+#: templates/shortcodes/job.php:95 templates/shortcodes/person.php:145
 msgid "Locality"
 msgstr "Ort"
 
-#: languages/structured-content-js.php:170
+#: languages/structured-content-js.php:172
 msgid "Any City"
 msgstr "Musterstadt"
 
-#: languages/structured-content-js.php:172 templates/shortcodes/event.php:167
-#: templates/shortcodes/job.php:103 templates/shortcodes/person.php:155
+#: languages/structured-content-js.php:174 templates/shortcodes/event.php:167
+#: templates/shortcodes/job.php:105 templates/shortcodes/person.php:155
 msgid "Country ISO Code"
 msgstr "Land (ISO Code)"
 
-#: languages/structured-content-js.php:174 dist/blocks.build.js:1
-#: src/blocks/person/index.jsx:651
+#: languages/structured-content-js.php:176 dist/blocks.build.js:1
+#: src/blocks/person/index.jsx:657
 msgid "US"
 msgstr "DE"
 
-#: languages/structured-content-js.php:176 templates/shortcodes/event.php:175
-#: templates/shortcodes/job.php:111 templates/shortcodes/person.php:163
+#: languages/structured-content-js.php:178 templates/shortcodes/event.php:175
+#: templates/shortcodes/job.php:113 templates/shortcodes/person.php:163
 msgid "Region ISO Code"
 msgstr "Region (ISO Code)"
 
-#: languages/structured-content-js.php:178 dist/blocks.build.js:1
-#: src/blocks/person/index.jsx:667
+#: languages/structured-content-js.php:180
 msgid "CA"
 msgstr "DE-ST"
 
-#: languages/structured-content-js.php:180 templates/shortcodes/event.php:253
-#: templates/shortcodes/job.php:154
+#: languages/structured-content-js.php:182 templates/shortcodes/event.php:253
+#: templates/shortcodes/job.php:159
 msgid "Currency ISO Code"
 msgstr "Währung (ISO Code)"
 
-#: languages/structured-content-js.php:182 dist/blocks.build.js:1
+#: languages/structured-content-js.php:184 dist/blocks.build.js:1
 msgid "USD"
 msgstr "EUR"
 
-#: languages/structured-content-js.php:184 templates/shortcodes/job.php:162
+#: languages/structured-content-js.php:186 templates/shortcodes/job.php:167
 msgid "Value"
 msgstr "Wert"
 
-#: languages/structured-content-js.php:186 templates/shortcodes/job.php:172
+#: languages/structured-content-js.php:188 templates/shortcodes/job.php:178
 msgid "Job Meta"
 msgstr "Job-Details"
 
-#: languages/structured-content-js.php:188 templates/shortcodes/job.php:123
+#: languages/structured-content-js.php:190 templates/shortcodes/job.php:126
 msgid "Salary"
 msgstr "Gehalt"
 
-#: languages/structured-content-js.php:190 templates/shortcodes/job.php:127
+#: languages/structured-content-js.php:192 templates/shortcodes/job.php:131
 msgid "Unit"
 msgstr "Einheit"
 
-#: languages/structured-content-js.php:192 templates/shortcodes/job.php:133
+#: languages/structured-content-js.php:194 templates/shortcodes/job.php:137
 msgid "Hourly"
 msgstr "Stündlich"
 
-#: languages/structured-content-js.php:194 templates/shortcodes/job.php:136
+#: languages/structured-content-js.php:196 templates/shortcodes/job.php:140
 msgid "Daily"
 msgstr "Täglich"
 
-#: languages/structured-content-js.php:196 templates/shortcodes/job.php:139
+#: languages/structured-content-js.php:198 templates/shortcodes/job.php:143
 msgid "Weekly"
 msgstr "Wöchentlich"
 
-#: languages/structured-content-js.php:198 templates/shortcodes/job.php:142
+#: languages/structured-content-js.php:200 templates/shortcodes/job.php:146
 msgid "Monthly"
 msgstr "Monatlich"
 
-#: languages/structured-content-js.php:200 templates/shortcodes/job.php:145
+#: languages/structured-content-js.php:202 templates/shortcodes/job.php:149
 msgid "Yearly"
 msgstr "Jährlich"
 
-#: languages/structured-content-js.php:202 templates/shortcodes/job.php:176
+#: languages/structured-content-js.php:204 templates/shortcodes/job.php:183
 msgid "Employment Type"
 msgstr "Beschäftigungsart"
 
-#: languages/structured-content-js.php:204 templates/shortcodes/job.php:182
+#: languages/structured-content-js.php:206 templates/shortcodes/job.php:189
 msgid "Full Time"
 msgstr "Vollzeit"
 
-#: languages/structured-content-js.php:206 templates/shortcodes/job.php:185
+#: languages/structured-content-js.php:208 templates/shortcodes/job.php:192
 msgid "Part Time"
 msgstr "Teilzeit"
 
-#: languages/structured-content-js.php:208 templates/shortcodes/job.php:188
+#: languages/structured-content-js.php:210 templates/shortcodes/job.php:195
 msgid "Contractor"
 msgstr "Auftragnehmer"
 
-#: languages/structured-content-js.php:210 templates/shortcodes/job.php:191
+#: languages/structured-content-js.php:212 templates/shortcodes/job.php:198
 msgid "Temporary"
 msgstr "Befristet"
 
-#: languages/structured-content-js.php:212 templates/shortcodes/job.php:194
+#: languages/structured-content-js.php:214 templates/shortcodes/job.php:201
 msgid "Intern"
 msgstr "Praktikant"
 
-#: languages/structured-content-js.php:214 templates/shortcodes/job.php:197
+#: languages/structured-content-js.php:216 templates/shortcodes/job.php:204
 msgid "Volunteer"
 msgstr "Volontär"
 
-#: languages/structured-content-js.php:216 templates/shortcodes/job.php:200
+#: languages/structured-content-js.php:218 templates/shortcodes/job.php:207
 msgid "Per Diem"
 msgstr "Tageweise"
 
-#: languages/structured-content-js.php:218 templates/shortcodes/job.php:203
+#: languages/structured-content-js.php:220 templates/shortcodes/job.php:210
 msgid "Other"
 msgstr "Andere"
-
-#: languages/structured-content-js.php:220
-#, fuzzy
-#| msgid "Valid Through"
-msgid "Valid Trough"
-msgstr "Gültig bis"
 
 #: languages/structured-content-js.php:222 templates/shortcodes/person.php:23
 msgid "Personal"
@@ -511,7 +506,7 @@ msgstr "Veranstalterinformationen"
 msgid "Provider Name"
 msgstr "Veranstaltername"
 
-#: languages/structured-content-js.php:244 templates/shortcodes/job.php:211
+#: languages/structured-content-js.php:244 templates/shortcodes/job.php:219
 msgid "Valid Through"
 msgstr "Gültig bis"
 
@@ -555,7 +550,7 @@ msgstr "URL"
 msgid "Organisation Website"
 msgstr "URL zur Website des Arbeitgebers"
 
-#: languages/structured-content-js.php:268 templates/shortcodes/job.php:51
+#: languages/structured-content-js.php:268 templates/shortcodes/job.php:53
 #: templates/shortcodes/person.php:239
 msgid "Logo"
 msgstr "Logo"
@@ -627,7 +622,7 @@ msgstr "URL der Online-Veranstaltung"
 #: dist/blocks.build.js:1
 msgctxt "FAQ item title"
 msgid "FAQ Item"
-msgstr "FAQ Element"
+msgstr "FAQ Titel"
 
 #: dist/blocks.build.js:1 src/blocks/faq/index.jsx:38
 msgctxt "faq question"
@@ -642,7 +637,7 @@ msgstr "FAQ – Antwort"
 #: dist/blocks.build.js:1 src/blocks/faq/index.jsx:40
 msgctxt "structured content element faq"
 msgid "structured-content"
-msgstr "structured content"
+msgstr "FAQ-Element"
 
 #: dist/blocks.build.js:1
 msgctxt "Answer the question."
@@ -663,29 +658,27 @@ msgstr "Bild hinzufügen"
 msgid "FAQ"
 msgstr "FAQ"
 
-#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:149
+#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:148
 msgctxt "Select a tag of the FAQ title."
 msgid "Title tag"
-msgstr "Titel tag"
+msgstr "Title tag"
 
-#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:167
-#, fuzzy
-#| msgid "CSS class"
+#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:164
 msgctxt "Assign an optional CSS class for the FAQ block"
 msgid "CSS class"
-msgstr "CSS Klasse"
+msgstr "CSS-Klasse"
 
-#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:172
+#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:169
 msgctxt "Add the CSS class name of the job block."
 msgid "Additional CSS classes"
 msgstr "Zusätzliche CSS-Klasse"
 
-#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:181
+#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:178
 msgctxt "Display summary of the FAQ element."
 msgid "Display as summary element"
 msgstr "Zeigt eine Zusammenfassung des FAQ Elements"
 
-#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:209
+#: dist/blocks.build.js:1 src/blocks/faq/index.jsx:206
 msgctxt "Add another FAQ element."
 msgid "Add One"
 msgstr "Hinzufügen"
@@ -708,7 +701,7 @@ msgstr "Stellenangebot"
 #: dist/blocks.build.js:1
 msgctxt "Structured content element job"
 msgid "structured-content"
-msgstr "structured content"
+msgstr "JOB-Element"
 
 #: dist/blocks.build.js:1
 msgctxt "Choose the employment type of the job offer."
@@ -788,7 +781,7 @@ msgstr "Jährlich"
 #: dist/blocks.build.js:1
 msgctxt "Select a tag of the job title."
 msgid "Title tag"
-msgstr "Titel tag"
+msgstr "Title tag"
 
 #: dist/blocks.build.js:1
 msgctxt "Assign an optional CSS class for the job block"
@@ -813,7 +806,7 @@ msgstr "Hier Stellenbeschreibung eingeben."
 #: dist/blocks.build.js:1
 msgctxt "Details about the company/ job provider."
 msgid "Company"
-msgstr "Firma"
+msgstr "Arbeitgeber"
 
 #: dist/blocks.build.js:1
 msgctxt "Name of the company/ job provider"
@@ -821,9 +814,14 @@ msgid "Name"
 msgstr "Name"
 
 #: dist/blocks.build.js:1
+msgctxt "Name of the company that provides the job."
+msgid "Company Name"
+msgstr "Firmenname"
+
+#: dist/blocks.build.js:1
 msgctxt "Enter a additional profile URL of the job provider."
 msgid "Same as (Website / Social Media)"
-msgstr "SameAs"
+msgstr "Zugehörige (Profil)Websites"
 
 #: dist/blocks.build.js:1
 msgctxt "Online URL of the job."
@@ -890,6 +888,10 @@ msgctxt "Enter the iso code of the region of the job location."
 msgid "Region ISO Code"
 msgstr "Region (ISO Code)"
 
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:673
+msgid "US-CA"
+msgstr "DE-ST"
+
 #: dist/blocks.build.js:1
 msgctxt "Details on the salary of the job offer."
 msgid "Salary"
@@ -926,6 +928,11 @@ msgid "Valid Through"
 msgstr "Gültig bis"
 
 #: dist/blocks.build.js:1
+msgctxt "Until when is the job offer valid?"
+msgid "Select Valid Through"
+msgstr "Datum auswählen"
+
+#: dist/blocks.build.js:1
 msgctxt "Title of the event block"
 msgid "Event"
 msgstr "Veranstaltung"
@@ -936,7 +943,7 @@ msgstr "Veranstaltung"
 
 #: dist/blocks.build.js:1
 msgid "structured-content"
-msgstr "structured content"
+msgstr "EVENT-Element"
 
 #: dist/blocks.build.js:1
 msgctxt "Are you a group or a single person as event performer?"
@@ -1060,13 +1067,28 @@ msgstr "Früheres Startdatum"
 
 #: dist/blocks.build.js:1
 msgctxt "When does the event take place?"
+msgid "Select Previous Start Date"
+msgstr "Vorheriges Startdatum"
+
+#: dist/blocks.build.js:1
+msgctxt "When does the event take place?"
 msgid "Start Date"
 msgstr "Veranstaltungsbeginn"
+
+#: dist/blocks.build.js:1
+msgctxt "When does the event take place?"
+msgid "Select Start Date"
+msgstr "Veranstaltungsbeginn wählen"
 
 #: dist/blocks.build.js:1
 msgctxt "When does the event end?"
 msgid "End Date"
 msgstr "Veranstaltungsende"
+
+#: dist/blocks.build.js:1
+msgctxt "When does the event take place?"
+msgid "Select End Date"
+msgstr "Veranstaltungsende wählen"
 
 #: dist/blocks.build.js:1
 msgctxt "Details about the venue."
@@ -1184,6 +1206,11 @@ msgid "Valid From"
 msgstr "Gültig ab"
 
 #: dist/blocks.build.js:1
+msgctxt "When does the event take place?"
+msgid "Select Valid From"
+msgstr "Gültig ab"
+
+#: dist/blocks.build.js:1
 msgctxt "Select the tag of the event title."
 msgid "Title tag"
 msgstr "Titel tag"
@@ -1198,243 +1225,253 @@ msgctxt "Add the css class name of the event block."
 msgid "additional css classes ..."
 msgstr "Zusätzliche CSS-Klasse."
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:27
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:28
 msgctxt "Person block title"
 msgid "Person"
 msgstr "Person"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:31
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:32
 msgctxt "person search"
 msgid "person search"
 msgstr "Jobsuche"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:32
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:33
 msgctxt "person offer"
 msgid "person offer"
 msgstr "Stellenangebot"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:33
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:34
 msgctxt "structured content element person"
 msgid "structured-content"
-msgstr "structured content"
+msgstr "PERSON-Element"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:263
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:264
 msgctxt "URL to a profile to one of your colleagues."
 msgid "https://xyz.edu/students/alicejones.html"
-msgstr "https://uni.de/mitarbeiter/otto-normal.html"
+msgstr "https://url.de/mitarbeiter/otto-normal.html"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:310
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:311
 msgctxt "Enter a additional profile URL to the person."
 msgid "https://xyz.com/me.html"
 msgstr "https://url.de/ueber-mich.html"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:354
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:355
 msgctxt "Assign an optional CSS class for the person block"
 msgid "CSS class"
-msgstr "CSS Klasse"
+msgstr "CSS-Klasse"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:359
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:360
 msgctxt "Add the CSS class for the person block."
 msgid "Additional CSS classes."
 msgstr "Zusätzliche CSS-Klasse."
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:398
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:399
 msgctxt "Some details about the person."
 msgid "Personal"
 msgstr "Personenangaben"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:411
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:412
 msgctxt "Name of the person."
 msgid "Name"
 msgstr "Name"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:417
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:418
 msgctxt "Enter the name of the person."
 msgid "Please enter your name here."
 msgstr "Bitte Deinen Namen hier eingeben ..."
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:430
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:431
 msgctxt "Enter the alternate name of the person."
 msgid "Alternate Name"
 msgstr "Alternativer Name"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:437
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:438
 msgctxt "Concrete alternate name of the person."
-msgid "Alternate name."
-msgstr "Alternativer Name."
+msgid "Alternate name"
+msgstr "Altern. Firmennamen eintragen"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:450
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:451
 msgctxt "Actual job title of the person"
 msgid "Job Title"
 msgstr "Berufsangaben"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:456
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:457
 msgctxt "Concrete job title of the person."
 msgid "Please enter your job title here."
-msgstr "Hier Titel des Jobs eingeben."
+msgstr "Aktuelle Jobbezeichnung."
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:469
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:470
 msgctxt "Birthdate of the person."
 msgid "Birthdate"
 msgstr "Geburtsdatum"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:483
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:475
+msgctxt "Select Birthdate of the person"
+msgid "Select Birthdate"
+msgstr "Geburtsdatum"
+
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:489
 msgctxt "Image of the person."
 msgid "Image"
 msgstr "Bild hinzufügen"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:512
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:518
 msgctxt "Remove the image of the person."
 msgid "Remove Image"
 msgstr "Bild entfernen"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:497
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:503
 msgctxt "Select image of the person now."
 msgid "Add Image"
 msgstr "Bild hinzufügen"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:525
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:531
 msgctxt "How to get in touch with the person?"
 msgid "Contact"
 msgstr "Kontakt"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:530
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:536
 msgctxt "E-Mail of the person."
 msgid "E-Mail"
 msgstr "E-Mail"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:534
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:540
 msgctxt "Concrete email of the person."
 msgid "jane-doe@xyz.edu"
 msgstr "max@mustermann.de"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:545
-#: src/blocks/person/index.jsx:794
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:551
+#: src/blocks/person/index.jsx:800
 msgctxt "URL to a profile of the person."
 msgid "URL"
 msgstr "URL"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:549
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:555
 msgctxt "Concrete URL of the person."
 msgid "http://www.janedoe.com"
 msgstr "https://www.domain.de"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:564
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:570
 msgctxt "Telephone number of the person."
 msgid "Telephone"
 msgstr "Telefon"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:568
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:574
 msgctxt "Enter concrete telephone number of the person."
 msgid "(425) 123-4567"
 msgstr "0345-12345-67"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:584
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:590
 msgctxt "Address of the person."
 msgid "Address"
 msgstr "Adresse"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:589
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:595
 msgctxt "Insert the street name where the person live."
 msgid "Street"
 msgstr "Straße"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:594
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:600
 msgctxt "The concrete street name where the person live."
 msgid "Any Street 3A"
 msgstr "Beispielstrasse 3A"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:608
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:614
 msgctxt "Insert postal code where the person live."
 msgid "Postal Code"
 msgstr "Postleitzahl"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:613
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:619
 msgctxt "The concrete postal code where the person live."
 msgid "Any postal code"
 msgstr "06114"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:626
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:632
 msgctxt "Enter the place name where the person live."
 msgid "Locality"
 msgstr "Ort"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:631
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:637
 msgctxt "The concrete city name where the person live."
 msgid "Any city"
 msgstr "Musterstadt"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:646
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:652
 msgctxt "Enter the iso code of the country where the person live."
 msgid "Country ISO Code"
 msgstr "Land (ISO Code)"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:662
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:668
 msgctxt "Enter the iso code of the region where the person live."
 msgid "Region ISO Code"
 msgstr "Region (ISO Code)"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:680
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:686
 msgctxt "URL to a profile to one of your colleagues."
 msgid "Colleague"
 msgstr "Kollege"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:686
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:692
 msgctxt "Enter the URL to a profile to one of your colleagues."
 msgid "URL"
 msgstr "URL"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:693
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:699
 msgctxt "Add another colleague."
 msgid "Add One"
 msgstr "Hinzufügen"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:703
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:709
 msgctxt "Details about the workplace of the person."
 msgid "Work"
 msgstr "Arbeitgeber"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:708
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:714
 msgctxt "Name of the company the person works for."
 msgid "Company Name"
 msgstr "Firmenname"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:713
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:719
 msgctxt "Enter the name of the company the person works for."
 msgid "Enter company name."
 msgstr "Firmenname eingeben."
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:726
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:732
 msgctxt "Alternate name of the company the person works for."
 msgid "Alternate Company Name"
 msgstr "Alternativer Firmenname"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:747
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:737
+msgctxt "Enter the alternate name of the company the person works for."
+msgid "Alternate name"
+msgstr "Altern. Firmennamen eintragen"
+
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:753
 msgctxt "URL of the company website the person works for."
 msgid "URL"
 msgstr "URL"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:752
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:758
 msgctxt "Enter URL of the company website the person works for."
 msgid "https://xyz.com"
 msgstr "https://url.de/ueber-mich.html"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:767
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:773
 msgctxt "URL to the logo of the company the person works for."
 msgid "Logo"
 msgstr "Logo"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:772
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:778
 msgctxt "Enter the URL to the logo of the company the person works for."
 msgid "https://xyz.com/logo.jpg"
 msgstr "https://url.de/ueber-mich.html"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:789
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:795
 msgctxt "Profile URL of the person."
 msgid "Same As"
-msgstr "SameAs"
+msgstr "Zugehörige (Profil)Websites"
 
-#: dist/blocks.build.js:1 src/blocks/person/index.jsx:800
+#: dist/blocks.build.js:1 src/blocks/person/index.jsx:806
 msgctxt "Add another URL to a profile of the person."
 msgid "Add One"
 msgstr "Hinzufügen"
@@ -1442,7 +1479,7 @@ msgstr "Hinzufügen"
 #: dist/blocks.build.js:1
 msgctxt "Title of the course."
 msgid "Course"
-msgstr "Kurse"
+msgstr "Kursname"
 
 #: dist/blocks.build.js:1
 msgid "course"
@@ -1461,12 +1498,12 @@ msgstr "Hier Kursbeschreibung eingeben."
 #: dist/blocks.build.js:1
 msgctxt "Add details of the course provider."
 msgid "Provider Information"
-msgstr "Veranstalterinformationen"
+msgstr "Anbieterinformationen"
 
 #: dist/blocks.build.js:1
 msgctxt "Name of the course provider"
 msgid "Provider Name"
-msgstr "Veranstaltername"
+msgstr "Anbietername"
 
 #: dist/blocks.build.js:1
 msgctxt "Concrete name of the course provider."
@@ -1476,12 +1513,12 @@ msgstr "Max Mustermann"
 #: dist/blocks.build.js:1
 msgctxt "Select a tag of the course title."
 msgid "Title tag"
-msgstr "Titel tag"
+msgstr "Title tag"
 
 #: dist/blocks.build.js:1
 msgctxt "Assign an optional CSS class for the course block"
 msgid "CSS class"
-msgstr "CSS Klasse"
+msgstr "CSS-Klasse"
 
 #: dist/blocks.build.js:1
 msgctxt "Add the css class name of the course block."
@@ -1492,6 +1529,15 @@ msgstr "Optionale CSS-Klasse."
 msgctxt "Add a additional course."
 msgid "Add one"
 msgstr "Hinzufügen"
+
+#~ msgctxt "Concrete alternate name of the person."
+#~ msgid "Alternate name."
+#~ msgstr "Alternativen Namen eingeben"
+
+#, fuzzy
+#~| msgid "Valid Through"
+#~ msgid "Valid Trough"
+#~ msgstr "Gültig bis"
 
 #~ msgid "Enter Your Course Name here..."
 #~ msgstr "Hier Kursname eingeben."

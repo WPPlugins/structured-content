@@ -150,7 +150,7 @@ export default function(editor) {
             name: 'addressRegion',
             label: editor.getLang('wpsc.regionCode', 'Region ISO Code'),
             value: '',
-            placeholder: editor.getLang('wpsc.regionCodePlaceholder', 'CA'),
+            placeholder: editor.getLang('wpsc.regionCodePlaceholder', 'US-CA'),
           },
           {
             type: 'container',

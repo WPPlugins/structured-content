@@ -1,12 +1,12 @@
-import {$, dateSupported} from '../util';
+import { $, dateSupported } from '../util'
 
-export default function(editor) {
+export default function (editor) {
   let postfixDateLabel = dateSupported() ? '' : '(Format: 2019-08-22)',
-      minWidth = dateSupported() ? 500 : 800;
+    minWidth = dateSupported() ? 500 : 800
   return {
     text: editor.getLang('wpsc.jobButtonText', 'Job'),
     tooltip: editor.getLang('wpsc.jobTooltip',
-        'Adds a JobPosting block to the page.'),
+      'Adds a JobPosting block to the page.'),
     onclick: () => {
       editor.windowManager.open({
         title: editor.getLang('wpsc.jobPopupTitle', 'Featured Snippet Job'),
@@ -26,12 +26,12 @@ export default function(editor) {
             name: 'titleTag',
             label: editor.getLang('wpsc.titleTag', 'Title Tag'),
             values: [
-              {text: 'h2', value: 'h2'},
-              {text: 'h3', value: 'h3'},
-              {text: 'h4', value: 'h4'},
-              {text: 'h5', value: 'h5'},
-              {text: 'h6', value: 'h6'},
-              {text: 'p', value: 'p'},
+              { text: 'h2', value: 'h2' },
+              { text: 'h3', value: 'h3' },
+              { text: 'h4', value: 'h4' },
+              { text: 'h5', value: 'h5' },
+              { text: 'h6', value: 'h6' },
+              { text: 'p', value: 'p' },
             ],
             value: 'h2', // Sets the default
           },
@@ -41,7 +41,7 @@ export default function(editor) {
             label: editor.getLang('wpsc.job', 'Job title'),
             value: '',
             placeholder: editor.getLang('wpsc.jobPlaceholder',
-                'Please enter your job title here ...'),
+              'Please enter your job title here ...'),
             multiline: true,
           },
           {
@@ -50,7 +50,7 @@ export default function(editor) {
             label: editor.getLang('wpsc.description', 'Description'),
             value: '',
             placeholder: editor.getLang('wpsc.jobDescriptionPlaceholder',
-                'Enter your job description here...'),
+              'Enter your job description here...'),
             multiline: true,
             minHeight: 100,
           },
@@ -58,33 +58,30 @@ export default function(editor) {
             type: 'container',
             name: 'container',
             label: '',
-            html: `<h1 style="font-weight: bold;">${editor.getLang(
-                'wpsc.company', 'Company')}</h1>`,
+            html: `<h1 style="font-weight: bold;">${editor.getLang('wpsc.company', 'Company')}</h1>`,
           },
           {
             type: 'textbox',
             name: 'companyName',
-            label: editor.getLang('wpsc.name', 'Name'),
+            label: editor.getLang('wpsc.companyName', 'Company Name'),
             value: '',
-            placeholder: editor.getLang('wpsc.companyNamePlaceholder',
-                'Company Name'),
+            placeholder: editor.getLang('wpsc.companyNamePlaceholder', 'Company Name'),
             multiline: true,
           },
           {
             type: 'container',
             name: 'container',
             label: '',
-            html: `<h1 style="font-weight: bold;">${editor.getLang(
-                'wpsc.sameAsHeadline', 'Same as')}</h1>`,
+            html: `<h1 style="font-weight: bold;">${editor.getLang('wpsc.sameAsHeadline', 'Same as')}</h1>`,
           },
           {
             type: 'textbox',
             name: 'sameAs',
             label: editor.getLang('wpsc.sameAsLabel',
-                'Website / Social Media'),
+              'Website / Social Media'),
             value: '',
             placeholder: editor.getLang('wpsc.sameAsPlaceholder',
-                'https://your-website.com'),
+              'https://your-website.com'),
             multiline: false,
           },
           {
@@ -106,7 +103,7 @@ export default function(editor) {
             name: 'container',
             label: '',
             html: `<h1 style="font-weight: bold;">${editor.getLang(
-                'wpsc.jobLocation', 'Job Location')}</h1>`,
+              'wpsc.jobLocation', 'Job Location')}</h1>`,
           },
           {
             type: 'textbox',
@@ -114,7 +111,7 @@ export default function(editor) {
             label: editor.getLang('wpsc.street', 'Street'),
             value: '',
             placeholder: editor.getLang('wpsc.streetPlaceholder',
-                'Any Street 3A'),
+              'Any Street 3A'),
           },
           {
             type: 'textbox',
@@ -122,7 +119,7 @@ export default function(editor) {
             label: editor.getLang('wpsc.zip', 'Postal Code'),
             value: '',
             placeholder: editor.getLang('wpsc.zipPlaceholder',
-                'Any Postal Code'),
+              'Any Postal Code'),
           },
           {
             type: 'textbox',
@@ -143,25 +140,25 @@ export default function(editor) {
             name: 'addressRegion',
             label: editor.getLang('wpsc.regionCode', 'Region ISO Code'),
             value: '',
-            placeholder: editor.getLang('wpsc.regionCodePlaceholder', 'CA'),
+            placeholder: editor.getLang('wpsc.regionCodePlaceholder', 'US-CA'),
           },
           {
             type: 'container',
             name: 'container',
             label: '',
             html: `<h1 style="font-weight: bold;">${editor.getLang(
-                'wpsc.salary', 'Salary')}</h1>`,
+              'wpsc.salary', 'Salary')}</h1>`,
           },
           {
             type: 'listbox',
             name: 'baseSalary',
             label: editor.getLang('wpsc.unit', 'Unit'),
             values: [
-              {text: editor.getLang('wpsc.hourly', 'Hourly'), value: 'HOUR'},
-              {text: editor.getLang('wpsc.daily', 'Daily'), value: 'DAY'},
-              {text: editor.getLang('wpsc.weekly', 'Weekly'), value: 'WEEK'},
-              {text: editor.getLang('wpsc.monthly', 'Monthly'), value: 'MONTH'},
-              {text: editor.getLang('wpsc.yearly', 'Yearly'), value: 'YEAR'},
+              { text: editor.getLang('wpsc.hourly', 'Hourly'), value: 'HOUR' },
+              { text: editor.getLang('wpsc.daily', 'Daily'), value: 'DAY' },
+              { text: editor.getLang('wpsc.weekly', 'Weekly'), value: 'WEEK' },
+              { text: editor.getLang('wpsc.monthly', 'Monthly'), value: 'MONTH' },
+              { text: editor.getLang('wpsc.yearly', 'Yearly'), value: 'YEAR' },
             ],
           },
           {
@@ -183,7 +180,7 @@ export default function(editor) {
             name: 'container',
             label: '',
             html: `<h1 style="font-weight: bold;">${editor.getLang(
-                'wpsc.jobMeta', 'Job Meta')}</h1>`,
+              'wpsc.jobMeta', 'Job Meta')}</h1>`,
           },
           {
             type: 'listbox',
@@ -227,7 +224,8 @@ export default function(editor) {
           {
             type: 'textbox',
             name: 'validThrough',
-            label: `${editor.getLang('wpsc.validThrough', 'Valid Through')} ${postfixDateLabel}`,
+            label: `${editor.getLang('wpsc.validThrough',
+              'Valid Through')} ${postfixDateLabel}`,
             classes: 'sc_valid_through',
           },
           {
@@ -237,9 +235,9 @@ export default function(editor) {
             value: '',
           },
         ],
-        onsubmit: ({data}) => {
+        onsubmit: ({ data }) => {
           editor.insertContent(
-              `[sc_fs_job
+            `[sc_fs_job
                 html = '${data.giveHTML}'
                 title = '${data.jobTitle}'
                 title_tag = '${data.titleTag}'
@@ -260,12 +258,12 @@ export default function(editor) {
                 ]
                 ${data.description}
                 [/sc_fs_job]`,
-          );
+          )
         },
-      });
+      })
       if (dateSupported()) {
-        $('.mce-sc_valid_through').type = 'date';
+        $('.mce-sc_valid_through').type = 'date'
       }
     },
-  };
+  }
 };

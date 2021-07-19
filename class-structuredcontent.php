@@ -5,7 +5,7 @@
  * Description: Pimp your content with some feature boxes, which labels the output with micro formats http://schema.org/
  * Author: Gordon Böhme, Antonio Leutsch
  * Author URI: https://wpsc-plugin.com
- * Version: 1.4.5
+ * Version: 1.4.6
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: structured-content
@@ -19,15 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STRUCTURED_CONTENT_VERSION', '1.4.5' );
-define( 'STRUCTURED_CONTENT_HAS_PRO', false );
+define( 'STRUCTURED_CONTENT_VERSION', '1.4.6' );
 define( 'STRUCTURED_CONTENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STRUCTURED_CONTENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'STRUCTURED_CONTENT_PLUGIN_FILE', __FILE__ );
-define( 'STRUCTURED_CONTENT_PLUGIN_BASE', plugin_basename( __FILE__ ) );
-define( 'STRUCTURED_CONTENT_SHOP_URL', 'https://gorbo.de/structured-content/' );
-define( 'STRUCTURED_CONTENT_REVIEW_URL', 'https://wordpress.org/support/plugin/structured-content/reviews/?filter=5' );
-define( 'STRUCTURED_CONTENT_ASSET_SUFFIX', SCRIPT_DEBUG ? null : '.min' );
 
 if ( ! class_exists( 'StructuredContent' ) ) :
 	/**

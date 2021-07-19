@@ -9,6 +9,8 @@
  * @package  Default
  * @date     2019-05-27 01:49
  */
+
+
 ?>
 <?php if ( ! isset( $atts['html'] ) || $atts['html'] === 'true' ) : ?>
     <section class="<?php echo ( empty( $atts['css_class'] ) ) ? 'sc_fs_job sc_card' : $atts['css_class']; ?>">
@@ -118,94 +120,100 @@
             </div>
         </div>
         <div class="sc_row">
-            <div class="sc_grey-box">
-                <div class="sc_box-label">
-					<?php echo __( 'Salary', 'structured-content' ) ?>
+			<?php if ( $atts['base_salary'] || $atts['currency_code'] || $atts['quantitative_value'] ) { ?>
+                <div class="sc_grey-box">
+                    <div class="sc_box-label">
+						<?php echo __( 'Salary', 'structured-content' ) ?>
+                    </div>
+					<?php if ( $atts['base_salary'] ) { ?>
+                        <div class="sc_input-group">
+                            <div class="sc_input-label">
+								<?php echo __( 'Unit', 'structured-content' ); ?>
+                            </div>
+                            <div class="wp-block-structured-content-job__baseSalary">
+								<?php
+								switch ( $atts['base_salary'] ) :
+									case 'HOUR' :
+										echo __( 'Hourly', 'structured-content' );
+										break;
+									case 'DAY' :
+										echo __( 'Daily', 'structured-content' );
+										break;
+									case 'WEEK' :
+										echo __( 'Weekly', 'structured-content' );
+										break;
+									case 'MONTH' :
+										echo __( 'Monthly', 'structured-content' );
+										break;
+									case 'YEAR' :
+										echo __( 'Yearly', 'structured-content' );
+										break;
+								endswitch;
+								?>
+                            </div>
+                        </div>
+					<?php } ?>
+                    <div class="sc_row">
+                        <div class="sc_input-group">
+                            <div class="sc_input-label">
+								<?php echo __( 'Currency ISO Code', 'structured-content' ) ?>
+                            </div>
+                            <div class="wp-block-structured-content-job__currency">
+								<?php echo $atts['currency_code'] ?>
+                            </div>
+                        </div>
+                        <div class="sc_input-group">
+                            <div class="sc_input-label">
+								<?php echo __( 'Value', 'structured-content' ) ?>
+                            </div>
+                            <div class="wp-block-structured-content-job__currency">
+								<?php echo number_format_i18n( $atts['quantitative_value'] ?: 0, 2 ); ?>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="sc_input-group">
-                    <div class="sc_input-label">
-						<?php echo __( 'Unit', 'structured-content' ); ?>
-                    </div>
-                    <div class="wp-block-structured-content-job__baseSalary">
-						<?php
-						switch ( $atts['base_salary'] ) :
-							case 'HOUR' :
-								echo __( 'Hourly', 'structured-content' );
-								break;
-							case 'DAY' :
-								echo __( 'Daily', 'structured-content' );
-								break;
-							case 'WEEK' :
-								echo __( 'Weekly', 'structured-content' );
-								break;
-							case 'MONTH' :
-								echo __( 'Monthly', 'structured-content' );
-								break;
-							case 'YEAR' :
-								echo __( 'Yearly', 'structured-content' );
-								break;
-						endswitch;
-						?>
-                    </div>
-                </div>
-                <div class="sc_row">
-                    <div class="sc_input-group">
-                        <div class="sc_input-label">
-							<?php echo __( 'Currency ISO Code', 'structured-content' ) ?>
-                        </div>
-                        <div class="wp-block-structured-content-job__currency">
-							<?php echo $atts['currency_code'] ?>
-                        </div>
-                    </div>
-                    <div class="sc_input-group">
-                        <div class="sc_input-label">
-							<?php echo __( 'Value', 'structured-content' ) ?>
-                        </div>
-                        <div class="wp-block-structured-content-job__currency">
-							<?php echo number_format_i18n( $atts['quantitative_value'] ?: 0, 2 ); ?>
-                        </div>
-                    </div>
-                </div>
-            </div>
+			<?php } ?>
             <div class="sc_grey-box">
                 <div class="sc_box-label">
 					<?php echo __( 'Job Meta', 'structured-content' ) ?>
                 </div>
-                <div class="sc_input-group">
-                    <div class="sc_input-label">
-						<?php echo __( 'Employment Type', 'structured-content' ) ?>
+				<?php if ( $atts['employment_type'] ) { ?>
+                    <div class="sc_input-group">
+                        <div class="sc_input-label">
+							<?php echo __( 'Employment Type', 'structured-content' ) ?>
+                        </div>
+                        <div class="wp-block-structured-content-job__employmentType">
+							<?php
+							switch ( $atts['employment_type'] ) :
+								case 'FULL_TIME' :
+									echo __( 'Full Time', 'structured-content' );
+									break;
+								case 'PART_TIME' :
+									echo __( 'Part Time', 'structured-content' );
+									break;
+								case 'CONTRACTOR' :
+									echo __( 'Contractor', 'structured-content' );
+									break;
+								case 'TEMPORARY' :
+									echo __( 'Temporary', 'structured-content' );
+									break;
+								case 'INTERN' :
+									echo __( 'Intern', 'structured-content' );
+									break;
+								case 'VOLUNTEER' :
+									echo __( 'Volunteer', 'structured-content' );
+									break;
+								case 'PER_DIEM' :
+									echo __( 'Per Diem', 'structured-content' );
+									break;
+								case 'OTHER' :
+									echo __( 'Other', 'structured-content' );
+									break;
+							endswitch;
+							?>
+                        </div>
                     </div>
-                    <div class="wp-block-structured-content-job__employmentType">
-						<?php
-						switch ( $atts['employment_type'] ) :
-							case 'FULL_TIME' :
-								echo __( 'Full Time', 'structured-content' );
-								break;
-							case 'PART_TIME' :
-								echo __( 'Part Time', 'structured-content' );
-								break;
-							case 'CONTRACTOR' :
-								echo __( 'Contractor', 'structured-content' );
-								break;
-							case 'TEMPORARY' :
-								echo __( 'Temporary', 'structured-content' );
-								break;
-							case 'INTERN' :
-								echo __( 'Intern', 'structured-content' );
-								break;
-							case 'VOLUNTEER' :
-								echo __( 'Volunteer', 'structured-content' );
-								break;
-							case 'PER_DIEM' :
-								echo __( 'Per Diem', 'structured-content' );
-								break;
-							case 'OTHER' :
-								echo __( 'Other', 'structured-content' );
-								break;
-						endswitch;
-						?>
-                    </div>
-                </div>
+				<?php } ?>
                 <div class="sc_input-group">
                     <div class="sc_input-label">
 						<?php echo __( 'Valid Through', 'structured-content' ) ?>
