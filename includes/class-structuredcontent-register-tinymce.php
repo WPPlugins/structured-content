@@ -3,9 +3,8 @@
  * structured-content
  * class-structuredcontent-tinymce.php
  *
- *
  * @category Production
- * @author anl
+ * @author antonioleutsch
  * @package  Default
  * @date     2019-05-27 01:00
  */
@@ -43,9 +42,10 @@ class StructuredContent_Register_TinyMCE {
 	private function __construct() {
 		$this->_slug = 'structured-content';
 
-		add_action( 'init', [ $this, 'register_tinymce' ], 99 );
-		add_action( 'after_wp_tiny_mce', [ $this, 'tinymce_extra_vars' ] );
-		add_filter( 'mce_external_languages', [ $this, 'wpsc_tinymce_languages' ] );
+		add_action( 'init', array( $this, 'register_tinymce' ), 99 );
+		// add_action( 'init', [ $this, 'editor_styles' ] );
+		add_action( 'after_wp_tiny_mce', array( $this, 'tinymce_extra_vars' ) );
+		add_filter( 'mce_external_languages', array( $this, 'wpsc_tinymce_languages' ) );
 	}
 
 	/**
@@ -72,14 +72,18 @@ class StructuredContent_Register_TinyMCE {
 			return;
 		}
 
-		add_filter( 'mce_external_plugins', [ $this, 'add_buttons' ] );
-		add_filter( 'mce_buttons', [ $this, 'register_buttons' ] );
+		add_filter( 'mce_external_plugins', array( $this, 'add_buttons' ) );
+		add_filter( 'mce_buttons', array( $this, 'register_buttons' ) );
 	}
 
 	public function add_buttons( $plugin_array ) {
 		$plugin_array['structured_content_dropdown'] = STRUCTURED_CONTENT_PLUGIN_URL . 'dist/tinymce.js';
 
 		return $plugin_array;
+	}
+
+	public function editor_styles() {
+		add_editor_style( STRUCTURED_CONTENT_PLUGIN_URL . 'dist/tinymce.css' );
 	}
 
 	public function register_buttons( $buttons ) {
@@ -89,8 +93,8 @@ class StructuredContent_Register_TinyMCE {
 	}
 
 	public function tinymce_extra_vars() {
-	    $json = json_encode( [ 'structured_content_dropdown_name' => esc_html__( 'Structured Content', 'structured-content' ), ] );
-	    echo "<script>const structured_content_tinymce = $json</script>";
+		$json = json_encode( array( 'structured_content_dropdown_name' => esc_html__( 'Structured Content', 'structured-content' ) ) );
+		echo "<script>const structured_content_tinymce = $json</script>";
 	}
 
 	public function wpsc_tinymce_languages( $wpsc_locales ) {

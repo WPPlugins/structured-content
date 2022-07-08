@@ -3,9 +3,8 @@
  * structuredcontent
  * class-structuredcontent-block-assets.php
  *
- *
  * @category Production
- * @author anl
+ * @author antonioleutsch
  * @package  Default
  * @date     2019-05-26 17:28
  */
@@ -57,9 +56,9 @@ class StructuredContent_Block_Assets {
 		$this->_slug    = 'structured-content';
 		$this->_url     = untrailingslashit( plugins_url( '/', dirname( __FILE__ ) ) );
 
-		add_action( 'init', [ $this, 'block_assets' ] );
-		add_action( 'init', [ $this, 'editor_assets' ] );
-		add_action( 'admin_enqueue_scripts', [ $this, 'admin_style' ] );
+		add_action( 'init', array( $this, 'block_assets' ) );
+		add_action( 'init', array( $this, 'editor_assets' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_style' ) );
 
 	}
 
@@ -82,8 +81,17 @@ class StructuredContent_Block_Assets {
 		wp_enqueue_style(
 			$this->_slug . '-frontend',
 			$this->_url . '/dist/blocks.style.build.css',
-			[],
+			array(),
 			$this->_version
+		);
+
+		// Scripts.
+		wp_enqueue_script(
+			$this->_slug . '-frontend',
+			$this->_url . '/dist/app.build.js',
+			array(),
+			$this->_version,
+			true
 		);
 	}
 
@@ -93,7 +101,7 @@ class StructuredContent_Block_Assets {
 	 * @access public
 	 */
 	public function admin_style() {
-		wp_enqueue_style( $this->_slug . '-editor', $this->_url . '/dist/blocks.editor.build.css', [], $this->_version );
+		wp_enqueue_style( $this->_slug . '-editor', $this->_url . '/dist/blocks.editor.build.css', array(), $this->_version );
 	}
 
 	/**
@@ -106,7 +114,7 @@ class StructuredContent_Block_Assets {
 		wp_register_script(
 			$this->_slug . '-editor',
 			$this->_url . '/dist/blocks.build.js',
-			[
+			array(
 				'wp-blocks',
 				'wp-i18n',
 				'wp-element',
@@ -115,8 +123,8 @@ class StructuredContent_Block_Assets {
 				'wp-components',
 				'wp-edit-post',
 				'wp-api',
-				'wp-date'
-			],
+				'wp-date',
+			),
 			time(),
 			true
 		);

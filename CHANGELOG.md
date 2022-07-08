@@ -2,11 +2,18 @@
 
 Here we document the development of the plugin and give an outlook on the upcoming version.
 
-## 1.4.6 - 00.00.2021
+## 1.5 - 2022-07-08
 
-- 
+- [FEATURE] New Gutenberg block LocalBusiness
+- [FEATURE] Option to add anchors to all headings (id=\"#\")
+- [FEATURE] JobPosting: add JobLocationType TELECOMMUTE
+- [FEATURE] JobPosting: add employmentTypes FULL_TIME & PART_TIME
+- [FEATURE] Nicer animation for FAQ FE Summary
+- [FEATURE] Setting additional CSS classes via the Gutenberg standard
+- [FIX] Testing of different Bundler 
+- [FIX] Remove Last One Button removes all faqs in multiple faq section
 
-## 1.4.5 - 19.02.2020
+## 1.4.5 - 2020-02-19
 
 - [FEATURE] “InnerBlocks” instead of “RichText” in Gutenberg. Goal: already formatted text can be copied into the text
   field and formatting is applied.

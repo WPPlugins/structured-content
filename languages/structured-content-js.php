@@ -7,8 +7,8 @@
  */
 
 $strings =
-	"tinyMCE.addI18n( 
-		\"" . $mce_locale . '.wpsc", 
+	'tinyMCE.addI18n( 
+		"' . $mce_locale . '.wpsc", 
 		{
 	
 			faqButtonText : "' . esc_js( __( 'Single FAQ', 'structured-content' ) ) . '",

@@ -1,12 +1,12 @@
 == Structured Content (JSON-LD) #wpsc ==
 
 Contributors: gorbo,antonioleutsch
-Tags: json-ld, FAQPage, JobPosting, Event, course, wpsc, structured content, micro data, structured data
+Tags: json-ld,FAQPage,LocalBusiness,JobPosting,Event,Course,Person,wpsc,structured content
 Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
-Tested up to: 5.8
+Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 1.4.6
+Stable tag: 1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,19 +26,22 @@ Alternatively
 With this plugin you can insert structured data elements multiple times in any post or page.
 
 In simple dialogs, for example FAQ can be inserted. Because the the plugin renders the given information as JSON-LD according to schema.org, the bots of the search engines, like google, recognize this schema.
-Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the "Render HTML" box to do this.
+Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the \"Render HTML\" box to do this.
 
-You can test whether the information has been labeled correctly with the [Structured Data Testing Tool](https://search.google.com/structured-data/testing-tool) from Google, for example.
+You can test whether the information has been labeled correctly with the [Markup Validator Tool](https://validator.schema.org/), for example.
 
 The basic goal is that your content can be better understood by the algorithms of different search engines.
 A special goal is, among other things, that your answers to questions from Google can be displayed as featured snippets in the SERPs (position 0) or extend your existing snippet in the SERPs.
 
-**The plugin works fine with the Gutenberg & TinyMCE!** Currently the plugin offers five structured data elements:
+**The plugin is optimized for the Gutenberg editor and future new structural elements will only be published as Gutenberg blocks. Actually most of the structured content elements also work with the TinyMCE!** 
+
+Currently the plugin offers six structured data elements:
 - FAQPage
 - JobPosting
+- LocalBusiness
+- Person
 - Event
 - Course
-- Person
 
 Structure your content now and MAKE CONTENT GREAT AGAIN! #wpsc
 
@@ -81,8 +84,18 @@ We will continuously offer new structured data elements and deliver them as upda
 
 == Changelog ==
 
+= 1.5 =
+* [FEATURE] New Gutenberg block LocalBusiness
+* [FEATURE] Option to add anchors to all headings (id=\"#\")
+* [FEATURE] JobPosting: add JobLocationType TELECOMMUTE
+* [FEATURE] JobPosting: add employmentTypes FULL_TIME & PART_TIME
+* [FEATURE] Nicer animation for FAQ FE Summary
+* [FEATURE] Setting additional CSS classes via the Gutenberg standard
+* [FIX] Testing of different Bundler 
+* [FIX] Remove Last One Button removes all faqs in multiple faq section 
+
 = 1.4.6 =
-* [FEATURE] links in FE für tel, mail & url 
+* [FEATURE] links in FE for phone, mail & url
 * [FIX] little CSS things here and there
 * [FIX] better datepicker
 * [FIX] invalid JSON – thanks @gefruckelt

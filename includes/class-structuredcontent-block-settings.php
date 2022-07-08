@@ -3,9 +3,8 @@
  * structured-content
  * class-structuredcontent-block-settings.php
  *
- *
  * @category Production
- * @author anl
+ * @author antonioleutsch
  * @package  Default
  * @date     2019-05-26 17:40
  */
@@ -56,7 +55,7 @@ class StructuredContent_Block_Settings {
 		$this->_slug    = 'structured-content';
 		$this->_url     = untrailingslashit( plugins_url( '/', dirname( __FILE__ ) ) );
 
-		add_action( 'init', [ $this, 'register_settings' ] );
+		add_action( 'init', array( $this, 'register_settings' ) );
 	}
 
 	/**
@@ -77,13 +76,13 @@ class StructuredContent_Block_Settings {
 		register_setting(
 			'structuredcontent_settings_api',
 			'structuredcontent_settings_api',
-			[
+			array(
 				'type'              => 'string',
 				'description'       => __( 'Enable or disable blocks', 'structured-content' ),
 				'sanitize_callback' => 'sanitize_text_field',
 				'show_in_rest'      => true,
 				'default'           => '',
-			]
+			)
 		);
 	}
 

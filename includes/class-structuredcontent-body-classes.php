@@ -3,9 +3,8 @@
  * structured-content
  * class-structuredcontent-body-classes.php
  *
- *
  * @category Production
- * @author anl
+ * @author antonioleutsch
  * @package  Default
  * @date     2019-05-26 17:39
  */
@@ -27,8 +26,8 @@ class StructuredContent_Body_Classes {
 	 * The Constructor.
 	 */
 	public function __construct() {
-		add_filter( 'body_class', [ $this, 'body_class' ] );
-		add_filter( 'admin_body_class', [ $this, 'admin_body_class' ] );
+		add_filter( 'body_class', array( $this, 'body_class' ) );
+		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
 	}
 
 	/**
@@ -68,7 +67,7 @@ class StructuredContent_Body_Classes {
 	 * @since 1.1.0
 	 */
 	public function themes() {
-		$themes = [
+		$themes = array(
 			'twentynineteen',
 			'twentyseventeen',
 			'twentysixteen',
@@ -77,7 +76,7 @@ class StructuredContent_Body_Classes {
 			'twentythirteen',
 			'twentyeleven',
 			'twentytwelve',
-		];
+		);
 
 		return apply_filters( 'structuredcontent_theme_body_classes', $themes );
 	}
@@ -105,7 +104,7 @@ class StructuredContent_Body_Classes {
 		global $pagenow;
 
 		// Return if not on viewing the editor.
-		if ( ! in_array( $pagenow, [ 'post.php' ], true ) ) {
+		if ( ! in_array( $pagenow, array( 'post.php' ), true ) ) {
 			return $classes;
 		}
 
