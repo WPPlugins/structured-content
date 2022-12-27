@@ -9,7 +9,7 @@
  * @version  GIT: 1.0
  */
 if ( $atts['html'] === 'true' ) : ?>
-	<section class="sc_fs_faq sc_card <?php echo $atts['css_class']; ?>">
+	<section class="sc_fs_faq sc_card <?php echo esc_attr($atts['css_class']); ?>">
 		<div>
 			<?php
 			echo $atts['headline_open_tag'];
@@ -19,12 +19,12 @@ if ( $atts['html'] === 'true' ) : ?>
 			<div>
 				<?php if ( ! empty( $atts['img'] ) ) : ?>
 					<figure class="sc_fs_faq__figure">
-						<a href="<?php echo $atts['img_url']; ?>" title="<?php echo $atts['img_alt']; ?>">
-							<img src="<?php echo $atts['thumbnail_url']; ?>" alt="<?php echo $atts['img_alt']; ?>"/>
+						<a href="<?php echo esc_url($atts['img_url']); ?>" title="<?php echo esc_attr( $atts['img_alt']); ?>">
+							<img src="<?php echo esc_url($atts['thumbnail_url']); ?>" alt="<?php echo esc_attr( $atts['img_alt']); ?>"/>
 						</a>
-						<meta content="<?php echo $atts['img_url']; ?>">
-						<meta content="<?php echo $atts['img_size'][0]; ?>">
-						<meta content="<?php echo $atts['img_size'][1]; ?>">
+						<meta content="<?php echo esc_url($atts['img_url']); ?>">
+						<meta content="<?php echo esc_attr($atts['img_size'][0]); ?>">
+						<meta content="<?php echo esc_attr($atts['img_size'][1]); ?>">
 					</figure>
 				<?php endif; ?>
 				<p>
@@ -42,7 +42,7 @@ if ( $atts['html'] === 'true' ) : ?>
 		"mainEntity": [
 			{
 				"@type": "Question",
-				"name": "<?php echo esc_attr( $atts['question'] ); ?>",
+				"name": "<?php echo esc_js( $atts['question'] ); ?>",
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "<?php echo str_replace( '"', '\"', $content ); ?>"
@@ -50,7 +50,7 @@ if ( $atts['html'] === 'true' ) : ?>
 					,
 					"image" : {
 						"@type" : "ImageObject",
-						"contentUrl" : "<?php echo $atts['img_url']; ?>"
+						"contentUrl" : "<?php echo esc_js($atts['img_url']); ?>"
 					}
 					<?php endif; ?>
 				}

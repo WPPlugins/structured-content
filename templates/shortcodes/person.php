@@ -22,7 +22,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 
 	?>
 
-	<section class="sc_fs_person sc_card <?php echo $atts['css_class']; ?> <?php echo $atts['className']; ?>">
+	<section class="sc_fs_person sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
 		<div class="sc_row">
 			<div class="sc_grey-box">
 				<div class="sc_box-label">
@@ -79,14 +79,14 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 								</div>
 								<div>
 									<figure class="sc_person-image-wrapper">
-										<a href="<?php echo $atts['image_url']; ?>"
-										   title="<?php echo $atts['image_alt']; ?>">
-											<img src="<?php echo $atts['thumbnail_url']; ?>"
-												 alt="<?php echo $atts['image_alt']; ?>"/>
+										<a href="<?php echo esc_url($atts['image_url']); ?>"
+										   title="<?php echo esc_attr($atts['image_alt']); ?>">
+											<img src="<?php echo esc_url($atts['thumbnail_url']); ?>"
+												 alt="<?php echo esc_attr($atts['image_alt']); ?>"/>
 										</a>
-										<meta content="<?php echo $atts['image_url']; ?>">
-										<meta content="<?php echo $atts['image_size'][0]; ?>">
-										<meta content="<?php echo $atts['image_size'][1]; ?>">
+										<meta content="<?php echo esc_attr($atts['image_url']); ?>">
+										<meta content="<?php echo esc_attr($atts['image_size'][0]); ?>">
+										<meta content="<?php echo esc_attr($atts['image_size'][1]); ?>">
 									</figure>
 								</div>
 							</div>
@@ -105,7 +105,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 						<?php echo __( 'E-Mail', 'structured-content' ); ?>
 					</div>
 					<div class="wp-block-structured-content-person__email">
-						<a href="mailto:<?php echo $atts['email']; ?>"><?php echo $atts['email']; ?></a>
+						<a href="mailto:<?php echo esc_url($atts['email']); ?>"><?php echo esc_url($atts['email']); ?></a>
 					</div>
 				</div>
 				<div class="sc_input-group">
@@ -113,7 +113,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 						<?php echo __( 'URL', 'structured-content' ); ?>
 					</div>
 					<div class="wp-block-structured-content-person__url">
-						<a href="<?php echo $atts['url']; ?>"><?php echo $atts['url']; ?></a>
+						<a href="<?php echo esc_url($atts['url']); ?>"><?php echo esc_url($atts['url']); ?></a>
 					</div>
 				</div>
 				<div class="sc_input-group">
@@ -121,7 +121,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 						<?php echo __( 'Telephone', 'structured-content' ); ?>
 					</div>
 					<div class="wp-block-structured-content-person__telephone">
-						<a href="tel:<?php echo $atts['telephone']; ?>"><?php echo $atts['telephone']; ?></a>
+						<a href="tel:<?php echo esc_url($atts['telephone']); ?>"><?php echo esc_url($atts['telephone']); ?></a>
 					</div>
 				</div>
 			</div>
@@ -190,7 +190,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							if ( isset( $atts['links'] ) && ! empty( $atts['links'] ) ) {
 								foreach ( $atts['links'] as $url ) {
 									?>
-									<li><a href="<?php echo $url; ?>"><?php echo $url; ?></a></li>
+									<li><a href="<?php echo esc_url($url); ?>"><?php echo esc_url($url); ?></a></li>
 									<?php
 								}
 							}
@@ -242,7 +242,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 										<?php echo __( 'Url', 'structured-content' ); ?>
 									</div>
 									<div class="wp-block-structured-content-person__workURL">
-										<a href="<?php echo $atts['works_for_url']; ?>"><?php echo $atts['works_for_url']; ?></a>
+										<a href="<?php echo esc_url($atts['works_for_url']); ?>"><?php echo esc_url($atts['works_for_url']); ?></a>
 									</div>
 								</div>
 								<?php
@@ -257,10 +257,10 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 									</div>
 									<div class="wp-block-structured-content-person__workLogo">
 										<figure class="sc_person-image-wrapper">
-											<a href="<?php echo $atts['works_for_logo']; ?>"
-											   title="<?php echo $atts['works_for_name']; ?>">
-												<img src="<?php echo $atts['works_for_logo']; ?>"
-													 alt="<?php echo $atts['works_for_name']; ?>">
+											<a href="<?php echo esc_url($atts['works_for_logo']); ?>"
+											   title="<?php echo esc_attr($atts['works_for_name']); ?>">
+												<img src="<?php echo esc_attr($atts['works_for_logo']); ?>"
+													 alt="<?php echo esc_attr($atts['works_for_name']); ?>">
 											</a>
 										</figure>
 
@@ -291,7 +291,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							if ( isset( $atts['same_as'] ) && ! empty( $atts['same_as'] ) ) {
 								foreach ( $atts['same_as'] as $url ) {
 									?>
-									<li><a href="<?php echo $url; ?>"><?php echo $url; ?></a></li>
+									<li><a href="<?php echo esc_url($url); ?>"><?php echo esc_url($url); ?></a></li>
 									<?php
 								}
 							}
@@ -311,19 +311,19 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"address" : {
 			"@type" : "PostalAddress",
 			<?php if ( ! empty( $atts['street_address'] ) ) { ?>
-			"streetAddress" : "<?php echo $atts['street_address']; ?>",
+			"streetAddress" : "<?php echo esc_js($atts['street_address']); ?>",
 			<?php } ?>
 			<?php if ( ! empty( $atts['address_locality'] ) ) { ?>
-			"addressLocality" : "<?php echo $atts['address_locality']; ?>",
+			"addressLocality" : "<?php echo esc_js($atts['address_locality']); ?>",
 			<?php } ?>
 			<?php if ( ! empty( $atts['address_region'] ) ) { ?>
-			"addressRegion" : "<?php echo $atts['address_region']; ?>",
+			"addressRegion" : "<?php echo esc_js($atts['address_region']); ?>",
 			<?php } ?>
 			<?php if ( ! empty( $atts['postal_code'] ) ) { ?>
-			"postalCode" : "<?php echo $atts['postal_code']; ?>",
+			"postalCode" : "<?php echo esc_js($atts['postal_code']); ?>",
 			<?php } ?>
 			<?php if ( ! empty( $atts['address_country'] ) ) { ?>
-			"addressCountry": "<?php echo $atts['address_country']; ?>"
+			"addressCountry": "<?php echo esc_js($atts['address_country']); ?>"
 			<?php } ?>
 		},
 		<?php } ?>
@@ -331,41 +331,41 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		if ( isset( $atts['links'] ) && ! empty( $atts['links'] ) ) {
 			echo '"colleague": [';
 			foreach ( $atts['links'] as $link => $url ) :
-				echo '"' . $url . '"';
+				echo '"' . esc_url($url) . '"';
 				echo $link !== count( $atts['links'] ) - 1 ? ", \n" : " \n";
 		endforeach;
 			echo '],';
 		}
 		?>
 		<?php if ( ! empty( $atts['birthdate'] ) ) { ?>
-			"birthDate": "<?php echo $atts['birthdate']; ?>",
+			"birthDate": "<?php echo esc_js($atts['birthdate']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['email'] ) ) { ?>
-			"email": "<?php echo $atts['email']; ?>",
+			"email": "<?php echo esc_js($atts['email']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['image_id'] ) ) { ?>
 			"image": "<?php echo wp_get_attachment_url( $atts['image_id'] ); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['job_title'] ) ) { ?>
-			"jobTitle": "<?php echo $atts['job_title']; ?>",
+			"jobTitle": "<?php echo esc_js($atts['job_title']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['person_name'] ) ) { ?>
-			"name": "<?php echo $atts['person_name']; ?>",
+			"name": "<?php echo esc_js($atts['person_name']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['telephone'] ) ) { ?>
-			"telephone": "<?php echo $atts['telephone']; ?>",
+			"telephone": "<?php echo esc_js($atts['telephone']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['url'] ) ) { ?>
-			"url": "<?php echo $atts['url']; ?>",
+			"url": "<?php echo esc_js($atts['url']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['alternate_name'] ) ) { ?>
-			"alternateName" : "<?php echo $atts['alternate_name']; ?>",
+			"alternateName" : "<?php echo esc_js($atts['alternate_name']); ?>",
 		<?php } ?>
 		<?php if ( isset( $atts['same_as'] ) && count( $atts['same_as'] ) > 0 ) { ?>
 		"sameAs" : [
 			<?php
 			foreach ( $atts['same_as'] as $link => $url ) :
-				echo '"' . $url . '"';
+				echo '"' . esc_url($url) . '"';
 				echo $link !== count( $atts['same_as'] ) - 1 ? ", \n" : " \n";
 	endforeach;
 			?>
@@ -374,21 +374,21 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		<?php if ( isset( $atts['works_for_name'] ) && ! empty( $atts['works_for_name'] ) ) { ?>
 		"worksFor": {
 			"@type": "Organization",
-			"name": "<?php echo $atts['works_for_name']; ?>"
+			"name": "<?php echo esc_js($atts['works_for_name']); ?>"
 			<?php
 			if ( isset( $atts['works_for_alt'] ) ) {
 				?>
-				,"alternateName": "<?php echo $atts['works_for_alt']; ?>"
+				,"alternateName": "<?php echo esc_js($atts['works_for_alt']); ?>"
 				<?php } ?>
 			<?php
 			if ( isset( $atts['works_for_url'] ) ) {
 				?>
-				,"url": "<?php echo $atts['works_for_url']; ?>"
+				,"url": "<?php echo esc_js($atts['works_for_url']); ?>"
 				<?php } ?>
 			<?php
 			if ( isset( $atts['works_for_logo'] ) ) {
 				?>
-				,"logo": "<?php echo $atts['works_for_logo']; ?>"
+				,"logo": "<?php echo esc_js($atts['works_for_logo']); ?>"
 				<?php } ?>
 		}
 		<?php } ?>

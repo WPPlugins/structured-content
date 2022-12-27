@@ -11,15 +11,15 @@
 
 foreach ( $atts['elements'] as $element ) {
 	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) : ?>
-		<section class="sc_fs_faq sc_card <?php echo $atts['css_class']; ?>">
+		<section class="sc_fs_faq sc_card <?php echo esc_attr($atts['css_class']); ?>">
 			<div>
-				<?php echo '<' . $atts['question_tag'] . '>' . $element['question'] . '</' . $atts['question_tag'] . '>'; ?>
+				<?php echo '<' . $atts['question_tag'] . '>' . esc_attr($element['question']) . '</' . $atts['question_tag'] . '>'; ?>
 				<div>
 					<?php if ( ! empty( $element['imageID'] ) ) : ?>
 						<figure class="sc_fs_faq__figure">
-							<a href="<?php echo $element['img_url']; ?>" title="<?php echo $element['img_alt']; ?>">
-								<img src="<?php echo $element['thumbnail_url']; ?>"
-									 alt="<?php echo $element['img_alt']; ?>"/>
+							<a href="<?php echo esc_url($element['img_url']); ?>" title="<?php echo esc_attr($element['img_alt']); ?>">
+								<img src="<?php echo esc_url($element['thumbnail_url']); ?>"
+									 alt="<?php echo esc_attr($element['img_alt']); ?>"/>
 							</a>
 						</figure>
 					<?php endif; ?>
@@ -42,7 +42,7 @@ foreach ( $atts['elements'] as $element ) {
 		<?php foreach ( $atts['elements'] as $element ) { ?>
 			{
 				"@type": "Question",
-				"name": "<?php echo esc_attr( $element['question'] ); ?>",
+				"name": "<?php echo esc_js( $element['question'] ); ?>",
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "<?php echo str_replace( '"', '\"', $element['answer'] ); ?>"
@@ -50,7 +50,7 @@ foreach ( $atts['elements'] as $element ) {
 					,
 					"image" : {
 						"@type" : "ImageObject",
-						"contentUrl" : "<?php echo $element['img_url']; ?>"
+						"contentUrl" : "<?php echo esc_js($element['img_url']); ?>"
 					}
 					<?php endif; ?>
 				}

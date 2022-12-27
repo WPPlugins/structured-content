@@ -11,7 +11,7 @@
 
 if ( $atts['html'] === 'true' ) :
 	foreach ( $atts['elements'] as $item ) { ?>
-		<section class="sc_fs_faq sc_card <?php echo $atts['css_class']; ?>">
+		<section class="sc_fs_faq sc_card <?php echo esc_attr($atts['css_class']); ?>">
 			<div>
 				<?php
 				echo '<' . $item['headline'] . '>';
@@ -21,9 +21,9 @@ if ( $atts['html'] === 'true' ) :
 				<div>
 					<?php if ( ! empty( $item['image'] ) ) : ?>
 						<figure>
-							<a href="<?php echo $item['img_url']; ?>" title="<?php echo $item['img_alt']; ?>">
-								<img class="sc_fs_faq__image" src="<?php echo $item['thumbnail_url']; ?>"
-									 alt="<?php echo $item['img_alt']; ?>"/>
+							<a href="<?php echo esc_url($item['img_url']); ?>" title="<?php echo esc_attr($item['img_alt']); ?>">
+								<img class="sc_fs_faq__image" src="<?php echo esc_url($item['thumbnail_url']); ?>"
+									 alt="<?php echo esc_attr($item['img_alt']); ?>"/>
 							</a>
 						</figure>
 					<?php endif; ?>
@@ -46,15 +46,15 @@ endif;
 		<?php foreach ( $atts['elements'] as $element ) { ?>
 			{
 				"@type": "Question",
-				"name": "<?php echo esc_attr( $element['question'] ); ?>",
+				"name": "<?php echo esc_js( $element['question'] ); ?>",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "<?php echo $element['answer']; ?>"
+					"text": "<?php echo esc_js($element['answer']); ?>"
 					<?php if ( ! empty( $element['image'] ) ) : ?>
 					,
 					"image" : {
 						"@type" : "ImageObject",
-						"contentUrl" : "<?php echo $element['img_url']; ?>"
+						"contentUrl" : "<?php echo esc_js($element['img_url']); ?>"
 					}
 					<?php endif; ?>
 				}

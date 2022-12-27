@@ -20,16 +20,16 @@ foreach ( $atts['elements'] as $element ) {
 
 	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) :
 		?>
-		<section class="sc_fs_event sc_card <?php echo $atts['css_class']; ?> <?php echo $atts['className']; ?>">
+		<section class="sc_fs_event sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
 			<?php echo $title; ?>
 			<?php if ( ! empty( $element['image_id'] ) ) : ?>
 				<figure>
-					<a href="<?php echo $element['img_url']; ?>" title="<?php echo $element['img_alt']; ?>">
-						<img src="<?php echo $element['thumbnail_url']; ?>" alt="<?php echo $element['img_alt']; ?>"/>
+					<a href="<?php echo esc_url( $element['img_url']); ?>" title="<?php echo esc_attr($element['img_alt']); ?>">
+						<img src="<?php echo esc_url($element['thumbnail_url']); ?>" alt="<?php echo esc_attr($element['img_alt']); ?>"/>
 					</a>
-					<meta content="<?php echo $element['img_url']; ?>">
-					<meta content="<?php echo $element['img_size'][0]; ?>">
-					<meta content="<?php echo $element['img_size'][1]; ?>">
+					<meta content="<?php echo esc_attr($element['img_url']); ?>">
+					<meta content="<?php echo esc_attr($element['img_size'][0]); ?>">
+					<meta content="<?php echo esc_attr($element['img_size'][1]); ?>">
 				</figure>
 			<?php endif; ?>
 			<p>
@@ -136,7 +136,7 @@ foreach ( $atts['elements'] as $element ) {
 							</div>
 							<div class="wp-block-structured-content-event__online_url">
 								<a target="_blank"
-								   href="<?php echo $element['online_url']; ?>"><?php echo $element['online_url']; ?></a>
+								   href="<?php echo esc_url($element['online_url']); ?>"><?php echo esc_url($element['online_url']); ?></a>
 							</div>
 						</div>
 					<?php } ?>
@@ -252,7 +252,7 @@ foreach ( $atts['elements'] as $element ) {
 									<?php echo __( 'Ticket Website', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-event__offer_url">
-									<a href="<?php echo $element['offer_url']; ?>"><?php echo $element['offer_url']; ?></a>
+									<a href="<?php echo esc_url($element['offer_url']); ?>"><?php echo esc_url($element['offer_url']); ?></a>
 								</div>
 							</div>
 						</div>
@@ -297,9 +297,9 @@ foreach ( $atts['elements'] as $element ) {
 	{
 		"@context": "https://schema.org",
 		"@type": "Event",
-		"eventStatus": "https://schema.org/<?php echo $element['status']; ?>",
-		"eventAttendanceMode": "https://schema.org/<?php echo $element['event_attendance_mode']; ?>",
-		"name": "<?php echo $element['title']; ?>",
+		"eventStatus": "https://schema.org/<?php echo esc_js($element['status']); ?>",
+		"eventAttendanceMode": "https://schema.org/<?php echo esc_js($element['event_attendance_mode']); ?>",
+		"name": "<?php echo esc_js($element['title']); ?>",
 		"startDate": "<?php echo date_i18n( 'c', strtotime( $element['start_date'] ) ); ?>",
 		"endDate": "<?php echo date_i18n( 'c', strtotime( $element['end_date'] ) ); ?>",
 		<?php if ( $element['event_attendance_mode'] === 'EventRescheduled' ) { ?>
@@ -310,21 +310,21 @@ foreach ( $atts['elements'] as $element ) {
 			<?php if ( $element['event_attendance_mode'] !== 'OfflineEventAttendanceMode' ) { ?>
 				{
 				"@type": "VirtualLocation",
-				"url": "<?php echo $element['online_url']; ?>"
+				"url": "<?php echo esc_js($element['online_url']); ?>"
 				}
 			<?php } ?>
 			<?php echo $element['event_attendance_mode'] === 'MixedEventAttendanceMode' ? ',' : ''; ?>
 			<?php if ( $element['event_attendance_mode'] !== 'OnlineEventAttendanceMode' ) { ?>
 			{
 			"@type": "Place",
-			"name": "<?php echo $element['event_location']; ?>",
+			"name": "<?php echo esc_js($element['event_location']); ?>",
 			"address": {
 				"@type": "PostalAddress",
-				"streetAddress" : "<?php echo $element['street_address']; ?>",
-				"addressLocality" : "<?php echo $element['address_locality']; ?>",
-				"postalCode" : "<?php echo $element['postal_code']; ?>",
-				"addressRegion" : "<?php echo $element['address_region']; ?>",
-				"addressCountry": "<?php echo $element['address_country']; ?>"
+				"streetAddress" : "<?php echo esc_js($element['street_address']); ?>",
+				"addressLocality" : "<?php echo esc_js($element['address_locality']); ?>",
+				"postalCode" : "<?php echo esc_js($element['postal_code']); ?>",
+				"addressRegion" : "<?php echo esc_js($element['address_region']); ?>",
+				"addressCountry": "<?php echo esc_js($element['address_country']); ?>"
 				}
 			}
 			<?php } ?>
@@ -336,17 +336,17 @@ foreach ( $atts['elements'] as $element ) {
 	<?php if ( $element['currency_code'] && $element['offer_valid_from'] && $element['offer_availability'] && $element['offer_url'] ) : ?>
 		"offers": {
 			"@type": "Offer",
-			"url": "<?php echo $element['offer_url']; ?>",
+			"url": "<?php echo esc_js($element['offer_url']); ?>",
 			"price": "<?php echo number_format( $element['price'], 2, '.', '' ); ?>",
-			"priceCurrency": "<?php echo $element['currency_code']; ?>",
+			"priceCurrency": "<?php echo esc_js($element['currency_code']); ?>",
 			"availability": "https://schema.org/<?php echo $element['offer_availability']; ?>",
 			"validFrom": "<?php echo date_i18n( 'c', strtotime( $element['offer_valid_from'] ) ); ?>"
 		},
 	<?php endif; ?>
 	<?php if ( $element['performer_name'] && $element['performer'] ) : ?>
 		"performer": {
-			"@type": "<?php echo $element['performer']; ?>",
-			"name": "<?php echo $element['performer_name']; ?>"
+			"@type": "<?php echo esc_js($element['performer']); ?>",
+			"name": "<?php echo esc_js($element['performer_name']); ?>"
 		  },
 	<?php endif; ?>
 		"description": "<?php echo str_replace( '"', '\"', $element['description'] ); ?>"

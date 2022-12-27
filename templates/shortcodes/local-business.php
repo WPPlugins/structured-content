@@ -4,7 +4,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 	$title_ID = isset( $atts['custom_title_id'] ) && $atts['custom_title_id'] !== '' ? sanitize_title( $atts['custom_title_id'] ) : sanitize_title( $atts['business_name'] );
 	$title = '<' . $atts['title_tag'] . ( $atts['generate_title_id'] ? ' id="' . $title_ID . '"' : '' ) . '>' . esc_attr( $atts['business_name'] ) . '</' . $atts['title_tag'] . '>';
 	?>
-	<section class="sc_fs_local_business sc_card <?php echo $atts['className']; ?>">
+	<section class="sc_fs_local_business sc_card <?php echo esc_attr($atts['className']); ?>">
 		<?php echo $title; ?>
 		<?php if ( $atts['description'] ) { ?>
 			<p><?php echo htmlspecialchars_decode( do_shortcode( $atts['description'] ) ); ?></p>
@@ -22,7 +22,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 									<?php echo __( 'E-Mail', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-local_business__email">
-									<a href="mailto:<?php echo $atts['email']; ?>"><?php echo $atts['email']; ?></a>
+									<a href="mailto:<?php echo esc_url($atts['email']); ?>"><?php echo esc_url($atts['email']); ?></a>
 								</div>
 							</div>
 						<?php } ?>
@@ -32,7 +32,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 									<?php echo __( 'Telephone', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-local_business__telephone">
-									<a href="tel:<?php echo $atts['telephone']; ?>"><?php echo $atts['telephone']; ?></a>
+									<a href="tel:<?php echo esc_url($atts['telephone']); ?>"><?php echo esc_url($atts['telephone']); ?></a>
 								</div>
 							</div>
 						<?php } ?>
@@ -42,7 +42,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 									<?php echo __( 'Website', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-local_business__url">
-									<a href="<?php echo $atts['website']; ?>"><?php echo $atts['website']; ?></a>
+									<a href="<?php echo esc_url($atts['website']); ?>"><?php echo esc_url($atts['website']); ?></a>
 								</div>
 							</div>
 						<?php } ?>
@@ -57,14 +57,14 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 										</div>
 										<div>
 											<figure class="sc_business-image-wrapper">
-												<a href="<?php echo $atts['image_url']; ?>"
-												   title="<?php echo $atts['image_alt']; ?>">
-													<img src="<?php echo $atts['image_thumbnail']; ?>"
-														 alt="<?php echo $atts['image_alt']; ?>"/>
+												<a href="<?php echo esc_url($atts['image_url']); ?>"
+												   title="<?php echo esc_attr($atts['image_alt']); ?>">
+													<img src="<?php echo esc_url($atts['image_thumbnail']); ?>"
+														 alt="<?php echo esc_attr( $atts['image_alt']); ?>"/>
 												</a>
-												<meta content="<?php echo $atts['image_url']; ?>">
-												<meta content="<?php echo $atts['image_size'][0]; ?>">
-												<meta content="<?php echo $atts['image_size'][1]; ?>">
+												<meta content="<?php echo esc_attr($atts['image_url']); ?>">
+												<meta content="<?php echo esc_attr($atts['image_size'][0]); ?>">
+												<meta content="<?php echo esc_attr($atts['image_size'][1]); ?>">
 											</figure>
 										</div>
 									</div>
@@ -79,14 +79,14 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 										</div>
 										<div>
 											<figure class="sc_business-logo-wrapper">
-												<a href="<?php echo $atts['logo_url']; ?>"
-												   title="<?php echo $atts['logo_alt']; ?>">
-													<img src="<?php echo $atts['logo_thumbnail']; ?>"
-														 alt="<?php echo $atts['logo_alt']; ?>"/>
+												<a href="<?php echo esc_url($atts['logo_url']); ?>"
+												   title="<?php echo esc_attr($atts['logo_alt']); ?>">
+													<img src="<?php echo esc_url($atts['logo_thumbnail']); ?>"
+														 alt="<?php echo esc_attr($atts['logo_alt']); ?>"/>
 												</a>
-												<meta content="<?php echo $atts['logo_url']; ?>">
-												<meta content="<?php echo $atts['logo_size'][0]; ?>">
-												<meta content="<?php echo $atts['logo_size'][1]; ?>">
+												<meta content="<?php echo esc_attr($atts['logo_url']); ?>">
+												<meta content="<?php echo esc_attr($atts['logo_size'][0]); ?>">
+												<meta content="<?php echo esc_attr($atts['logo_size'][1]); ?>">
 											</figure>
 										</div>
 									</div>
@@ -119,8 +119,8 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 										<?php echo __( 'E-Mail', 'structured-content' ); ?>
 									</div>
 									<div class="wp-block-structured-content-local_business__contact_email">
-										<a href="mailto:<?php echo $atts['contact_email']; ?>">
-											<?php echo $atts['contact_email']; ?>
+										<a href="mailto:<?php echo esc_url($atts['contact_email']); ?>">
+											<?php echo esc_url($atts['contact_email']); ?>
 										</a>
 									</div>
 								</div>
@@ -131,8 +131,8 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 										<?php echo __( 'Url', 'structured-content' ); ?>
 									</div>
 									<div class="wp-block-structured-content-local_business__contact_url">
-										<a href="<?php echo $atts['contact_url']; ?>">
-											<?php echo $atts['contact_url']; ?>
+										<a href="<?php echo esc_url($atts['contact_url']); ?>">
+											<?php echo esc_url($atts['contact_url']); ?>
 										</a>
 									</div>
 								</div>
@@ -143,8 +143,8 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 										<?php echo __( 'Telephone', 'structured-content' ); ?>
 									</div>
 									<div class="wp-block-structured-content-local_business__contact_telephone">
-										<a href="tel:<?php echo $atts['contact_telephone']; ?>">
-											<?php echo $atts['contact_telephone']; ?>
+										<a href="tel:<?php echo esc_url($atts['contact_telephone']); ?>">
+											<?php echo esc_url($atts['contact_telephone']); ?>
 										</a>
 									</div>
 								</div>
@@ -280,7 +280,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 								<?php echo __( 'Map', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-local_business__has_map">
-								<a href="<?php echo $atts['has_map']; ?>"><?php echo $atts['has_map']; ?></a>
+								<a href="<?php echo esc_url($atts['has_map']); ?>"><?php echo esc_url($atts['has_map']); ?></a>
 							</div>
 						</div>
 					<?php } ?>
@@ -312,7 +312,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<div class="wp-block-structured-content-local_business__same_as">
 								<ul>
 									<?php foreach ( $atts['same_as'] as $url ) { ?>
-										<li><a href="<?php echo $url['url']; ?>"><?php echo $url['url']; ?></a></li>
+										<li><a href="<?php echo esc_url($url['url']); ?>"><?php echo esc_url($url['url']); ?></a></li>
 									<?php } ?>
 								</ul>
 							</div>
@@ -328,38 +328,38 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"@context": "http://schema.org",
 		"@type": "LocalBusiness",
 		<?php if ( $atts['website'] !== '' ) { ?>
-		"url": "<?php echo $atts['website']; ?>",
+		"url": "<?php echo esc_js( $atts['website']); ?>",
 		<?php } ?>
 		<?php if ( $atts['logo_url'] !== '' ) { ?>
-		"logo": "<?php echo $atts['logo_url']; ?>",
+		"logo": "<?php echo esc_js( $atts['logo_url']); ?>",
 		<?php } ?>
 		<?php if ( $atts['image_url'] !== '' ) { ?>
-		"image": "<?php echo $atts['image_url']; ?>",
+		"image": "<?php echo esc_js( $atts['image_url']); ?>",
 		<?php } ?>
 		<?php if ( $atts['has_map'] !== '' ) { ?>
-		"hasMap": "<?php echo $atts['has_map']; ?>",
+		"hasMap": "<?php echo esc_js( $atts['has_map']); ?>",
 		<?php } ?>
 		<?php if ( $atts['email'] !== '' ) { ?>
-		"email": "<?php echo $atts['email']; ?>",
+		"email": "<?php echo esc_js( $atts['email']); ?>",
 		<?php } ?>
 
 		<?php if ( $atts['street_address'] !== '' || $atts['address_locality'] !== '' || $atts['address_region'] !== '' || $atts['postal_code'] !== '' || $atts['address_country'] !== '' ) { ?>
 		"address" : {
 			"@type" : "PostalAddress",
 			<?php if ( $atts['street_address'] !== '' ) { ?>
-			"streetAddress" : "<?php echo $atts['street_address']; ?>",
+			"streetAddress" : "<?php echo esc_js( $atts['street_address']); ?>",
 			<?php } ?>
 			<?php if ( $atts['address_locality'] !== '' ) { ?>
-			"addressLocality" : "<?php echo $atts['address_locality']; ?>",
+			"addressLocality" : "<?php echo esc_js( $atts['address_locality']); ?>",
 			<?php } ?>
 			<?php if ( $atts['address_region'] !== '' ) { ?>
-			"addressRegion" : "<?php echo $atts['address_region']; ?>",
+			"addressRegion" : "<?php echo esc_js( $atts['address_region']); ?>",
 			<?php } ?>
 			<?php if ( $atts['postal_code'] !== '' ) { ?>
-			"postalCode" : "<?php echo $atts['postal_code']; ?>",
+			"postalCode" : "<?php echo esc_js( $atts['postal_code']); ?>",
 			<?php } ?>
 			<?php if ( $atts['address_country'] !== '' ) { ?>
-			"addressCountry": "<?php echo $atts['address_country']; ?>"
+			"addressCountry": "<?php echo esc_js( $atts['address_country']); ?>"
 			<?php } ?>
 		},
 		<?php } ?>
@@ -367,53 +367,53 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		<?php if ( $atts['contact_type'] !== '' ) { ?>
 		"contactPoint": {
 			"@type": "ContactPoint",
-			"contactType": "<?php echo $atts['contact_type']; ?>",
+			"contactType": "<?php echo esc_js( $atts['contact_type']); ?>",
 			<?php if ( $atts['contact_telephone'] !== '' ) { ?>
-			"telephone": "<?php echo $atts['contact_telephone']; ?>",
+			"telephone": "<?php echo esc_js( $atts['contact_telephone']); ?>",
 			<?php } ?>
 			<?php if ( $atts['contact_email'] !== '' ) { ?>
-			"email": "<?php echo $atts['contact_email']; ?>",
+			"email": "<?php echo esc_js( $atts['contact_email']); ?>",
 			<?php } ?>
 			<?php if ( $atts['contact_url'] !== '' ) { ?>
-			"url": "<?php echo $atts['contact_url']; ?>"
+			"url": "<?php echo esc_js( $atts['contact_url']); ?>"
 			<?php } ?>
 		},
 		<?php } ?>
 
 		<?php if ( $atts['description'] !== '' ) { ?>
-		"description": "<?php echo $atts['description']; ?>",
+		"description": "<?php echo esc_js( $atts['description']); ?>",
 		<?php } ?>
 		<?php if ( $atts['business_name'] !== '' ) { ?>
-		"name": "<?php echo $atts['business_name']; ?>",
+		"name": "<?php echo esc_js( $atts['business_name']); ?>",
 		<?php } ?>
 		<?php if ( $atts['price_range'] !== '' ) { ?>
-		"priceRange": "<?php echo $atts['price_range']; ?>",
+		"priceRange": "<?php echo esc_js( $atts['price_range']); ?>",
 		<?php } ?>
 		<?php if ( $atts['telephone'] !== '' ) { ?>
-		"telephone": "<?php echo $atts['telephone']; ?>",
+		"telephone": "<?php echo esc_js( $atts['telephone']); ?>",
 		<?php } ?>
 
 		<?php if ( $atts['currencies_accepted'] !== '' ) { ?>
-		"currenciesAccepted": "<?php echo $atts['currencies_accepted']; ?>",
+		"currenciesAccepted": "<?php echo esc_js( $atts['currencies_accepted']); ?>",
 		<?php } ?>
 
 		<?php if ( $atts['latitude'] !== '' && $atts['longitude'] !== '' ) { ?>
 		"geo": {
 			"@type": "GeoCoordinates",
-			"latitude": "<?php echo $atts['latitude']; ?>",
-			"longitude": "<?php echo $atts['longitude']; ?>"
+			"latitude": "<?php echo esc_js( $atts['latitude']); ?>",
+			"longitude": "<?php echo esc_js( $atts['longitude']); ?>"
 		},
 		<?php } ?>
 
 		<?php if ( $atts['founding_date'] !== '' ) { ?>
-		"foundingDate": "<?php echo $atts['founding_date']; ?>",
+		"foundingDate": "<?php echo esc_js( $atts['founding_date']); ?>",
 		<?php } ?>
 
 		<?php if ( count( $atts['opening_hours'] ) > 0 ) { ?>
 		"openingHours" : [
 				<?php
 				foreach ( $atts['opening_hours'] as $index => $opening ) :
-					echo '"' . $opening['opening'] . '"';
+					echo '"' . esc_js($opening['opening']) . '"';
 					echo $index !== count( $atts['opening_hours'] ) - 1 ? ", \n" : " \n";
 	endforeach;
 				?>
@@ -424,7 +424,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"sameAs" : [
 			<?php
 			foreach ( $atts['same_as'] as $index => $url ) :
-				echo '"' . $url['url'] . '"';
+				echo '"' . esc_js($url['url']) . '"';
 				echo $index !== count( $atts['same_as'] ) - 1 ? ", \n" : " \n";
 	endforeach;
 			?>

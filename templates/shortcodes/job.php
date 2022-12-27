@@ -18,7 +18,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 
 	?>
 
-	<section class="sc_fs_job sc_card <?php echo $atts['css_class']; ?> <?php echo $atts['className']; ?>">
+	<section class="sc_fs_job sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
 		<?php echo $title; ?>
 		<p>
 			<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
@@ -43,7 +43,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 								<?php echo __( 'Same as (Website / Social Media)', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-job__sameAs">
-								<a href="<?php echo $atts['same_as']; ?>"><?php echo $atts['same_as']; ?></a>
+								<a href="<?php echo esc_url($atts['same_as']); ?>"><?php echo esc_url($atts['same_as']); ?></a>
 							</div>
 						</div>
 					</div>
@@ -55,14 +55,14 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 								</div>
 								<div>
 									<figure class="sc_company-logo-wrapper">
-										<a href="<?php echo $atts['logo_url']; ?>"
-										   title="<?php echo $atts['logo_alt']; ?>">
-											<img src="<?php echo $atts['thumbnail_url']; ?>"
-												 alt="<?php echo $atts['logo_alt']; ?>"/>
+										<a href="<?php echo esc_url($atts['logo_url']); ?>"
+										   title="<?php echo esc_attr($atts['logo_alt']); ?>">
+											<img src="<?php echo esc_url($atts['thumbnail_url']); ?>"
+												 alt="<?php echo esc_attr($atts['logo_alt']); ?>"/>
 										</a>
-										<meta content="<?php echo $atts['logo_url']; ?>">
-										<meta content="<?php echo $atts['logo_size'][0]; ?>">
-										<meta content="<?php echo $atts['logo_size'][1]; ?>">
+										<meta content="<?php echo esc_url($atts['logo_url']); ?>">
+										<meta content="<?php echo esc_attr($atts['logo_size'][0]); ?>">
+										<meta content="<?php echo esc_attr($atts['logo_size'][1]); ?>">
 									</figure>
 								</div>
 							</div>
@@ -241,7 +241,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
   {
 		"@context" : "http://schema.org/",
 		"@type" : "JobPosting",
-		"title" : "<?php echo $atts['title']; ?>",
+		"title" : "<?php echo esc_js($atts['title']); ?>",
 		"description" : "<?php echo str_replace( '"', '\"', $content ); ?>",
 		"datePosted" : "<?php echo get_the_date( 'c', get_the_ID() ); ?>",
 		"validThrough" : "<?php echo date_i18n( 'c', strtotime( $atts['valid_through'] ) ); ?>",
@@ -249,7 +249,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"hiringOrganization" : {
 			"@type" : "Organization",
 			"name" : "<?php echo $atts['company_name']; ?>",
-			"sameAs" : "<?php echo $atts['same_as']; ?>"
+			"sameAs" : "<?php echo esc_js($atts['same_as']); ?>"
 			<?php if ( $atts['logo_id'] ) : ?>
 			,"logo" : "<?php echo wp_get_attachment_url( $atts['logo_id'] ); ?>"
 			<?php endif; ?>
@@ -257,11 +257,11 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"jobLocation" : { "@type" : "Place",
 			"address" : {
 				"@type" : "PostalAddress",
-				"streetAddress" : "<?php echo $atts['street_address']; ?>",
-				"addressLocality" : "<?php echo $atts['address_locality']; ?>",
-				"addressRegion" : "<?php echo $atts['address_region']; ?>",
-				"postalCode" : "<?php echo $atts['postal_code']; ?>",
-				"addressCountry": "<?php echo $atts['address_country']; ?>"
+				"streetAddress" : "<?php echo esc_js($atts['street_address']); ?>",
+				"addressLocality" : "<?php echo esc_js($atts['address_locality']); ?>",
+				"addressRegion" : "<?php echo esc_js($atts['address_region']); ?>",
+				"postalCode" : "<?php echo esc_js($atts['postal_code']); ?>",
+				"addressCountry": "<?php echo esc_js($atts['address_country']); ?>"
 			}
 		}
 		<?php
@@ -271,11 +271,11 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		<?php if ( $atts['currency_code'] && $atts['quantitative_value'] && $atts['base_salary'] ) : ?>
 		,"baseSalary": {
 			"@type": "MonetaryAmount",
-			"currency": "<?php echo $atts['currency_code']; ?>",
+			"currency": "<?php echo esc_js($atts['currency_code']); ?>",
 			"value": {
 				"@type": "QuantitativeValue",
 				"value": <?php echo number_format( $atts['quantitative_value'], 2, '.', '' ); ?>,
-				"unitText": "<?php echo $atts['base_salary']; ?>"
+				"unitText": "<?php echo esc_js($atts['base_salary']); ?>"
 			}
 		}
 		<?php endif; ?>

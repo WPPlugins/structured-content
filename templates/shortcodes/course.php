@@ -16,7 +16,7 @@ foreach ( $atts['elements'] as $element ) {
 	$title = '<' . $atts['title_tag'] . ( $atts['generate_title_id'] ? ' id="' . $title_ID . '"' : '' ) . '>' . esc_attr( $element['title'] ) . '</' . $atts['title_tag'] . '>';
 
 	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) : ?>
-		<section class="sc_fs_course sc_card <?php echo $atts['css_class']; ?> <?php echo $atts['className']; ?>">
+		<section class="sc_fs_course sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
 			<?php echo $title; ?>
 			<p>
 				<?php echo htmlspecialchars_decode( do_shortcode( $element['description'] ) ); ?>
@@ -40,7 +40,7 @@ foreach ( $atts['elements'] as $element ) {
 								<?php echo __( 'Same as (Website / Social Media)', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-event__sameAs">
-								<a href="<?php echo $element['provider_same_as']; ?>"><?php echo $element['provider_same_as']; ?></a>
+								<a href="<?php echo esc_url($element['provider_same_as']); ?>"><?php echo esc_url($element['provider_same_as']); ?></a>
 							</div>
 						</div>
 					</div>
@@ -57,13 +57,13 @@ foreach ( $atts['elements'] as $element ) {
 		{
 			"@context": "http://schema.org",
 			"@type": "Course",
-			"name": "<?php echo $element['title']; ?>",
+			"name": "<?php echo esc_js($element['title']); ?>",
 			"description": "<?php echo str_replace( '"', '\"', $element['description'] ); ?>"
 			<?php if ( ! empty( $element['provider_name'] ) && ! empty( $element['provider_same_as'] ) ) : ?>
 			,"provider": {
 				"@type": "Organization",
-				"name": "<?php echo $element['provider_name']; ?>",
-				"sameAs": "<?php echo $element['provider_same_as']; ?>"
+				"name": "<?php echo esc_js($element['provider_name']); ?>",
+				"sameAs": "<?php echo esc_js($element['provider_same_as']); ?>"
 			}
 			<?php endif; ?>
 		}
