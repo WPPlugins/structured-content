@@ -49,7 +49,7 @@ endif;
 				"name": "<?php echo esc_js( $element['question'] ); ?>",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "<?php echo esc_js($element['answer']); ?>"
+					"text": "<?php echo addcslashes( $element['answer'], '"\\' ); ?>"
 					<?php if ( ! empty( $element['image'] ) ) : ?>
 					,
 					"image" : {

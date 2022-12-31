@@ -6,6 +6,15 @@ Here we document the development of the plugin and give an outlook on the upcomi
 - [PATCH] Compatibility with WP 6.1.1
 - [SECURITY] Escaping Output of Blocks and Shortcodes
 
+## 1.5.2 - 2022-12-31
+
+- [PATCH] Wrong Escaping of HTML in FAQPage JSON-LD
+
+## 1.5.1 - 2022-12-27
+
+- [PATCH] Compatibility with WP 6.1.1
+- [SECURITY] Escaping Output of Blocks and Shortcodes
+
 ## 1.5 - 2022-07-08
 
 - [FEATURE] New Gutenberg block LocalBusiness

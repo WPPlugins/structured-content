@@ -82,12 +82,4 @@ foreach ( $atts['elements'] as $element ) {
 	<?php } ?>
 		]
 	}
-
-
-
-
-
-
-
-
 </script>
