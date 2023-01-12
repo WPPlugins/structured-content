@@ -42,15 +42,15 @@ foreach ( $atts['elements'] as $element ) {
 		<?php foreach ( $atts['elements'] as $element ) { ?>
 			{
 				"@type": "Question",
-				"name": "<?php echo esc_js( $element['question'] ); ?>",
+				"name": "<?php echo wpsc_esc_jsonld( $element['question'] ); ?>",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "<?php echo str_replace( '"', '\"', $element['answer'] ); ?>"
+					"text": "<?php echo wpsc_esc_jsonld( wpsc_esc_strip_content( $element['answer']) ); ?>"
 					<?php if ( ! empty( $element['imageID'] ) ) : ?>
 					,
 					"image" : {
 						"@type" : "ImageObject",
-						"contentUrl" : "<?php echo esc_js($element['img_url']); ?>"
+						"contentUrl" : "<?php echo wpsc_esc_jsonld($element['img_url']); ?>"
 					}
 					<?php endif; ?>
 				}

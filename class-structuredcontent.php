@@ -5,7 +5,7 @@
  * Description: Pimp your content with some feature boxes, which labels the output with micro formats http://schema.org/
  * Author: Gordon Böhme, Antonio Leutsch
  * Author URI: https://wpsc-plugin.com
- * Version: 1.5.2
+ * Version: 1.5.3
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: structured-content
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const STRUCTURED_CONTENT_VERSION = '1.5.2';
+const STRUCTURED_CONTENT_VERSION = '1.5.3';
 define( 'STRUCTURED_CONTENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STRUCTURED_CONTENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
@@ -177,3 +177,62 @@ if ( function_exists( 'is_multisite' ) && is_multisite() ) {
 } else {
 	StructuredContent();
 }
+
+
+/**
+ * Helper Function to escape in json-ld string.
+ */
+function wpsc_esc_jsonld( $string ) {
+
+	$string = str_replace( '"', '\"', $string );
+
+	$string = apply_filters( 'structured_content_esc_jsonld_filter', $string );
+
+	return $string;
+}
+
+/**
+ * Helper Function to escape in json-ld string.
+ */
+function wpsc_esc_strip_content( $content ) {
+
+	$allowedTags = array(
+		'h1',
+		'h2',
+		'h3',
+		'h4',
+		'h5',
+		'h6',
+		'br',
+		'ol',
+		'ul',
+		'li',
+		'a',
+		'p',
+		'p',
+		'div',
+		'b',
+		'strong',
+		'i',
+		'em',
+	);
+
+	$allowedTags = apply_filters( 'structured_content_allowed_tags', $allowedTags );
+
+	// Remove not allowed Tags
+	$content = strip_tags( $content, $allowedTags );
+	// Remove Attributes from Tags
+	$content = preg_replace( '/<([a-z][a-z0-9]*)[^>]*?(\/?)>/si', '<$1$2>', $content );
+
+	$content = apply_filters( 'structured_content_esc_strip_content_filter', $content );
+
+	if (apply_filters('structured_content_esc_strip_content_trim', true)) {
+		// trim whitespace between HTML tags
+		$content = preg_replace( '/>\s+</', '><', $content );
+		// trim whitespace from the beginning and end of a string
+		$content = trim( $content );
+	}
+
+	return $content;
+}
+

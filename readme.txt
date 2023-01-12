@@ -6,7 +6,7 @@ Donate link: https://paypal.me/antonioleutsch
 Requires at least: 5.0
 Tested up to: 6.1.1
 Requires PHP: 7.0
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,10 @@ We will continuously offer new structured data elements and deliver them as upda
 4. Adding a FAQPage section in Gutenberg
 
 == Changelog ==
+
+= 1.5.3 =
+* [PATCH] Custom Escaping Function for JSON-LD
+* [PATCH] Custom Strip Tags Function for JSON-LD
 
 = 1.5.2 =
 * [PATCH] Wrong Escaping of HTML in FAQPage JSON-LD

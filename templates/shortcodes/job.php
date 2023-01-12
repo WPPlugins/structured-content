@@ -241,15 +241,15 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
   {
 		"@context" : "http://schema.org/",
 		"@type" : "JobPosting",
-		"title" : "<?php echo esc_js($atts['title']); ?>",
-		"description" : "<?php echo str_replace( '"', '\"', $content ); ?>",
+		"title" : "<?php echo wpsc_esc_jsonld($atts['title']); ?>",
+		"description" : "<?php echo wpsc_esc_jsonld( wpsc_esc_strip_content($content )); ?>",
 		"datePosted" : "<?php echo get_the_date( 'c', get_the_ID() ); ?>",
 		"validThrough" : "<?php echo date_i18n( 'c', strtotime( $atts['valid_through'] ) ); ?>",
 		"employmentType" : "<?php echo $atts['employment_type']; ?>",
 		"hiringOrganization" : {
 			"@type" : "Organization",
 			"name" : "<?php echo $atts['company_name']; ?>",
-			"sameAs" : "<?php echo esc_js($atts['same_as']); ?>"
+			"sameAs" : "<?php echo wpsc_esc_jsonld($atts['same_as']); ?>"
 			<?php if ( $atts['logo_id'] ) : ?>
 			,"logo" : "<?php echo wp_get_attachment_url( $atts['logo_id'] ); ?>"
 			<?php endif; ?>
@@ -257,11 +257,11 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"jobLocation" : { "@type" : "Place",
 			"address" : {
 				"@type" : "PostalAddress",
-				"streetAddress" : "<?php echo esc_js($atts['street_address']); ?>",
-				"addressLocality" : "<?php echo esc_js($atts['address_locality']); ?>",
-				"addressRegion" : "<?php echo esc_js($atts['address_region']); ?>",
-				"postalCode" : "<?php echo esc_js($atts['postal_code']); ?>",
-				"addressCountry": "<?php echo esc_js($atts['address_country']); ?>"
+				"streetAddress" : "<?php echo wpsc_esc_jsonld($atts['street_address']); ?>",
+				"addressLocality" : "<?php echo wpsc_esc_jsonld($atts['address_locality']); ?>",
+				"addressRegion" : "<?php echo wpsc_esc_jsonld($atts['address_region']); ?>",
+				"postalCode" : "<?php echo wpsc_esc_jsonld($atts['postal_code']); ?>",
+				"addressCountry": "<?php echo wpsc_esc_jsonld($atts['address_country']); ?>"
 			}
 		}
 		<?php
@@ -271,11 +271,11 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		<?php if ( $atts['currency_code'] && $atts['quantitative_value'] && $atts['base_salary'] ) : ?>
 		,"baseSalary": {
 			"@type": "MonetaryAmount",
-			"currency": "<?php echo esc_js($atts['currency_code']); ?>",
+			"currency": "<?php echo wpsc_esc_jsonld($atts['currency_code']); ?>",
 			"value": {
 				"@type": "QuantitativeValue",
 				"value": <?php echo number_format( $atts['quantitative_value'], 2, '.', '' ); ?>,
-				"unitText": "<?php echo esc_js($atts['base_salary']); ?>"
+				"unitText": "<?php echo wpsc_esc_jsonld($atts['base_salary']); ?>"
 			}
 		}
 		<?php endif; ?>

@@ -311,19 +311,19 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"address" : {
 			"@type" : "PostalAddress",
 			<?php if ( ! empty( $atts['street_address'] ) ) { ?>
-			"streetAddress" : "<?php echo esc_js($atts['street_address']); ?>",
+			"streetAddress" : "<?php echo wpsc_esc_jsonld($atts['street_address']); ?>",
 			<?php } ?>
 			<?php if ( ! empty( $atts['address_locality'] ) ) { ?>
-			"addressLocality" : "<?php echo esc_js($atts['address_locality']); ?>",
+			"addressLocality" : "<?php echo wpsc_esc_jsonld($atts['address_locality']); ?>",
 			<?php } ?>
 			<?php if ( ! empty( $atts['address_region'] ) ) { ?>
-			"addressRegion" : "<?php echo esc_js($atts['address_region']); ?>",
+			"addressRegion" : "<?php echo wpsc_esc_jsonld($atts['address_region']); ?>",
 			<?php } ?>
 			<?php if ( ! empty( $atts['postal_code'] ) ) { ?>
-			"postalCode" : "<?php echo esc_js($atts['postal_code']); ?>",
+			"postalCode" : "<?php echo wpsc_esc_jsonld($atts['postal_code']); ?>",
 			<?php } ?>
 			<?php if ( ! empty( $atts['address_country'] ) ) { ?>
-			"addressCountry": "<?php echo esc_js($atts['address_country']); ?>"
+			"addressCountry": "<?php echo wpsc_esc_jsonld($atts['address_country']); ?>"
 			<?php } ?>
 		},
 		<?php } ?>
@@ -331,41 +331,41 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		if ( isset( $atts['links'] ) && ! empty( $atts['links'] ) ) {
 			echo '"colleague": [';
 			foreach ( $atts['links'] as $link => $url ) :
-				echo '"' . esc_url($url) . '"';
+				echo '"' . wpsc_esc_jsonld($url) . '"';
 				echo $link !== count( $atts['links'] ) - 1 ? ", \n" : " \n";
 		endforeach;
 			echo '],';
 		}
 		?>
 		<?php if ( ! empty( $atts['birthdate'] ) ) { ?>
-			"birthDate": "<?php echo esc_js($atts['birthdate']); ?>",
+			"birthDate": "<?php echo wpsc_esc_jsonld($atts['birthdate']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['email'] ) ) { ?>
-			"email": "<?php echo esc_js($atts['email']); ?>",
+			"email": "<?php echo wpsc_esc_jsonld($atts['email']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['image_id'] ) ) { ?>
 			"image": "<?php echo wp_get_attachment_url( $atts['image_id'] ); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['job_title'] ) ) { ?>
-			"jobTitle": "<?php echo esc_js($atts['job_title']); ?>",
+			"jobTitle": "<?php echo wpsc_esc_jsonld($atts['job_title']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['person_name'] ) ) { ?>
-			"name": "<?php echo esc_js($atts['person_name']); ?>",
+			"name": "<?php echo wpsc_esc_jsonld($atts['person_name']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['telephone'] ) ) { ?>
-			"telephone": "<?php echo esc_js($atts['telephone']); ?>",
+			"telephone": "<?php echo wpsc_esc_jsonld($atts['telephone']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['url'] ) ) { ?>
-			"url": "<?php echo esc_js($atts['url']); ?>",
+			"url": "<?php echo wpsc_esc_jsonld($atts['url']); ?>",
 		<?php } ?>
 		<?php if ( ! empty( $atts['alternate_name'] ) ) { ?>
-			"alternateName" : "<?php echo esc_js($atts['alternate_name']); ?>",
+			"alternateName" : "<?php echo wpsc_esc_jsonld($atts['alternate_name']); ?>",
 		<?php } ?>
 		<?php if ( isset( $atts['same_as'] ) && count( $atts['same_as'] ) > 0 ) { ?>
 		"sameAs" : [
 			<?php
 			foreach ( $atts['same_as'] as $link => $url ) :
-				echo '"' . esc_url($url) . '"';
+				echo '"' . wpsc_esc_jsonld($url) . '"';
 				echo $link !== count( $atts['same_as'] ) - 1 ? ", \n" : " \n";
 	endforeach;
 			?>
@@ -374,21 +374,21 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		<?php if ( isset( $atts['works_for_name'] ) && ! empty( $atts['works_for_name'] ) ) { ?>
 		"worksFor": {
 			"@type": "Organization",
-			"name": "<?php echo esc_js($atts['works_for_name']); ?>"
+			"name": "<?php echo wpsc_esc_jsonld($atts['works_for_name']); ?>"
 			<?php
 			if ( isset( $atts['works_for_alt'] ) ) {
 				?>
-				,"alternateName": "<?php echo esc_js($atts['works_for_alt']); ?>"
+				,"alternateName": "<?php echo wpsc_esc_jsonld($atts['works_for_alt']); ?>"
 				<?php } ?>
 			<?php
 			if ( isset( $atts['works_for_url'] ) ) {
 				?>
-				,"url": "<?php echo esc_js($atts['works_for_url']); ?>"
+				,"url": "<?php echo wpsc_esc_jsonld($atts['works_for_url']); ?>"
 				<?php } ?>
 			<?php
 			if ( isset( $atts['works_for_logo'] ) ) {
 				?>
-				,"logo": "<?php echo esc_js($atts['works_for_logo']); ?>"
+				,"logo": "<?php echo wpsc_esc_jsonld($atts['works_for_logo']); ?>"
 				<?php } ?>
 		}
 		<?php } ?>

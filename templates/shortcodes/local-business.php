@@ -328,38 +328,38 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"@context": "http://schema.org",
 		"@type": "LocalBusiness",
 		<?php if ( $atts['website'] !== '' ) { ?>
-		"url": "<?php echo esc_js( $atts['website']); ?>",
+		"url": "<?php echo wpsc_esc_jsonld( $atts['website']); ?>",
 		<?php } ?>
 		<?php if ( $atts['logo_url'] !== '' ) { ?>
-		"logo": "<?php echo esc_js( $atts['logo_url']); ?>",
+		"logo": "<?php echo wpsc_esc_jsonld( $atts['logo_url']); ?>",
 		<?php } ?>
 		<?php if ( $atts['image_url'] !== '' ) { ?>
-		"image": "<?php echo esc_js( $atts['image_url']); ?>",
+		"image": "<?php echo wpsc_esc_jsonld( $atts['image_url']); ?>",
 		<?php } ?>
 		<?php if ( $atts['has_map'] !== '' ) { ?>
-		"hasMap": "<?php echo esc_js( $atts['has_map']); ?>",
+		"hasMap": "<?php echo wpsc_esc_jsonld( $atts['has_map']); ?>",
 		<?php } ?>
 		<?php if ( $atts['email'] !== '' ) { ?>
-		"email": "<?php echo esc_js( $atts['email']); ?>",
+		"email": "<?php echo wpsc_esc_jsonld( $atts['email']); ?>",
 		<?php } ?>
 
 		<?php if ( $atts['street_address'] !== '' || $atts['address_locality'] !== '' || $atts['address_region'] !== '' || $atts['postal_code'] !== '' || $atts['address_country'] !== '' ) { ?>
 		"address" : {
 			"@type" : "PostalAddress",
 			<?php if ( $atts['street_address'] !== '' ) { ?>
-			"streetAddress" : "<?php echo esc_js( $atts['street_address']); ?>",
+			"streetAddress" : "<?php echo wpsc_esc_jsonld( $atts['street_address']); ?>",
 			<?php } ?>
 			<?php if ( $atts['address_locality'] !== '' ) { ?>
-			"addressLocality" : "<?php echo esc_js( $atts['address_locality']); ?>",
+			"addressLocality" : "<?php echo wpsc_esc_jsonld( $atts['address_locality']); ?>",
 			<?php } ?>
 			<?php if ( $atts['address_region'] !== '' ) { ?>
-			"addressRegion" : "<?php echo esc_js( $atts['address_region']); ?>",
+			"addressRegion" : "<?php echo wpsc_esc_jsonld( $atts['address_region']); ?>",
 			<?php } ?>
 			<?php if ( $atts['postal_code'] !== '' ) { ?>
-			"postalCode" : "<?php echo esc_js( $atts['postal_code']); ?>",
+			"postalCode" : "<?php echo wpsc_esc_jsonld( $atts['postal_code']); ?>",
 			<?php } ?>
 			<?php if ( $atts['address_country'] !== '' ) { ?>
-			"addressCountry": "<?php echo esc_js( $atts['address_country']); ?>"
+			"addressCountry": "<?php echo wpsc_esc_jsonld( $atts['address_country']); ?>"
 			<?php } ?>
 		},
 		<?php } ?>
@@ -367,53 +367,53 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		<?php if ( $atts['contact_type'] !== '' ) { ?>
 		"contactPoint": {
 			"@type": "ContactPoint",
-			"contactType": "<?php echo esc_js( $atts['contact_type']); ?>",
+			"contactType": "<?php echo wpsc_esc_jsonld( $atts['contact_type']); ?>",
 			<?php if ( $atts['contact_telephone'] !== '' ) { ?>
-			"telephone": "<?php echo esc_js( $atts['contact_telephone']); ?>",
+			"telephone": "<?php echo wpsc_esc_jsonld( $atts['contact_telephone']); ?>",
 			<?php } ?>
 			<?php if ( $atts['contact_email'] !== '' ) { ?>
-			"email": "<?php echo esc_js( $atts['contact_email']); ?>",
+			"email": "<?php echo wpsc_esc_jsonld( $atts['contact_email']); ?>",
 			<?php } ?>
 			<?php if ( $atts['contact_url'] !== '' ) { ?>
-			"url": "<?php echo esc_js( $atts['contact_url']); ?>"
+			"url": "<?php echo wpsc_esc_jsonld( $atts['contact_url']); ?>"
 			<?php } ?>
 		},
 		<?php } ?>
 
 		<?php if ( $atts['description'] !== '' ) { ?>
-		"description": "<?php echo esc_js( $atts['description']); ?>",
+		"description": "<?php echo wpsc_esc_jsonld( $atts['description']); ?>",
 		<?php } ?>
 		<?php if ( $atts['business_name'] !== '' ) { ?>
-		"name": "<?php echo esc_js( $atts['business_name']); ?>",
+		"name": "<?php echo wpsc_esc_jsonld( $atts['business_name']); ?>",
 		<?php } ?>
 		<?php if ( $atts['price_range'] !== '' ) { ?>
-		"priceRange": "<?php echo esc_js( $atts['price_range']); ?>",
+		"priceRange": "<?php echo wpsc_esc_jsonld( $atts['price_range']); ?>",
 		<?php } ?>
 		<?php if ( $atts['telephone'] !== '' ) { ?>
-		"telephone": "<?php echo esc_js( $atts['telephone']); ?>",
+		"telephone": "<?php echo wpsc_esc_jsonld( $atts['telephone']); ?>",
 		<?php } ?>
 
 		<?php if ( $atts['currencies_accepted'] !== '' ) { ?>
-		"currenciesAccepted": "<?php echo esc_js( $atts['currencies_accepted']); ?>",
+		"currenciesAccepted": "<?php echo wpsc_esc_jsonld( $atts['currencies_accepted']); ?>",
 		<?php } ?>
 
 		<?php if ( $atts['latitude'] !== '' && $atts['longitude'] !== '' ) { ?>
 		"geo": {
 			"@type": "GeoCoordinates",
-			"latitude": "<?php echo esc_js( $atts['latitude']); ?>",
-			"longitude": "<?php echo esc_js( $atts['longitude']); ?>"
+			"latitude": "<?php echo wpsc_esc_jsonld( $atts['latitude']); ?>",
+			"longitude": "<?php echo wpsc_esc_jsonld( $atts['longitude']); ?>"
 		},
 		<?php } ?>
 
 		<?php if ( $atts['founding_date'] !== '' ) { ?>
-		"foundingDate": "<?php echo esc_js( $atts['founding_date']); ?>",
+		"foundingDate": "<?php echo wpsc_esc_jsonld( $atts['founding_date']); ?>",
 		<?php } ?>
 
 		<?php if ( count( $atts['opening_hours'] ) > 0 ) { ?>
 		"openingHours" : [
 				<?php
 				foreach ( $atts['opening_hours'] as $index => $opening ) :
-					echo '"' . esc_js($opening['opening']) . '"';
+					echo '"' . wpsc_esc_jsonld($opening['opening']) . '"';
 					echo $index !== count( $atts['opening_hours'] ) - 1 ? ", \n" : " \n";
 	endforeach;
 				?>
@@ -424,7 +424,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 		"sameAs" : [
 			<?php
 			foreach ( $atts['same_as'] as $index => $url ) :
-				echo '"' . esc_js($url['url']) . '"';
+				echo '"' . wpsc_esc_jsonld($url['url']) . '"';
 				echo $index !== count( $atts['same_as'] ) - 1 ? ", \n" : " \n";
 	endforeach;
 			?>

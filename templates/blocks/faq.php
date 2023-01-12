@@ -56,24 +56,18 @@ foreach ( $atts['elements'] as $element ) {
 		"@context": "https://schema.org",
 		"@type": "FAQPage",
 		"mainEntity": [
-		<?php
-		foreach ( $atts['elements'] as $element ) {
-			// Remove not allowed Tags
-			$content = strip_tags( $element->content, $allowedTags );
-			// Remove Attributes from Tags
-			$content = preg_replace( '/<([a-z][a-z0-9]*)[^>]*?(\/?)>/si', '<$1$2>', $content );
-			?>
+		<?php foreach ( $atts['elements'] as $element ) { ?>
 			{
 				"@type": "Question",
-				"name": "<?php echo esc_attr( $element->atts->question ); ?>",
+				"name": "<?php echo wpsc_esc_jsonld( $element->atts->question ); ?>",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "<?php echo addcslashes( $content, '"\\' ); ?>"
+					"text": "<?php echo wpsc_esc_jsonld( wpsc_esc_strip_content($element->content)); ?>"
 					<?php if ( $element->atts->thumbnailImageUrl ) { ?>
 					,
 					"image" : {
 						"@type" : "ImageObject",
-						"contentUrl" : "<?php echo esc_js($element->atts->thumbnailImageUrl); ?>"
+						"contentUrl" : "<?php echo wpsc_esc_jsonld($element->atts->thumbnailImageUrl); ?>"
 					}
 					<?php } ?>
 				}

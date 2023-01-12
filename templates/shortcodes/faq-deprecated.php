@@ -42,15 +42,15 @@ if ( $atts['html'] === 'true' ) : ?>
 		"mainEntity": [
 			{
 				"@type": "Question",
-				"name": "<?php echo esc_js( $atts['question'] ); ?>",
+				"name": "<?php echo wpsc_esc_jsonld( $atts['question'] ); ?>",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "<?php echo str_replace( '"', '\"', $content ); ?>"
+					"text": "<?php echo wpsc_esc_jsonld( wpsc_esc_strip_content( $content ) ); ?>"
 					<?php if ( ! empty( $atts['img'] ) ) : ?>
 					,
 					"image" : {
 						"@type" : "ImageObject",
-						"contentUrl" : "<?php echo esc_js($atts['img_url']); ?>"
+						"contentUrl" : "<?php echo wpsc_esc_jsonld($atts['img_url']); ?>"
 					}
 					<?php endif; ?>
 				}

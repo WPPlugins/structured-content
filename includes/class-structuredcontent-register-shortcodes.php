@@ -289,27 +289,6 @@ class StructuredContent_Shortcodes {
 				$atts
 			);
 
-			$allowedTags = array(
-				'h1',
-				'h2',
-				'h3',
-				'h4',
-				'h5',
-				'h6',
-				'br',
-				'ol',
-				'ul',
-				'li',
-				'a',
-				'p',
-				'p',
-				'div',
-				'b',
-				'strong',
-				'i',
-				'em',
-			);
-
 			ob_start();
 			include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/blocks/faq.php';
 			$output = ob_get_contents();

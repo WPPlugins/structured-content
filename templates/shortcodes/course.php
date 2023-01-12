@@ -57,13 +57,13 @@ foreach ( $atts['elements'] as $element ) {
 		{
 			"@context": "http://schema.org",
 			"@type": "Course",
-			"name": "<?php echo esc_js($element['title']); ?>",
-			"description": "<?php echo str_replace( '"', '\"', $element['description'] ); ?>"
+			"name": "<?php echo wpsc_esc_jsonld($element['title']); ?>",
+			"description": "<?php echo wpsc_esc_jsonld( $element['description']); ?>"
 			<?php if ( ! empty( $element['provider_name'] ) && ! empty( $element['provider_same_as'] ) ) : ?>
 			,"provider": {
 				"@type": "Organization",
-				"name": "<?php echo esc_js($element['provider_name']); ?>",
-				"sameAs": "<?php echo esc_js($element['provider_same_as']); ?>"
+				"name": "<?php echo wpsc_esc_jsonld($element['provider_name']); ?>",
+				"sameAs": "<?php echo wpsc_esc_jsonld($element['provider_same_as']); ?>"
 			}
 			<?php endif; ?>
 		}

@@ -297,9 +297,9 @@ foreach ( $atts['elements'] as $element ) {
 	{
 		"@context": "https://schema.org",
 		"@type": "Event",
-		"eventStatus": "https://schema.org/<?php echo esc_js($element['status']); ?>",
-		"eventAttendanceMode": "https://schema.org/<?php echo esc_js($element['event_attendance_mode']); ?>",
-		"name": "<?php echo esc_js($element['title']); ?>",
+		"eventStatus": "https://schema.org/<?php echo wpsc_esc_jsonld($element['status']); ?>",
+		"eventAttendanceMode": "https://schema.org/<?php echo wpsc_esc_jsonld($element['event_attendance_mode']); ?>",
+		"name": "<?php echo wpsc_esc_jsonld($element['title']); ?>",
 		"startDate": "<?php echo date_i18n( 'c', strtotime( $element['start_date'] ) ); ?>",
 		"endDate": "<?php echo date_i18n( 'c', strtotime( $element['end_date'] ) ); ?>",
 		<?php if ( $element['event_attendance_mode'] === 'EventRescheduled' ) { ?>
@@ -310,21 +310,21 @@ foreach ( $atts['elements'] as $element ) {
 			<?php if ( $element['event_attendance_mode'] !== 'OfflineEventAttendanceMode' ) { ?>
 				{
 				"@type": "VirtualLocation",
-				"url": "<?php echo esc_js($element['online_url']); ?>"
+				"url": "<?php echo wpsc_esc_jsonld($element['online_url']); ?>"
 				}
 			<?php } ?>
 			<?php echo $element['event_attendance_mode'] === 'MixedEventAttendanceMode' ? ',' : ''; ?>
 			<?php if ( $element['event_attendance_mode'] !== 'OnlineEventAttendanceMode' ) { ?>
 			{
 			"@type": "Place",
-			"name": "<?php echo esc_js($element['event_location']); ?>",
+			"name": "<?php echo wpsc_esc_jsonld($element['event_location']); ?>",
 			"address": {
 				"@type": "PostalAddress",
-				"streetAddress" : "<?php echo esc_js($element['street_address']); ?>",
-				"addressLocality" : "<?php echo esc_js($element['address_locality']); ?>",
-				"postalCode" : "<?php echo esc_js($element['postal_code']); ?>",
-				"addressRegion" : "<?php echo esc_js($element['address_region']); ?>",
-				"addressCountry": "<?php echo esc_js($element['address_country']); ?>"
+				"streetAddress" : "<?php echo wpsc_esc_jsonld($element['street_address']); ?>",
+				"addressLocality" : "<?php echo wpsc_esc_jsonld($element['address_locality']); ?>",
+				"postalCode" : "<?php echo wpsc_esc_jsonld($element['postal_code']); ?>",
+				"addressRegion" : "<?php echo wpsc_esc_jsonld($element['address_region']); ?>",
+				"addressCountry": "<?php echo wpsc_esc_jsonld($element['address_country']); ?>"
 				}
 			}
 			<?php } ?>
@@ -336,20 +336,20 @@ foreach ( $atts['elements'] as $element ) {
 	<?php if ( $element['currency_code'] && $element['offer_valid_from'] && $element['offer_availability'] && $element['offer_url'] ) : ?>
 		"offers": {
 			"@type": "Offer",
-			"url": "<?php echo esc_js($element['offer_url']); ?>",
+			"url": "<?php echo wpsc_esc_jsonld($element['offer_url']); ?>",
 			"price": "<?php echo number_format( $element['price'], 2, '.', '' ); ?>",
-			"priceCurrency": "<?php echo esc_js($element['currency_code']); ?>",
+			"priceCurrency": "<?php echo wpsc_esc_jsonld($element['currency_code']); ?>",
 			"availability": "https://schema.org/<?php echo $element['offer_availability']; ?>",
 			"validFrom": "<?php echo date_i18n( 'c', strtotime( $element['offer_valid_from'] ) ); ?>"
 		},
 	<?php endif; ?>
 	<?php if ( $element['performer_name'] && $element['performer'] ) : ?>
 		"performer": {
-			"@type": "<?php echo esc_js($element['performer']); ?>",
-			"name": "<?php echo esc_js($element['performer_name']); ?>"
+			"@type": "<?php echo wpsc_esc_jsonld($element['performer']); ?>",
+			"name": "<?php echo wpsc_esc_jsonld($element['performer_name']); ?>"
 		  },
 	<?php endif; ?>
-		"description": "<?php echo str_replace( '"', '\"', $element['description'] ); ?>"
+		"description": "<?php echo wpsc_esc_jsonld( $element['description'] ); ?>"
 	}
 	</script>
 <?php } ?>

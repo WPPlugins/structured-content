@@ -2,12 +2,11 @@
 
 Here we document the development of the plugin and give an outlook on the upcoming version.
 
-## 1.5.1  - 2022-12-27
-- [PATCH] Compatibility with WP 6.1.1
-- [SECURITY] Escaping Output of Blocks and Shortcodes
+## 1.5.3  - 2023-01-12
+- [PATCH] Custom Escaping Function for JSON-LD
+- [PATCH] Custom Strip Tags Function for JSON-LD
 
 ## 1.5.2 - 2022-12-31
-
 - [PATCH] Wrong Escaping of HTML in FAQPage JSON-LD
 
 ## 1.5.1 - 2022-12-27
