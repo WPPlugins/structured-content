@@ -1,13 +1,5 @@
 <?php
-/**
- * structured-content
- * faq.php
- *
- * @author antonioleutsch
- * @package  Default
- * @date     12.09.20 12:11
- * @version  GIT: 1.0
- */
+
 foreach ( $atts['elements'] as $element ) {
 
 	$title_ID = $element->atts->custom_title_id !== '' ? sanitize_title( $element->atts->custom_title_id ) : sanitize_title( $element->atts->question );
@@ -56,7 +48,7 @@ foreach ( $atts['elements'] as $element ) {
 		"@context": "https://schema.org",
 		"@type": "FAQPage",
 		"mainEntity": [
-		<?php foreach ( $atts['elements'] as $element ) { ?>
+		<?php foreach ( $atts['elements'] as $elementIndex => $element ) { ?>
 			{
 				"@type": "Question",
 				"name": "<?php echo wpsc_esc_jsonld( $element->atts->question ); ?>",
@@ -72,7 +64,9 @@ foreach ( $atts['elements'] as $element ) {
 					<?php } ?>
 				}
 			}
-			<?php echo $element !== end( $atts['elements'] ) ? ',' : ''; ?>
+			<?php if ( $elementIndex < count( $atts['elements'] ) - 1 ) {
+                echo ',';
+            } ?>
 	<?php } ?>
 		]
 	}

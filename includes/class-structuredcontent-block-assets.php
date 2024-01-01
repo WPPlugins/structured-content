@@ -1,13 +1,4 @@
 <?php
-/**
- * structuredcontent
- * class-structuredcontent-block-assets.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-05-26 17:28
- */
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -60,6 +51,9 @@ class StructuredContent_Block_Assets {
 		add_action( 'init', array( $this, 'editor_assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_style' ) );
 
+		// add print css to wp_footer as template
+		add_action( 'wp_footer', array( $this, 'print_css' ) );
+
 	}
 
 	/**
@@ -69,6 +63,14 @@ class StructuredContent_Block_Assets {
 		if ( null === self::$instance ) {
 			self::$instance = new StructuredContent_Block_Assets();
 		}
+	}
+
+	/**
+	 * Print CSS
+	 */
+	public function print_css() {
+		$print_css = $this->_url . '/dist/print.css';
+		echo "<script>window.wpsc_print_css_uri = '$print_css';</script>";
 	}
 
 	/**

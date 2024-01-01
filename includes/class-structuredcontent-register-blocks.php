@@ -1,13 +1,4 @@
 <?php
-/**
- * structured-content
- * class-structuredcontent-register-blocks.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-05-26 17:29
- */
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,7 +39,7 @@ class StructuredContent_Register_Blocks {
 	private function __construct() {
 		$this->_slug = 'structured-content';
 
-		$this->blocks = array( 'faq', 'faq-item', 'job', 'event', 'person', 'course', 'local-business' );
+		$this->blocks = array( 'faq', 'faq-item', 'job', 'event', 'person', 'course', 'local-business', 'recipe' );
 
 		add_action( 'init', array( $this, 'register_blocks' ), 99 );
 	}

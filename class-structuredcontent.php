@@ -5,7 +5,7 @@
  * Description: Pimp your content with some feature boxes, which labels the output with micro formats http://schema.org/
  * Author: Gordon Böhme, Antonio Leutsch
  * Author URI: https://wpsc-plugin.com
- * Version: 1.5.3
+ * Version: 1.6
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: structured-content
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const STRUCTURED_CONTENT_VERSION = '1.5.3';
+const STRUCTURED_CONTENT_VERSION = '1.6';
 define( 'STRUCTURED_CONTENT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STRUCTURED_CONTENT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
@@ -101,6 +101,9 @@ if ( ! class_exists( 'StructuredContent' ) ) :
 			require_once STRUCTURED_CONTENT_PLUGIN_DIR . 'includes/class-structuredcontent-register-tinymce.php';
 			require_once STRUCTURED_CONTENT_PLUGIN_DIR . 'includes/class-structuredcontent-register-shortcodes.php';
 		}
+
+
+
 
 		/**
 		 * Load actions
@@ -184,7 +187,13 @@ if ( function_exists( 'is_multisite' ) && is_multisite() ) {
  */
 function wpsc_esc_jsonld( $string ) {
 
+
+	// escape backslashes with double backslashes
+
+	$string = str_replace( '\\', '\\\\', $string );
+
 	$string = str_replace( '"', '\"', $string );
+
 
 	$string = apply_filters( 'structured_content_esc_jsonld_filter', $string );
 

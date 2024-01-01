@@ -1,14 +1,4 @@
 <?php
-/**
- * structured-content
- * class-structuredcontent-tinymce.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-05-27 01:00
- */
-
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {

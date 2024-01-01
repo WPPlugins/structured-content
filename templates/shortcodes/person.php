@@ -1,19 +1,4 @@
 <?php
-/**
- * structuredcontent
- * person.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-07-13 00:49
- * @license  http://structuredcontent.com/license.txt structuredcontent License
- * @version  GIT: 1.0
- * @link     https://structuredcontent.com/
- */
-
-?>
-<?php
 if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'true' ) :
 
 	$title_ID = isset( $atts['custom_title_id'] ) && $atts['custom_title_id'] !== '' ? sanitize_title( $atts['custom_title_id'] ) : sanitize_title( $atts['person_name'] );
@@ -35,7 +20,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 								<?php echo __( 'Name', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-person__personName">
-								<?php echo $title; ?>
+								<?php echo wp_kses_post($title); ?>
 							</div>
 						</div>
 						<?php if ( ! empty( $atts['alternate_name'] ) ) { ?>

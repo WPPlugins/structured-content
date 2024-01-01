@@ -1,13 +1,4 @@
 <?php
-/**
- * structuredcontent
- * course.php
- *
- * @author antonioleutsch
- * @package  Default
- * @date     2019-10-13 16:41
- * @version  GIT: 1.0
- */
 
 foreach ( $atts['elements'] as $element ) {
 
@@ -17,7 +8,7 @@ foreach ( $atts['elements'] as $element ) {
 
 	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) : ?>
 		<section class="sc_fs_course sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
-			<?php echo $title; ?>
+			<?php echo wp_kses_post($title); ?>
 			<p>
 				<?php echo htmlspecialchars_decode( do_shortcode( $element['description'] ) ); ?>
 			</p>

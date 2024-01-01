@@ -1,7 +1,6 @@
 # Structured Content Wordpress Plugin
 
-This structured content plugin for WordPress integrate a small and flexible content box in your content area. It\'s your
-chance to beat the competition and for higher rank results. Gutenberg ready!
+This structured content plugin for WordPress integrates small and flexible content boxes in your content area. Currently the plugin offers seven structured data elements: FAQPage, JobPosting, LocalBusiness, Recipe, Person, Event and Course.
 
 ## Installation
 

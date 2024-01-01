@@ -1,15 +1,4 @@
 <?php
-/**
- * structured-content
- * job.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-05-27 01:49
- */
-?>
-<?php
 if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'true' ) :
 
 	$title_ID = isset( $atts['custom_title_id'] ) && $atts['custom_title_id'] !== '' ? sanitize_title( $atts['custom_title_id'] ) : sanitize_title( $atts['title'] );
@@ -19,7 +8,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 	?>
 
 	<section class="sc_fs_job sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
-		<?php echo $title; ?>
+		<?php echo wp_kses_post($title); ?>
 		<p>
 			<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
 		</p>

@@ -1,16 +1,16 @@
 == Structured Content (JSON-LD) #wpsc ==
 
 Contributors: gorbo,antonioleutsch
-Tags: json-ld,FAQPage,LocalBusiness,JobPosting,Event,Course,Person,wpsc,structured content
+Tags: json-ld,FAQPage,LocalBusiness,JobPosting,Recipe,Event,Course,Person,wpsc,structured content,jsonld,json
 Donate link: https://paypal.me/antonioleutsch
-Requires at least: 5.0
-Tested up to: 6.1.1
+Requires at least: 7.3
+Tested up to: 6.4.2
 Requires PHP: 7.0
-Stable tag: 1.5.3
+Stable tag: 1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Add flexible content boxes with JSON-LD microdata output according to schema.org e.g. FAQPage or JobPosting. It's your chance to beat the competition and for higher rank results – SEO for winners. Gutenberg ready! #wpsc
+Add flexible content boxes with JSON-LD microdata output according to schema.org e.g. FAQPage, Recipe, Event, Course, LocalBusiness or JobPosting. It's your chance to beat the competition and for higher rank results – SEO for winners. #wpsc
 
 == Installation ==
 
@@ -26,7 +26,7 @@ Alternatively
 With this plugin you can insert structured data elements multiple times in any post or page.
 
 In simple dialogs, for example FAQ can be inserted. Because the the plugin renders the given information as JSON-LD according to schema.org, the bots of the search engines, like google, recognize this schema.
-Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the \"Render HTML\" box to do this.
+Nice option: you can decide if only the JSON-LD should be displayed in the source code or if the content should be preformatted and visible. Check or uncheck the "Render HTML" box to do this.
 
 You can test whether the information has been labeled correctly with the [Markup Validator Tool](https://validator.schema.org/), for example.
 
@@ -35,10 +35,11 @@ A special goal is, among other things, that your answers to questions from Googl
 
 **The plugin is optimized for the Gutenberg editor and future new structural elements will only be published as Gutenberg blocks. Actually most of the structured content elements also work with the TinyMCE!**
 
-Currently the plugin offers six structured data elements:
+Currently the plugin offers seven structured data elements:
 - FAQPage
 - JobPosting
 - LocalBusiness
+- Recipe
 - Person
 - Event
 - Course
@@ -48,7 +49,7 @@ Structure your content now and MAKE CONTENT GREAT AGAIN! #wpsc
 == How to use it ==
 Once the the plugin is installed and activated, you'll find a new icon in the titlebar of the WYSIWYG editor. Just click it, select your preferred structured content element you want to insert and a modal will open. Fill out the form, click the save button and your done.
 
-If you use *Gutenberg* you'll find a new content block. Choose your preferred structured content element and fill out the form. If you want to answer more than one question, then simply add them by clicking on "Add one" *within* this Gutenberg block.
+If you use *Gutenberg* you'll find the new content blocks. Choose your preferred structured content element and fill out the form. If you want to answer more than one question, then simply add them by clicking on "Add one" *within* this Gutenberg block.
 
 Alternatively use these shortcodes in your TinyMCE:
 
@@ -83,6 +84,12 @@ We will continuously offer new structured data elements and deliver them as upda
 4. Adding a FAQPage section in Gutenberg
 
 == Changelog ==
+
+= 1.6 =
+* [FEATURE] New Gutenberg block Recipe
+* [FIX] PHP Object Injection Vulnerability
+* [FIX] Cross-Site Scripting (XSS) Vulnerability
+* [FIX] using count instead of end() for looping through FAQPage questions
 
 = 1.5.3 =
 * [PATCH] Custom Escaping Function for JSON-LD

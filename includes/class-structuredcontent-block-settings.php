@@ -1,13 +1,5 @@
 <?php
-/**
- * structured-content
- * class-structuredcontent-block-settings.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-05-26 17:40
- */
+
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {

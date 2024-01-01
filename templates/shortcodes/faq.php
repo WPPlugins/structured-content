@@ -1,19 +1,13 @@
 <?php
-/**
- * structured-content
- * faq.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-05-27 01:19
- */
 
 foreach ( $atts['elements'] as $element ) {
-	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) : ?>
+	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) :
+
+        $title = '<' . $atts['question_tag'] . '>' . esc_attr( $element['question'] ) . '</' . $atts['question_tag'] . '>';
+        ?>
 		<section class="sc_fs_faq sc_card <?php echo esc_attr($atts['css_class']); ?>">
 			<div>
-				<?php echo '<' . $atts['question_tag'] . '>' . esc_attr($element['question']) . '</' . $atts['question_tag'] . '>'; ?>
+				<?php echo wp_kses_post($title); ?>
 				<div>
 					<?php if ( ! empty( $element['imageID'] ) ) : ?>
 						<figure class="sc_fs_faq__figure">
@@ -39,7 +33,7 @@ foreach ( $atts['elements'] as $element ) {
 		"@context": "https://schema.org",
 		"@type": "FAQPage",
 		"mainEntity": [
-		<?php foreach ( $atts['elements'] as $element ) { ?>
+		<?php foreach ( $atts['elements'] as $elementIndex => $element ) { ?>
 			{
 				"@type": "Question",
 				"name": "<?php echo wpsc_esc_jsonld( $element['question'] ); ?>",
@@ -55,11 +49,9 @@ foreach ( $atts['elements'] as $element ) {
 					<?php endif; ?>
 				}
 			}
-			<?php
-			if ( $element !== end( $atts['elements'] ) ) {
-				echo ',';
-			}
-			?>
+			<?php if ( $elementIndex < count( $atts['elements'] ) - 1 ) {
+                echo ',';
+            } ?>
 	<?php } ?>
 		]
 	}

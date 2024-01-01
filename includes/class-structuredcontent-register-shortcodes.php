@@ -1,14 +1,4 @@
 <?php
-/**
- * structured-content
- * class-structuredcontent-shortcodes.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-05-27 01:17
- */
-
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -65,9 +55,12 @@ class StructuredContent_Shortcodes {
 		add_shortcode( 'sc_fs_person', array( $this, 'person' ) );
 		add_shortcode( 'sc_fs_course', array( $this, 'course' ) );
 		add_shortcode( 'sc_fs_local_business', array( $this, 'local_business' ) );
+		add_shortcode( 'sc_fs_recipe', array( $this, 'recipe' ) );
 
-		add_filter( 'the_content', array( $this, 'fix_shortcodes' ) );
-		add_filter( 'category_description', array( $this, 'fix_shortcodes' ) );
+		if ( apply_filters( 'structured_content_fix_shortcodes', true ) ) {
+			add_filter( 'the_content', array( $this, 'fix_shortcodes' ) );
+			add_filter( 'category_description', array( $this, 'fix_shortcodes' ) );
+		}
 	}
 
 	/**
@@ -93,9 +86,9 @@ class StructuredContent_Shortcodes {
 
 		foreach ( $atts as $key => $merged_att ) {
 			$condition = strpos( $key, 'headline' ) !== false
-						 || strpos( $key, 'question' ) !== false
-						 || strpos( $key, 'answer' ) !== false
-						 || strpos( $key, 'image' ) !== false;
+			             || strpos( $key, 'question' ) !== false
+			             || strpos( $key, 'answer' ) !== false
+			             || strpos( $key, 'image' ) !== false;
 			if ( $condition ) {
 				$merged_atts['elements'][ explode( '-', $key )[1] ][ substr( $key, 0, strpos( $key, '-' ) ) ] = $merged_att;
 			}
@@ -135,7 +128,6 @@ class StructuredContent_Shortcodes {
 		ob_end_clean();
 
 		return $output;
-
 	}
 
 	public static function faq_item( $atts, $content ) {
@@ -166,7 +158,6 @@ class StructuredContent_Shortcodes {
 	public static function faq( $atts, $content = null ) {
 
 		if ( ! array_key_exists( 'version', $atts ) ) {
-
 			$merged_atts = shortcode_atts(
 				array(
 					'css_class'    => '',
@@ -177,7 +168,6 @@ class StructuredContent_Shortcodes {
 			);
 
 			if ( $merged_atts['elements'] === '' ) {
-
 				$merged_atts = shortcode_atts(
 					array(
 						'css_class' => '',
@@ -223,15 +213,7 @@ class StructuredContent_Shortcodes {
 				ob_end_clean();
 
 				return $output;
-
 			} else {
-
-				if ( ! is_array( $merged_atts['elements'] ) ) {
-					$a                       = str_replace( "'", '"', $merged_atts['elements'] );
-					$a                       = unserialize( $a );
-					$merged_atts['elements'] = $a;
-				}
-
 				foreach ( $merged_atts['elements'] as $key => $element ) {
 					if ( ! empty( $element['imageID'] ) ) {
 						$image_id       = intval( $element['imageID'] );
@@ -268,7 +250,6 @@ class StructuredContent_Shortcodes {
 				return $output;
 			}
 		} else {
-
 			$temp_content = preg_split( "/(\r\n|\r|\n)/", $content, - 1, PREG_SPLIT_NO_EMPTY );
 			$elements     = array();
 
@@ -296,7 +277,6 @@ class StructuredContent_Shortcodes {
 
 			return $output;
 		}
-
 	}
 
 	public static function job( $atts, $content = null ) {
@@ -428,7 +408,6 @@ class StructuredContent_Shortcodes {
 		}
 
 		foreach ( $merged_atts['elements'] as $key => $element ) {
-
 			$merged_atts['elements'][ $key ]['status']                = isset( $element['status'] ) && $element['status'] !== '' ? $element['status'] : __( 'EventScheduled' );
 			$merged_atts['elements'][ $key ]['event_attendance_mode'] = isset( $element['event_attendance_mode'] ) && $element['event_attendance_mode'] != '' ? $element['event_attendance_mode'] : __( 'MixedEventAttendanceMode' );
 
@@ -598,7 +577,6 @@ class StructuredContent_Shortcodes {
 		ob_end_clean();
 
 		return $output;
-
 	}
 
 	public static function local_business( $atts, $content = null ) {
@@ -685,8 +663,254 @@ class StructuredContent_Shortcodes {
 		ob_end_clean();
 
 		return $output;
-
 	}
+
+	public static function recipe( $atts ) {
+
+		$atts = shortcode_atts(
+			[
+				"className"                => "",
+				"title"                    => "",
+				"titleTag"                 => "h2",
+				"generateTitleId"          => false,
+				"showPrintButton"          => true,
+				"printButtonText"          => _x( 'Print Recipe', 'Print Recipe Button Text', 'structured-content' ),
+				"thumbnailImageUrl"        => "",
+				"description"              => "",
+				"prepTime"                 => "",
+				"cookTime"                 => "",
+				"totalTime"                => "",
+				"keywords"                 => [],
+				"nutrition"                => [],
+				"recipeYield"              => "",
+				"recipeCategory"           => "",
+				"recipeCuisine"            => "",
+				"recipeIngredient"         => [],
+				"recipeInstructions"       => [],
+				"hasVideo"                 => false,
+				"video"                    => [],
+				"version"                  => 1,
+				"visible"                  => true,
+				"randomBlockId"            => "",
+				"ingredientsAsChecklist"   => false,
+				"instructionImageSize"     => "medium",
+				"instructionImageLightbox" => false,
+			],
+			$atts
+		);
+
+		$nutritions = [
+			'calories'           => [
+				'label'        => __( 'Calories', 'structured-content' ),
+				'unit'         => "grams",
+				'abbreviation' => 'kcal',
+				'json'         => 'calories'
+			],
+			'carbohydrates'      => [
+				'label'        => __( 'Carbohydrates', 'structured-content' ),
+				'unit'         => 'kilocalorie',
+				'abbreviation' => 'kcal',
+				'json'         => 'carbohydrateContent'
+			],
+			'protein'            => [
+				'label'        => __( 'Protein', 'structured-content' ),
+				'unit'         => 'grams',
+				'abbreviation' => 'g',
+				'json'         => 'proteinContent'
+			],
+			'fat'                => [
+				'label'        => __( 'Fat', 'structured-content' ),
+				'unit'         => 'grams',
+				'abbreviation' => 'g',
+				'json'         => 'fatContent'
+			],
+			'saturatedFat'       => [
+				'label'        => __( 'Saturated Fat', 'structured-content' ),
+				'unit'         => 'grams',
+				'abbreviation' => 'g',
+				'json'         => 'saturatedFatContent'
+			],
+			'monounsaturatedFat' => [
+				'label'        => __( 'Monounsaturated Fat', 'structured-content' ),
+				'unit'         => 'grams',
+				'abbreviation' => 'g',
+				'json'         => 'monounsaturatedFatContent'
+			],
+			'polyunsaturatedFat' => [
+				'label'        => __( 'Polyunsaturated Fat', 'structured-content' ),
+				'unit'         => 'grams',
+				'abbreviation' => 'g',
+				'json'         => 'polyunsaturatedFatContent'
+			],
+		];
+
+		$nutritions = apply_filters( 'structured_content_recipe_nutritions', $nutritions );
+
+		// add nutritionJson to $atts
+
+		if ( isset( $atts['nutrition'] ) && is_array( $atts['nutrition'] ) ) {
+			$atts['nutritionJson'] = [
+				'@type' => 'NutritionInformation',
+			];
+
+			foreach ( $atts['nutrition'] as $nutri ) {
+				$atts['nutritionJson'][ $nutritions[ $nutri['type'] ]['json'] ] = $nutri['value'];
+			}
+
+			$atts['nutritionJson'] = apply_filters( 'structured_content_recipe_nutrition_json', $atts['nutritionJson'] );
+		}
+
+		// convert prepTime, cookTime and totalTime from PDT0H20M to prepTimeReadable, cookTimeReadable and totalTimeReadable
+		foreach ( [ 'prepTime', 'cookTime', 'totalTime' ] as $time ) {
+			if ( $atts[ $time ] !== null && $atts[ $time ] !== '' ) {
+				$atts[ $time . 'Readable' ] = self::convert_duration_to_readable( $atts[ $time ] );
+			}
+		}
+
+		/**
+		 * Check if $atts['video]['contentUrl'] is a valid URL and if it is, check if it is a YouTube or Vimeo URL
+		 */
+		if ( isset( $atts['video']['contentUrl'] ) && $atts['video']['contentUrl'] !== '' ) {
+			$atts['video']['contentUrl'] = esc_url( $atts['video']['contentUrl'] );
+			if ( strpos( $atts['video']['contentUrl'], get_site_url() ) !== false ) {
+				$atts['video']['provider'] = 'local';
+			} else {
+				$atts['video']['provider']     = 'oembed';
+				$atts['video']['oembed']       = wp_oembed_get( $atts['video']['contentUrl'] );
+				$atts['video']['thumbnailUrl'] = self::get_oembed_thumbnail_url( $atts['video']['contentUrl'] );
+			}
+		}
+
+		/**
+		 * Build a VideoObject from the video shortcode attributes
+		 */
+
+		if ( $atts['hasVideo'] === true ) {
+			$video = [
+				'@type'       => 'VideoObject',
+				'name'        => $atts['video']['name'],
+				'description' => $atts['video']['description'],
+				'contentUrl'  => $atts['video']['contentUrl'],
+				'thumbnail'   => $atts['video']['thumbnailUrl'],
+			];
+
+			if ( isset( $atts['video']['mediaVideo'] ) ) {
+				$video['description'] = $atts['video']['mediaVideo']['description'];
+				$video['contentUrl']  = $atts['video']['mediaVideo']['url'];
+				$video['thumbnail']   = $atts['video']['mediaVideo']['thumb']['src'] ?? $atts['video']['mediaVideo']['image']['src'];
+			}
+
+			$atts['videoJson'] = apply_filters( 'structured_content_recipe_video_json', $video );
+		}
+
+		if ( isset( $atts['video']['settings'] ) ) {
+			/**
+			 * convert video settings from booleans to a attribute string
+			 */
+			$atts['video']['settings'] = array_filter( $atts['video']['settings'] );
+			$atts['video']['settings'] = array_map(
+				function ( $value, $key ) {
+					return $value ? $key : null;
+				},
+				$atts['video']['settings'],
+				array_keys( $atts['video']['settings'] )
+			);
+
+			$atts['video']['settings'] = implode( ' ', $atts['video']['settings'] );
+		}
+
+		if ( isset( $atts['recipeInstructions'] ) ) {
+			$recipeInstructionsJson = [];
+
+			foreach ( $atts['recipeInstructions'] as $recipeInstruction ) {
+				$instruction = [
+					'@type' => 'HowToStep',
+					'text'  => $recipeInstruction['text'],
+				];
+
+				if ( isset( $recipeInstruction['image'] ) ) {
+					$instruction['image'] = $recipeInstruction['image']['url'];
+				}
+
+				$recipeInstructionsJson[] = $instruction;
+			}
+
+			$atts['recipeInstructionsJson'] = apply_filters( 'structured_content_recipe_instructions_json', $recipeInstructionsJson );
+		}
+
+		$atts['video'] = apply_filters( 'structured_content_recipe_video', $atts['video'] );
+
+		$atts['identifier'] = apply_filters( 'structured_content_recipe_identifier', "sc_recipe-" . esc_attr( $atts["randomBlockId"] ) );
+
+		ob_start();
+		include STRUCTURED_CONTENT_PLUGIN_DIR . 'templates/blocks/recipe.php';
+		$output = ob_get_contents();
+		ob_end_clean();
+
+		return $output;
+	}
+
+
+	/**
+	 * Returns the thumbnail URL of a video URL
+	 *
+	 * @param $video_uri
+	 *
+	 * @return mixed
+	 */
+	private static function get_oembed_thumbnail_url( $video_uri ) {
+
+		//get wp_oEmed object, not a public method. new WP_oEmbed() would also be possible
+		$oembed = _wp_oembed_get_object();
+		//get provider
+		$provider = $oembed->get_provider( $video_uri );
+		//fetch oembed data as an object
+		$oembed_data = $oembed->fetch( $provider, $video_uri );
+
+		return $oembed_data->thumbnail_url;
+	}
+
+	/**
+	 * Converts a duration string like P0DT0H20M to a readable string like 20 minutes
+	 *
+	 * @param $duration
+	 *
+	 * @return string|null
+	 */
+	public static function convert_duration_to_readable( $duration = null ) {
+
+		if ( $duration === null || trim( $duration ) === '' ) {
+			return null;
+		}
+
+		try {
+			$duration = new DateInterval( $duration );
+		} catch ( Exception $e ) {
+			// The duration string is not valid
+			return null;
+		}
+
+		$days    = $duration->format( '%d' );
+		$hours   = $duration->format( '%h' );
+		$minutes = $duration->format( '%i' );
+
+		$duration_readable = '';
+
+		if ( $days > 0 ) {
+			$duration_readable .= $days . ' ' . _n( 'day', 'days', $days, 'structured-content' ) . ' ';
+		}
+		if ( $hours > 0 ) {
+			$duration_readable .= $hours . ' ' . _n( 'hour', 'hours', $hours, 'structured-content' ) . ' ';
+		}
+		if ( $minutes > 0 ) {
+			$duration_readable .= $minutes . ' ' . _n( 'minute', 'minutes', $minutes, 'structured-content' ) . ' ';
+		}
+
+		$duration_readable = trim( $duration_readable );
+
+		return $duration_readable === '' ? null : $duration_readable;
+	}
+
 
 	/**
 	 * Fixes empty Tags in Content of Shortcodes without using wp_autotop
@@ -705,7 +929,6 @@ class StructuredContent_Shortcodes {
 
 		return $content;
 	}
-
 }
 
 StructuredContent_Shortcodes::register();

@@ -1,17 +1,5 @@
 <?php
-/**
- * structuredcontent
- * event.php
- *
- * @category Production
- * @author antonioleutsch
- * @package  Default
- * @date     2019-06-26 22:10
- * @license  http://structuredcontent.com/license.txt structuredcontent License
- * @version  GIT: 1.0
- * @link     https://structuredcontent.com/
- */ ?>
-<?php
+
 foreach ( $atts['elements'] as $element ) {
 
 	$title_ID = isset( $element['custom_title_id'] ) && $element['custom_title_id'] !== '' ? sanitize_title( $element['custom_title_id'] ) : sanitize_title( $element['title'] );
@@ -21,7 +9,7 @@ foreach ( $atts['elements'] as $element ) {
 	if ( ! isset( $element['visible'] ) || $element['visible'] == 1 ) :
 		?>
 		<section class="sc_fs_event sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
-			<?php echo $title; ?>
+			<?php echo wp_kses_post($title); ?>
 			<?php if ( ! empty( $element['image_id'] ) ) : ?>
 				<figure>
 					<a href="<?php echo esc_url( $element['img_url']); ?>" title="<?php echo esc_attr($element['img_alt']); ?>">

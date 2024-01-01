@@ -5,7 +5,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 	$title = '<' . $atts['title_tag'] . ( $atts['generate_title_id'] ? ' id="' . $title_ID . '"' : '' ) . '>' . esc_attr( $atts['business_name'] ) . '</' . $atts['title_tag'] . '>';
 	?>
 	<section class="sc_fs_local_business sc_card <?php echo esc_attr($atts['className']); ?>">
-		<?php echo $title; ?>
+		<?php echo wp_kses_post($title); ?>
 		<?php if ( $atts['description'] ) { ?>
 			<p><?php echo htmlspecialchars_decode( do_shortcode( $atts['description'] ) ); ?></p>
 		<?php } ?>
