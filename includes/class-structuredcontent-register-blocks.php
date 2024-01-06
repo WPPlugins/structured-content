@@ -5,11 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Load registration for our blocks.
- *
- * @since 1.6.0
- */
 class StructuredContent_Register_Blocks {
 
 

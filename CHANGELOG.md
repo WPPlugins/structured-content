@@ -2,11 +2,16 @@
 
 Here we document the development of the plugin and give an outlook on the upcoming version.
 
+## 1.6.1 - 2024-01-02
+- [FIX] removing unnecessary in block #65
+- [FIX] Fixing Scroll in TinyMCE Window (Multi FAQ)
+- [FIX] use full img-url if no thumbnail url is provided
+
 ## 1.6 - 2024-01-01
 - [FEATURE] New Gutenberg block Recipe
 - [FIX] PHP Object Injection Vulnerability
 - [FIX] Cross-Site Scripting (XSS) Vulnerability
-- [PATCH] using count instead of end() for looping through FAQPage questions
+- [FIX] using count instead of end() for looping through FAQPage questions
 
 ## 1.5.3 - 2023-01-12
 - [PATCH] Custom Escaping Function for JSON-LD

@@ -1,12 +1,12 @@
 == Structured Content (JSON-LD) #wpsc ==
 
 Contributors: gorbo,antonioleutsch
-Tags: json-ld,FAQPage,LocalBusiness,JobPosting,Recipe,Event,Course,Person,wpsc,structured content,jsonld,json
+Tags: Recipe,FAQPage,LocalBusiness,JobPosting,Event,Course,Person,wpsc,structured content,jsonld,json,json-ld
 Donate link: https://paypal.me/antonioleutsch
 Requires at least: 7.3
 Tested up to: 6.4.2
 Requires PHP: 7.0
-Stable tag: 1.6
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,6 +84,11 @@ We will continuously offer new structured data elements and deliver them as upda
 4. Adding a FAQPage section in Gutenberg
 
 == Changelog ==
+
+= 1.6.1 =
+* [FIX] removing unnecessary in block #65
+* [FIX] Fixing Scroll in TinyMCE Window (Multi FAQ)
+* [FIX] use full img-url if no thumbnail url is provided
 
 = 1.6 =
 * [FEATURE] New Gutenberg block Recipe
