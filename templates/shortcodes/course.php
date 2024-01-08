@@ -10,7 +10,7 @@ foreach ( $atts['elements'] as $element ) {
 		<section class="sc_fs_course sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
 			<?php echo wp_kses_post($title); ?>
 			<p>
-				<?php echo htmlspecialchars_decode( do_shortcode( $element['description'] ) ); ?>
+				<?php echo wp_kses_post(htmlspecialchars_decode( do_shortcode( $element['description'] ) )); ?>
 			</p>
 			<?php if ( ! empty( $element['provider_name'] ) && ! empty( $element['provider_same_as'] ) ) : ?>
 				<div class="sc_grey-box">
@@ -23,7 +23,7 @@ foreach ( $atts['elements'] as $element ) {
 								<?php echo __( 'Provider Name', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-event__location">
-								<?php echo $element['provider_name']; ?>
+								<?php echo wp_kses_post($element['provider_name']); ?>
 							</div>
 						</div>
 						<div class="sc_input-group">

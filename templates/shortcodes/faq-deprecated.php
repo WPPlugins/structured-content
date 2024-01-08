@@ -21,7 +21,7 @@ if ( $atts['html'] === 'true' ) :
                     </figure>
 				<?php endif; ?>
                 <p>
-					<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
+					<?php echo wp_kses_post(htmlspecialchars_decode( do_shortcode( $content ) )); ?>
                 </p>
             </div>
         </div>

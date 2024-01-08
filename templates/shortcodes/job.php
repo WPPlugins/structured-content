@@ -10,7 +10,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 	<section class="sc_fs_job sc_card <?php echo esc_attr($atts['css_class']); ?> <?php echo esc_attr($atts['className']); ?>">
 		<?php echo wp_kses_post($title); ?>
 		<p>
-			<?php echo htmlspecialchars_decode( do_shortcode( $content ) ); ?>
+			<?php echo wp_kses_post(htmlspecialchars_decode( do_shortcode( $content ) )); ?>
 		</p>
 		<div class="sc_row">
 			<div class="sc_grey-box">
@@ -24,7 +24,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 								<?php echo __( 'Name', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-job__companyName">
-								<?php echo $atts['company_name']; ?>
+								<?php echo wp_kses_post($atts['company_name']); ?>
 							</div>
 						</div>
 						<div class="sc_input-group">
@@ -68,7 +68,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 						<?php echo __( 'Street', 'structured-content' ); ?>
 					</div>
 					<div class="wp-block-structured-content-job__streetAddress">
-						<?php echo $atts['street_address']; ?>
+						<?php echo wp_kses_post($atts['street_address']); ?>
 					</div>
 				</div>
 				<div class="sc_row">
@@ -77,7 +77,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Postal Code', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-job__postalCode">
-							<?php echo $atts['postal_code']; ?>
+							<?php echo wp_kses_post($atts['postal_code']); ?>
 						</div>
 					</div>
 					<div class="sc_input-group">
@@ -85,7 +85,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Locality', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-job__addressLocality">
-							<?php echo $atts['address_locality']; ?>
+							<?php echo wp_kses_post($atts['address_locality']); ?>
 						</div>
 					</div>
 				</div>
@@ -95,7 +95,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Country ISO Code', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-job__addressCountry">
-							<?php echo $atts['address_country']; ?>
+							<?php echo wp_kses_post($atts['address_country']); ?>
 						</div>
 					</div>
 					<div class="sc_input-group">
@@ -103,7 +103,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Region ISO Code', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-job__addressRegion">
-							<?php echo $atts['address_region']; ?>
+							<?php echo wp_kses_post($atts['address_region']); ?>
 						</div>
 					</div>
 				</div>
@@ -149,7 +149,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 								<?php echo __( 'Currency ISO Code', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-job__currency">
-								<?php echo $atts['currency_code']; ?>
+								<?php echo wp_kses_post($atts['currency_code']); ?>
 							</div>
 						</div>
 						<div class="sc_input-group">

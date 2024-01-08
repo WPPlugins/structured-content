@@ -29,7 +29,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 									<?php echo __( 'Alternate Name', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-person__personName">
-									<?php echo $atts['alternate_name']; ?>
+									<?php echo wp_kses_post($atts['alternate_name']); ?>
 								</div>
 							</div>
 						<?php } ?>
@@ -39,7 +39,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 									<?php echo __( 'Job Title', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-person__jobTitle">
-									<?php echo $atts['job_title']; ?>
+									<?php echo wp_kses_post($atts['job_title']); ?>
 								</div>
 							</div>
 						<?php } ?>
@@ -121,7 +121,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 						<?php echo __( 'Street', 'structured-content' ); ?>
 					</div>
 					<div class="wp-block-structured-content-person__streetAddress">
-						<?php echo $atts['street_address']; ?>
+						<?php echo wp_kses_post($atts['street_address']); ?>
 					</div>
 				</div>
 				<div class="sc_row">
@@ -130,7 +130,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Postal Code', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-person__postalCode">
-							<?php echo $atts['postal_code']; ?>
+							<?php echo wp_kses_post($atts['postal_code']); ?>
 						</div>
 					</div>
 					<div class="sc_input-group">
@@ -138,7 +138,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Locality', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-person__addressLocality">
-							<?php echo $atts['address_locality']; ?>
+							<?php echo wp_kses_post($atts['address_locality']); ?>
 						</div>
 					</div>
 				</div>
@@ -148,7 +148,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Country ISO Code', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-person__addressCountry">
-							<?php echo $atts['address_country']; ?>
+							<?php echo wp_kses_post($atts['address_country']); ?>
 						</div>
 					</div>
 					<div class="sc_input-group">
@@ -156,7 +156,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Region ISO Code', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-person__addressRegion">
-							<?php echo $atts['address_region']; ?>
+							<?php echo wp_kses_post($atts['address_region']); ?>
 						</div>
 					</div>
 				</div>
@@ -198,7 +198,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 							<?php echo __( 'Organisation Name', 'structured-content' ); ?>
 						</div>
 						<div class="wp-block-structured-content-person__workName">
-							<?php echo $atts['works_for_name']; ?>
+							<?php echo wp_kses_post($atts['works_for_name']); ?>
 						</div>
 					</div>
 					<?php
@@ -209,7 +209,7 @@ if ( ! isset( $atts['html'] ) || $atts['html'] === true || $atts['html'] === 'tr
 								<?php echo __( 'Alternate Name', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-person__workAlt">
-								<?php echo $atts['works_for_alt']; ?>
+								<?php echo wp_kses_post($atts['works_for_alt']); ?>
 							</div>
 						</div>
 						<?php

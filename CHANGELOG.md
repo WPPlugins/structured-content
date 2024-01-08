@@ -2,6 +2,9 @@
 
 Here we document the development of the plugin and give an outlook on the upcoming version.
 
+## 1.6.2 - 2024-01-08
+- [FIX] Cross-Site Scripting (XSS) Vulnerability in Classic Editor Shortcodes
+
 ## 1.6.1 - 2024-01-02
 - [FIX] removing unnecessary in block #65
 - [FIX] Fixing Scroll in TinyMCE Window (Multi FAQ)

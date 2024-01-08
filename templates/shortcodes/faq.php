@@ -18,7 +18,7 @@ foreach ( $atts['elements'] as $element ) {
 						</figure>
 					<?php endif; ?>
 					<p>
-						<?php echo htmlspecialchars_decode( do_shortcode( $element['answer'] ) ); ?>
+						<?php echo wp_kses_post(htmlspecialchars_decode( do_shortcode( $element['answer'] ) )); ?>
 					</p>
 				</div>
 			</div>

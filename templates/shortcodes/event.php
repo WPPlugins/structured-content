@@ -21,7 +21,7 @@ foreach ( $atts['elements'] as $element ) {
 				</figure>
 			<?php endif; ?>
 			<p>
-				<?php echo htmlspecialchars_decode( do_shortcode( $element['description'] ) ); ?>
+				<?php echo wp_kses_post(htmlspecialchars_decode( do_shortcode( $element['description'] ) )); ?>
 			</p>
 			<div class="sc_row w-100">
 				<div class="sc_grey-box">
@@ -35,7 +35,7 @@ foreach ( $atts['elements'] as $element ) {
 									<?php echo __( 'Name', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-event__location">
-									<?php echo $element['event_location']; ?>
+									<?php echo wp_kses_post($element['event_location']); ?>
 								</div>
 							</div>
 							<div class="sc_input-group">
@@ -134,7 +134,7 @@ foreach ( $atts['elements'] as $element ) {
 								<?php echo __( 'Street', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-event__streetAddress">
-								<?php echo $element['street_address']; ?>
+								<?php echo wp_kses_post($element['street_address']); ?>
 							</div>
 						</div>
 						<div class="sc_row">
@@ -143,7 +143,7 @@ foreach ( $atts['elements'] as $element ) {
 									<?php echo __( 'Postal Code', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-event__postalCode">
-									<?php echo $element['postal_code']; ?>
+									<?php echo wp_kses_post($element['postal_code']); ?>
 								</div>
 							</div>
 							<div class="sc_input-group">
@@ -151,7 +151,7 @@ foreach ( $atts['elements'] as $element ) {
 									<?php echo __( 'Locality', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-event__addressLocality">
-									<?php echo $element['address_locality']; ?>
+									<?php echo wp_kses_post($element['address_locality']); ?>
 								</div>
 							</div>
 						</div>
@@ -161,7 +161,7 @@ foreach ( $atts['elements'] as $element ) {
 									<?php echo __( 'Country ISO Code', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-event__addressCountry">
-									<?php echo $element['address_country']; ?>
+									<?php echo wp_kses_post($element['address_country']); ?>
 								</div>
 							</div>
 							<div class="sc_input-group">
@@ -169,7 +169,7 @@ foreach ( $atts['elements'] as $element ) {
 									<?php echo __( 'Region ISO Code', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-event__addressRegion">
-									<?php echo $element['address_region']; ?>
+									<?php echo wp_kses_post($element['address_region']); ?>
 								</div>
 							</div>
 						</div>
@@ -204,7 +204,7 @@ foreach ( $atts['elements'] as $element ) {
 								<?php echo __( 'Name', 'structured-content' ); ?>
 							</div>
 							<div class="wp-block-structured-content-event__offer_url">
-								<?php echo $element['performer_name']; ?>
+								<?php echo wp_kses_post($element['performer_name']); ?>
 							</div>
 						</div>
 					</div>
@@ -251,7 +251,7 @@ foreach ( $atts['elements'] as $element ) {
 									<?php echo __( 'Currency ISO Code', 'structured-content' ); ?>
 								</div>
 								<div class="wp-block-structured-content-event__currency">
-									<?php echo $element['currency_code']; ?>
+									<?php echo wp_kses_post($element['currency_code']); ?>
 								</div>
 							</div>
 							<div class="sc_input-group">
